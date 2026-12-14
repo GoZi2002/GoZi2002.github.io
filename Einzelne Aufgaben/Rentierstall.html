@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentierstall</title>
+<meta name="claude:search" content="Interaktives Logikrätsel für die Unterstufe: Im Rentierstall sollen acht Rentiere in der richtigen Reihenfolge vor den Weihnachtsschlitten gespannt werden. Mit Hinweisen wie „Dasher fliegt direkt hinter Rudolph“ ziehen die Kinder Namensschilder per Drag-and-drop oder Antippen an die Halsbänder. Bei richtiger Lösung hebt das Gespann ab. Mit Stall-Illustration, Weide, spielenden Jungtieren und Wichteln. Reihenfolge-Rätsel, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Rentierstall</h1>
+    <p>Wer fliegt wo im Gespann?</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 560" role="img" aria-label="Ein roter Rentierstall mit acht Boxen, aus einigen schauen Rentiere heraus. Davor wuseln Wichtel mit Heuballen, Schubkarre, Eimer und Schneeschaufel. Links steht eine Heuraufe mit einem fressenden Jungtier, rechts spielen junge Rentiere auf der verschneiten Weide.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb8e0"/><stop offset="1" stop-color="#f3d9e0"/></linearGradient>
+</defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<path d="M0,300 Q200,240 420,284 T840,270 T1200,276 V420 H0Z" fill="#e3edf7"/>
+<g id="trees"></g>
+<rect y="380" width="1200" height="180" fill="#f1f6fb"/>
+<path d="M0,384 Q300,370 600,384 T1200,380" fill="none" stroke="#dbe6f1" stroke-width="10"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding-top:34px;padding-bottom:10px;align-items:start}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.clues{background:var(--card);border-radius:18px;padding:18px 20px}
+.clues h3{font-size:22px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.clues ol{list-style:none;margin:0;padding:0}
+.clues li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-weight:700}
+.clues li>span:first-child{width:28px;height:28px;border-radius:50%;background:var(--night);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.clues b{font-size:14px;white-space:nowrap}
+.y{color:var(--ok)}.n{color:var(--warn)}.o{color:var(--mut)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="wrap intro">
+  <div>
+    <h2>Das Gespann</h2>
+    <p>Die acht Rentiere sollen in der richtigen Reihenfolge vor den Schlitten gespannt werden. Rudolph fliegt wie immer ganz vorne. Doch wer kommt danach?</p>
+    <p><strong>Deine Aufgabe:</strong> Bringe die acht Rentiere in die richtige Reihenfolge! Nutze dafür die Namenshalsbänder und ordne sie den Rentieren zu.</p>
+  </div>
+  <div class="clues">
+    <h3>Hinweise der Rentierwichtel <span class="chip" id="k">offen</span></h3>
+    <ol id="cl"></ol>
+  </div>
+</section>
+
+<style>
+.yard{background:light-dark(#e9f1f8,#10203a);padding:22px 0 26px}
+.yard h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:4px}
+.yard>.wrap>p{margin:0 0 12px;color:var(--mut)}
+#team{display:block;width:100%;min-width:860px;height:auto;user-select:none;-webkit-user-select:none}
+#crew{transition:transform 1.8s cubic-bezier(.4,0,.2,1)}
+.up #crew{transform:translate(0,-70px)}
+.spark{opacity:0}.up .spark{animation:sp 1.2s ease-in-out infinite alternate}
+@keyframes sp{from{opacity:.2}to{opacity:1}}
+.slot{cursor:pointer;outline:none}
+.slot .pl{fill:#f3e2b3;stroke:#8a5a36;stroke-width:3}
+.slot.empty .pl{fill:#fffaf0;stroke-dasharray:6 4}
+.slot .nm{font:800 17px 'Baloo 2',Nunito,sans-serif;fill:#3b2a14;pointer-events:none}
+.slot.empty .nm{fill:#b9a27a}
+#team[data-sel] .slot .pl{stroke:#d42c3c;stroke-width:4}
+.slot.ok .pl{stroke:#1d8a4c;stroke-width:5}.slot.bad .pl{stroke:#d42c3c;stroke-width:5;stroke-dasharray:none}
+.slot:focus-visible .pl{stroke:#3c7fc4;stroke-width:5}
+.bdg{display:none}.ok .bdg,.bad .bdg{display:inline}
+.ok .bdg circle{fill:#1d8a4c}.bad .bdg circle{fill:#d42c3c}
+.bdg text{font:900 14px Nunito,sans-serif;fill:#fff}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;min-height:62px;padding:10px;border-radius:16px;background:light-dark(#d9e6f2,#1a2d4d)}
+.tag{min-width:118px;min-height:54px;padding:0 14px;border-radius:14px;background:#f3e2b3;color:#3b2a14;border:3px solid #8a5a36;font:800 20px 'Baloo 2',Nunito,sans-serif;touch-action:none;cursor:grab;box-shadow:0 3px 0 #8a5a36}
+.tag[aria-pressed=true]{background:#ffd166;box-shadow:0 0 0 4px #d42c3c}
+.ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:50;margin:0;transform-origin:center;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.trayhint{margin:8px 0 0;text-align:center;color:var(--mut);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.btns .sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+#res{margin:0;font-weight:800}#res.good{color:var(--ok)}#res.warn{color:var(--warn)}
+</style>
+<section class="yard">
+  <div class="wrap">
+    <h2>Anspannplatz</h2>
+    <p>Ziehe die Namensschilder an die Halsbänder – oder tippe erst ein Schild und dann ein Halsband an. Ein Schild am Halsband kannst du antippen, um es zurückzulegen.</p>
+    <div class="scroll">
+<svg id="team" viewBox="0 0 1200 380" aria-label="Acht Rentiere stehen hintereinander vor dem Schlitten, ganz links ist vorne. Jedes trägt ein leeres Namensschild am Halsband.">
+<rect width="1200" height="380" fill="#dfeaf5"/>
+<rect y="300" width="1200" height="80" fill="#f4f8fc"/>
+<path d="M20,36 H190" stroke="#1b2a41" stroke-width="4" stroke-linecap="round"/><path d="M20,36 l16,-10 v20Z" fill="#1b2a41"/>
+<text x="200" y="42" style="font:800 17px Nunito,sans-serif" fill="#1b2a41">Flugrichtung – hier ist vorne</text>
+<g class="spark"><g id="sparks"></g></g>
+<g id="crew"></g>
+<g id="places"></g>
+</svg>
+    </div>
+    <div class="tray" id="tray" aria-label="Namensschilder"></div>
+    <p class="trayhint" id="hint" aria-live="polite"></p>
+    <div class="btns"><button type="button" id="check">Gespann prüfen</button><button type="button" class="sec" id="back">Alle Schilder zurück</button><p id="res" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<style>
+.tips{padding-top:22px;padding-bottom:40px}
+.tips h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px;max-width:75ch}
+.sol{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sol span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:800}
+</style>
+<section class="wrap tips">
+  <h2>Tipps</h2>
+  <div class="tg">
+    <details><summary>Tipp 1</summary><p>Beginne mit den sicheren Plätzen: Rudolph ist ganz vorne (Platz 1), Donner ganz hinten (Platz 8). Dann folgen Dasher und Dancer direkt hinter Rudolph.</p></details>
+    <details><summary>Tipp 2</summary><p>„Direkt hinter“ heißt: auf dem nächsten Platz. „Vor“ ohne „direkt“ heißt nur: irgendwo weiter vorne.</p></details>
+    <details><summary>Tipp 3</summary><p>Für Platz 4 bis 7 bleiben Prancer, Cupid, Blitzen und Comet. Cupid und Blitzen stehen als Paar direkt hintereinander. Prancer muss davor, Comet dahinter.</p></details>
+  </div>
+  <details><summary>Lösung für Lehrkräfte</summary>
+    <div class="sol"><span>1 Rudolph</span><span>2 Dasher</span><span>3 Dancer</span><span>4 Prancer</span><span>5 Cupid</span><span>6 Blitzen</span><span>7 Comet</span><span>8 Donner</span></div>
+    <p>Rudolph, Dasher und Dancer stehen auf Platz 1 bis 3, Donner auf Platz 8. Auf Platz 4 bis 7 muss Prancer vor dem Paar Cupid–Blitzen stehen und Comet danach. Das geht nur als Prancer – Cupid – Blitzen – Comet.</p>
+  </details>
+</section>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const SOL=['Rudolph','Dasher','Dancer','Prancer','Cupid','Blitzen','Comet','Donner'];
+const TRAY=['Comet','Prancer','Donner','Rudolph','Cupid','Dancer','Blitzen','Dasher'];
+const SK='#f3cfae';
+
+/* ---------- Rentier (Blick nach links, Hufe bei y=0) ---------- */
+function deer(p,x,y,s,o={}){
+ const g=el('g',{transform:`translate(${x},${y}) scale(${(o.flip?-1:1)*s},${s})${o.rot?` rotate(${o.rot})`:''}`},p);
+ const c=o.coat||'#9a6a40',dk=o.dark||'#6e4a2c';
+ if(!o.head){
+  for(const lx of [-30,-18,18,30]){el('rect',{x:lx-3.5,y:-50,width:7,height:50,fill:lx===-18||lx===30?dk:c},g);el('rect',{x:lx-4,y:-6,width:8,height:6,fill:'#2a1a12'},g)}
+  el('ellipse',{cx:0,cy:-62,rx:44,ry:22,fill:c},g);
+  el('ellipse',{cx:-4,cy:-53,rx:30,ry:9,fill:'#e2c39a'},g);
+  el('ellipse',{cx:43,cy:-72,rx:7,ry:5,fill:'#f4ead6'},g);
+ }
+ el('path',{d:'M-24,-72 L-44,-110 L-28,-118 L-10,-80Z',fill:c},g);
+ el('path',{d:'M-30,-82 L-44,-108',stroke:'#f4ead6','stroke-width':6,'stroke-linecap':'round',opacity:.8},g);
+ if(!o.calf){el('path',{d:'M-46,-128 q-6,-24 8,-42 M-42,-146 q-12,-4 -20,2 M-40,-158 q8,-8 16,-6',stroke:'#7a5434','stroke-width':4,fill:'none','stroke-linecap':'round'},g);
+  el('path',{d:'M-38,-126 q2,-22 18,-34 M-24,-152 q6,-10 14,-8',stroke:'#8a6040','stroke-width':3.6,fill:'none','stroke-linecap':'round'},g)}
+ el('ellipse',{cx:-36,cy:-128,rx:9,ry:3.6,fill:c,transform:'rotate(-30 -36 -128)'},g);
+ el('ellipse',{cx:-52,cy:-118,rx:18,ry:11,fill:c,transform:'rotate(-14 -52 -118)'},g);
+ el('ellipse',{cx:-66,cy:-112,rx:9,ry:7,fill:'#c8a47c'},g);
+ if(o.red)el('circle',{cx:-74,cy:-113,r:10,fill:'#ff4d4d',opacity:.35},g);
+ el('circle',{cx:-74,cy:-113,r:o.red?5.5:4.5,fill:o.red?'#e0262f':'#2a1a12'},g);
+ el('circle',{cx:-51,cy:-122,r:2.4,fill:'#1b1210'},g);
+ if(o.collar)el('path',{d:'M-42,-104 L-22,-90',stroke:'#c0392b','stroke-width':9,'stroke-linecap':'round'},g);
+ if(o.calf)for(const [sx,sy] of [[-6,-70],[10,-66],[22,-74],[-18,-62]])el('circle',{cx:sx,cy:sy,r:3,fill:'#f4ead6',opacity:.8},g);
+ return g}
+
+/* ---------- Wichtel ---------- */
+function elf(p,x,gy,hat,sw,item,flip){
+ const g=el('g',{transform:`translate(${x},${gy})${flip?' scale(-1,1)':''}`},p);
+ el('rect',{x:-11,y:-26,width:9,height:26,fill:'#3b2f40'},g);el('rect',{x:2,y:-26,width:9,height:26,fill:'#3b2f40'},g);
+ el('ellipse',{cx:-7,cy:-1,rx:8,ry:4,fill:'#2a1f22'},g);el('ellipse',{cx:7,cy:-1,rx:8,ry:4,fill:'#2a1f22'},g);
+ el('path',{d:'M-18,-60 Q0,-68 18,-60 L22,-24 H-22Z',fill:sw},g);
+ el('circle',{cx:0,cy:-74,r:15,fill:SK},g);
+ el('circle',{cx:-5,cy:-75,r:1.8,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-75,r:1.8,fill:'#1b2a41'},g);
+ el('path',{d:'M-5,-68 q5,4 10,0',stroke:'#8a3b2b','stroke-width':1.8,fill:'none'},g);
+ el('path',{d:'M-17,-80 Q-8,-104 14,-118 Q8,-98 17,-80Z',fill:hat},g);el('circle',{cx:15,cy:-119,r:4.5,fill:'#fff'},g);
+ el('rect',{x:-17,y:-84,width:34,height:7,rx:3.5,fill:'#fff'},g);
+ if(item==='hay'){el('rect',{x:-26,y:-118,width:52,height:30,rx:4,fill:'#e8c56a'},g);el('path',{d:'M-26,-108H26M-26,-98H26',stroke:'#c79b3a','stroke-width':2},g);
+  el('path',{d:'M-14,-58 L-20,-92 M14,-58 L20,-92',stroke:sw,'stroke-width':8,'stroke-linecap':'round'},g)}
+ if(item==='barrow'){el('path',{d:'M22,-44 L80,-44 L70,-20 L30,-20Z',fill:'#6f7b8a'},g);el('circle',{cx:76,cy:-12,r:11,fill:'#2a2f38'},g);
+  el('path',{d:'M14,-46 L30,-36',stroke:'#8a6038','stroke-width':5},g);el('path',{d:'M30,-46 q20,-14 44,0',fill:'#e8c56a'},g);
+  el('path',{d:'M12,-52 L24,-44',stroke:sw,'stroke-width':8,'stroke-linecap':'round'},g)}
+ if(item==='bucket'){el('path',{d:'M22,-44 L44,-44 L40,-18 L26,-18Z',fill:'#3c7fc4'},g);el('path',{d:'M22,-44 q11,-16 22,0',stroke:'#2a2f38','stroke-width':2,fill:'none'},g);
+  el('path',{d:'M14,-56 L26,-46',stroke:sw,'stroke-width':8,'stroke-linecap':'round'},g);
+  el('path',{d:'M-40,-30 h-14 M-38,-44 h-18 M-40,-58 h-12',stroke:'#9fb1c6','stroke-width':3,'stroke-linecap':'round'},g)}
+ if(item==='shovel'){el('path',{d:'M12,-58 L48,-8',stroke:'#8a6038','stroke-width':5},g);el('path',{d:'M40,-14 L62,-2 L52,10 L32,0Z',fill:'#9aa3ad'},g);
+  el('path',{d:'M14,-56 L30,-34 M-14,-56 L8,-44',stroke:sw,'stroke-width':8,'stroke-linecap':'round'},g);
+  for(const [a,b] of [[70,-20],[80,-30],[66,-36]])el('circle',{cx:a,cy:b,r:4,fill:'#fff'},g)}
+ return g}
+
+/* ---------- Stall-Szene ---------- */
+(()=>{const T=$('trees');for(let x=10;x<1200;x+=46){const h=50+((x*7)%40);el('path',{d:`M${x},${300-h} L${x+22},300 L${x-22},300Z`,fill:(x/46)%2?'#2f5d4a':'#3b6d55'},T);el('path',{d:`M${x},${300-h} L${x+8},${300-h+18} L${x-8},${300-h+18}Z`,fill:'#fff'},T)}
+ const S=$('s');
+ // Stall
+ el('rect',{x:150,y:190,width:680,height:210,fill:'#a2412f'},S);
+ for(let x=160;x<830;x+=20)el('path',{d:`M${x},190V400`,stroke:'#8a3526','stroke-width':2},S);
+ el('path',{d:'M118,196 L490,86 L862,196Z',fill:'#6e2f2a'},S);
+ el('path',{d:'M118,196 L490,86 L862,196 L840,204 L490,104 L140,204Z',fill:'#fff'},S);
+ el('rect',{x:400,y:138,width:180,height:36,rx:6,fill:'#f4ead6',stroke:'#5a3a22','stroke-width':3},S);
+ el('text',{x:490,y:163,'text-anchor':'middle',style:"font:800 22px 'Baloo 2',sans-serif",fill:'#6e2f2a'},S).textContent='Rentierstall';
+ const COATS=['#9a6a40','#8a5a36','#b07a4a','#7a4e2c','#a67650','#93603a','#b5855a','#86583a'];
+ for(let i=0;i<8;i++){const x=172+i*82;
+  el('rect',{x,y:256,width:66,height:144,fill:'#2a1612'},S);
+  el('rect',{x:x-4,y:252,width:74,height:8,fill:'#5a3a22'},S);
+  if([0,2,3,5,7].includes(i))deer(S,x+(i%2?14:54),376,.72,{head:1,coat:COATS[i],flip:i%2===1});
+  el('rect',{x,y:326,width:66,height:74,fill:'#7a2f22'},S);
+  el('path',{d:`M${x+4},330 L${x+62},396 M${x+62},330 L${x+4},396`,stroke:'#f4ead6','stroke-width':4},S);
+  el('rect',{x:x-2,y:322,width:70,height:7,fill:'#5a3a22'},S);
+  el('path',{d:`M${x+33},228 l6,10 l-6,10 l-6,-10Z`,fill:'#f2c230'},S)}
+ el('path',{d:'M150,400 H830',stroke:'#f1f6fb','stroke-width':6},S);
+ // Heuraufe links
+ el('path',{d:'M14,450 L34,382 M126,450 L106,382 M24,420 H116',stroke:'#7a5434','stroke-width':7},S);
+ el('path',{d:'M28,384 L70,430 L112,384Z',fill:'#e8c56a'},S);
+ for(let x=34;x<110;x+=10)el('path',{d:`M${x},384 L${70+(x-70)*.3},428`,stroke:'#7a5434','stroke-width':3},S);
+ el('path',{d:'M26,382 Q70,360 114,382',fill:'#f0d27c'},S);
+ deer(S,92,476,.6,{calf:1,coat:'#b07a4a',flip:1});
+ el('path',{d:'M44,410 q-6,6 -2,12',stroke:'#e8c56a','stroke-width':3,fill:'none'},S);
+ // Weide rechts mit Zaun
+ for(let x=870;x<1200;x+=56)el('rect',{x,y:372,width:9,height:66,fill:'#7a5434'},S);
+ el('rect',{x:860,y:384,width:340,height:7,fill:'#8a6038'},S);el('rect',{x:860,y:410,width:340,height:7,fill:'#8a6038'},S);
+ deer(S,960,500,.62,{calf:1,coat:'#a67650',rot:-14});
+ el('path',{d:'M1000,500 q20,-26 50,-6',stroke:'#9fb1c6','stroke-width':3,'stroke-dasharray':'5 6',fill:'none'},S);
+ deer(S,1110,522,.6,{calf:1,coat:'#8a5a36',flip:1});
+ el('circle',{cx:1040,cy:520,r:9,fill:'#fff',stroke:'#c9d6e3','stroke-width':2},S);
+ deer(S,1160,450,.5,{calf:1,coat:'#b5855a',rot:10});
+ // Wichtel
+ elf(S,268,486,'#d42c3c','#2f7d4f','hay');
+ elf(S,470,508,'#2f7d4f','#3c7fc4','barrow');
+ elf(S,690,498,'#3c7fc4','#e8b33a','bucket',1);
+ elf(S,800,540,'#8e4fc0','#d9534f','shovel');
+ for(let i=0;i<40;i++)el('circle',{cx:Math.random()*1200,cy:Math.random()*360,r:1.4+Math.random()*1.6,fill:'#fff',opacity:.8},S);
+})();
+
+/* ---------- Anspannplatz ---------- */
+const team=$('team'),CR=$('crew'),PL=$('places');
+const X=i=>92+i*112;
+const COAT=['#8a5a36','#9a6a40','#a67650','#7a4e2c','#b07a4a','#93603a','#86583a','#a0703f'];
+// Zugleine und Schlitten
+el('path',{d:`M${X(0)-24},214 H960`,stroke:'#7a5434','stroke-width':5},CR);
+(()=>{const g=el('g',{},CR);
+ el('path',{d:'M950,300 H1170 Q1196,300 1188,274',fill:'none',stroke:'#c9a227','stroke-width':6,'stroke-linecap':'round'},g);
+ el('path',{d:'M980,300 V280 M1140,300 V280',stroke:'#c9a227','stroke-width':5},g);
+ el('path',{d:'M962,280 L970,208 Q974,190 996,196 L1040,212 L1150,212 Q1176,210 1178,236 L1174,280Z',fill:'#c0262d'},g);
+ el('path',{d:'M970,230 H1176',stroke:'#f2c230','stroke-width':4},g);
+ el('path',{d:'M1060,212 q-6,-60 46,-72 q46,6 40,72Z',fill:'#8a5a36'},g);
+ el('rect',{x:1060,y:162,width:28,height:26,fill:'#2e9e4f'},g);el('rect',{x:1092,y:150,width:24,height:30,fill:'#3c7fc4'},g);
+ el('path',{d:'M1074,162v26M1104,150v30',stroke:'#f2c230','stroke-width':3},g)})();
+const SP=$('sparks');for(let i=0;i<26;i++){const x=Math.random()*1000+120,y=230+Math.random()*90;el('path',{d:`M${x},${y-6}L${x+2},${y-2}L${x+6},${y}L${x+2},${y+2}L${x},${y+6}L${x-2},${y+2}L${x-6},${y}L${x-2},${y-2}Z`,fill:'#f2c230'},SP)}
+const slots=[],place=Array(8).fill(null);
+for(let i=0;i<8;i++){const x=X(i);
+ deer(CR,x,300,1,{coat:COAT[i],collar:1,red:i===0});
+ const g=el('g',{class:'slot empty',tabindex:0,role:'button','data-slot':i},CR);
+ el('path',{d:`M${x-30},208 L${x-30},232`,stroke:'#c0392b','stroke-width':3},g);
+ el('rect',{class:'pl',x:x-82,y:232,width:104,height:34,rx:8},g);
+ const t=el('text',{class:'nm',x:x-30,y:255,'text-anchor':'middle'},g);t.textContent='?';
+ const b=el('g',{class:'bdg'},g);el('circle',{cx:x+20,cy:234,r:11},b);const bt=el('text',{x:x+20,y:239,'text-anchor':'middle'},b);
+ slots.push({g,t,bt});
+ el('circle',{cx:x,cy:336,r:15,fill:i===0?'#f2c230':'#1b2a41'},PL);
+ el('text',{x,y:341,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:i===0?'#3b2a00':'#fff'},PL).textContent=i+1;
+}
+el('text',{x:X(0),y:370,'text-anchor':'middle',style:'font:800 13px Nunito,sans-serif',fill:'#b8860b'},PL).textContent='Rudolphs Platz';
+el('rect',{x:X(0)-88,y:226,width:116,height:46,rx:12,fill:'none',stroke:'#f2c230','stroke-width':4,'stroke-dasharray':'8 5'},CR);
+el('text',{x:X(7),y:370,'text-anchor':'middle',style:'font:800 13px Nunito,sans-serif',fill:'#4a5b75'},PL).textContent='ganz hinten';
+el('text',{x:1070,y:340,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#4a5b75'},PL).textContent='Schlitten';
+slots.forEach((s,i)=>s.g.setAttribute('aria-label',`Halsband auf Platz ${i+1}, leer`));
+
+/* ---------- Schilder ---------- */
+let sel=null,drag=null;
+const tray=$('tray'),hint=t=>{$('hint').textContent=t};
+function render(){
+ tray.innerHTML=TRAY.filter(n=>!place.includes(n)).map(n=>`<button type="button" class="tag" data-name="${n}" aria-pressed="${sel===n}">${n}</button>`).join('');
+ if(!tray.children.length)tray.innerHTML='<span style="align-self:center;font-weight:800;color:var(--mut)">Alle Schilder hängen an den Halsbändern.</span>';
+ slots.forEach((s,i)=>{const n=place[i];s.t.textContent=n||'?';s.g.classList.toggle('empty',!n);
+  s.g.setAttribute('aria-label',`Halsband auf Platz ${i+1}, ${n||'leer'}`)});
+ if(sel)team.dataset.sel=1;else delete team.dataset.sel;
+ const ok=place.every((n,i)=>n===SOL[i]);team.classList.toggle('up',ok);
+ if(ok){$('res').textContent='Super! Das Gespann ist richtig angespannt – Abflug!';$('res').className='good';chip(1);clueState(true)}
+ else if($('res').className==='good'){$('res').textContent='';$('res').className='';chip(0)}
+}
+function unmark(){slots.forEach(s=>s.g.classList.remove('ok','bad'))}
+function put(name,i){const from=place.indexOf(name);if(from===i)return;
+ const old=place[i];if(from>=0)place[from]=old;place[i]=name;sel=null;unmark();render();hint(`${name} hängt jetzt an Platz ${i+1}.`)}
+function slotTap(i){if(sel){put(sel,i);return}
+ if(place[i]){hint(`${place[i]} liegt wieder bei den Schildern.`);place[i]=null;unmark();render()}
+ else hint('Tippe zuerst ein Namensschild an.')}
+function selTag(n){sel=sel===n?null:n;render();if(sel)hint(`${n} ausgewählt – jetzt ein Halsband antippen.`)}
+// Zeiger: Ziehen aus der Ablage oder von einem Halsband
+const startDrag=(e,name,fromSlot)=>{drag={name,fromSlot,x0:e.clientX,y0:e.clientY,moved:false,ghost:null,id:e.pointerId}};
+tray.addEventListener('pointerdown',e=>{const b=e.target.closest('.tag');if(!b)return;startDrag(e,b.dataset.name,-1)});
+team.addEventListener('pointerdown',e=>{const g=e.target.closest('.slot');if(!g)return;const i=+g.dataset.slot;if(place[i]&&!sel){startDrag(e,place[i],i);e.preventDefault()}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;const gh=document.createElement('div');gh.className='tag ghost';gh.textContent=drag.name;document.body.appendChild(gh);drag.ghost=gh;sel=null}
+ if(drag.moved){drag.ghost.style.transform=`translate(${e.clientX-60}px,${e.clientY-28}px) rotate(-4deg)`;e.preventDefault()}},{passive:false});
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+ if(!d.moved){if(d.fromSlot<0)selTag(d.name);return}
+ d.ghost.remove();const hit=document.elementFromPoint(e.clientX,e.clientY),s=hit&&hit.closest&&hit.closest('.slot');
+ if(s)put(d.name,+s.dataset.slot);
+ else if(d.fromSlot>=0&&hit&&hit.closest&&hit.closest('#tray')){place[d.fromSlot]=null;unmark();render();hint(`${d.name} liegt wieder bei den Schildern.`)}
+ else render()});
+addEventListener('pointercancel',()=>{if(drag){if(drag.ghost)drag.ghost.remove();drag=null}});
+// Tippen auf ein besetztes Halsband (ohne Ziehen) legt das Schild zurück
+team.addEventListener('pointerdown',e=>{const g=e.target.closest('.slot');if(!g)return;const i=+g.dataset.slot;
+ if(!place[i]&&!sel)hint('Tippe zuerst ein Namensschild an – oder ziehe es hierher.')});
+team.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.slot');if(!g)return;e.preventDefault();slotTap(+g.dataset.slot)});
+tray.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest('.tag');if(!b)return;e.preventDefault();selTag(b.dataset.name);const f=tray.querySelector(`[data-name="${b.dataset.name}"]`);if(f)f.focus()});
+// Tippen auf Halsband: über click-freie Logik, damit Ziehen und Tippen sich nicht stören
+let downSlot=null;
+team.addEventListener('pointerdown',e=>{const g=e.target.closest('.slot');downSlot=g?{i:+g.dataset.slot,x:e.clientX,y:e.clientY}:null});
+team.addEventListener('pointerup',e=>{if(!downSlot)return;const d=downSlot;downSlot=null;
+ if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8)return;
+ const g=e.target.closest&&e.target.closest('.slot');if(!g||+g.dataset.slot!==d.i)return;
+ if(sel)put(sel,d.i);else if(place[d.i]){hint(`${place[d.i]} liegt wieder bei den Schildern.`);place[d.i]=null;unmark();render()}});
+
+/* ---------- Prüfen ---------- */
+const CL=[
+ ['Rudolph fliegt ganz vorne.',p=>p('Rudolph')===0],
+ ['Dasher fliegt direkt hinter Rudolph.',p=>p('Dasher')===p('Rudolph')+1],
+ ['Dancer fliegt direkt hinter Dasher.',p=>p('Dancer')===p('Dasher')+1],
+ ['Donner bildet den Abschluss.',p=>p('Donner')===7],
+ ['Prancer fliegt vor Cupid.',p=>p('Prancer')<p('Cupid')],
+ ['Cupid fliegt direkt vor Blitzen.',p=>p('Cupid')===p('Blitzen')-1],
+ ['Comet fliegt nach Blitzen.',p=>p('Comet')>p('Blitzen')]];
+const NEED=[['Rudolph'],['Dasher','Rudolph'],['Dancer','Dasher'],['Donner'],['Prancer','Cupid'],['Cupid','Blitzen'],['Comet','Blitzen']];
+$('cl').innerHTML=CL.map((c,i)=>`<li><span>${i+1}</span><span>${c[0]}</span><b id="c${i}"></b></li>`).join('');
+function clueState(show){const p=n=>place.indexOf(n);
+ CL.forEach((c,i)=>{const b=$('c'+i);if(!show){b.textContent='';return}
+  if(NEED[i].some(n=>p(n)<0)){b.textContent='noch offen';b.className='o'}else{const r=c[1](p);b.textContent=r?'stimmt ✓':'stimmt nicht';b.className=r?'y':'n'}})}
+function chip(ok){const c=$('k');c.textContent=ok?'gelöst ✓':'offen';c.classList.toggle('done',!!ok)}
+$('check').onclick=()=>{let r=0,f=0;slots.forEach((s,i)=>{s.g.classList.remove('ok','bad');if(!place[i])return;f++;const ok=place[i]===SOL[i];s.g.classList.add(ok?'ok':'bad');s.bt.textContent=ok?'✓':'✗';if(ok)r++});
+ clueState(true);const o=$('res');
+ if(!f){o.textContent='Hänge zuerst Namensschilder an die Halsbänder.';o.className='warn';return}
+ if(r===8){o.textContent='Super! Das Gespann ist richtig angespannt – Abflug!';o.className='good';chip(1)}
+ else{o.textContent=`${r} von 8 Rentieren haben das richtige Schild`+(f<8?` – ${8-f} Halsbänder sind noch leer.`:'.')+' Schau in die Hinweise, welche noch nicht stimmen.';o.className='warn';chip(0)}};
+$('back').onclick=()=>{place.fill(null);sel=null;unmark();clueState(false);$('res').textContent='';$('res').className='';chip(0);render();hint('Alle Schilder liegen wieder in der Ablage.')};
+render();
+}
+</script>
+</body>
+</html>

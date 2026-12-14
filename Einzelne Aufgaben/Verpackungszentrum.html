@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verpackungszentrum</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zu Gewichten und Größen: Im Verpackungszentrum laufen die Förderbänder auf Hochtouren. Drei Wichtel packen ein Familienpaket, beladen einen Lieferwagen bis 1,5 Tonnen und suchen das fehlende Gewicht eines Schals. Die Kinder tragen ihre Rechnungen in Pack-, Lade- und Inhaltslisten ein, gegebene Angaben stehen schon drin. Umrechnen zwischen kg, g und t, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffdf4,#1c2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+.disp{font:800 15px ui-monospace,Menlo,Consolas,monospace}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Verpackungszentrum</h1>
+    <p>Kurz vor den Feiertagen laufen die Förderbänder auf Hochtouren.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="Ein Verpackungszentrum mit Förderbändern voller Päckchen. Links packt Lena ein Familienpaket mit Brettspiel, Büchern und Lebkuchen auf einer Waage. In der Mitte belädt Fahrer Fritz einen Lieferwagen mit zwei Paletten, daneben stehen 15 Kisten. Rechts packt Paul einen Pelzmantel, Stiefel und einen Schal in ein Paket auf einer Waage.">
+<defs>
+  <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2233"/><stop offset="1" stop-color="#4a3f52"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#hall)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{padding-top:30px;padding-bottom:6px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p{font-size:18px;margin:0;max-width:75ch}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+@media(max-width:860px){.task{grid-template-columns:minmax(0,1fr)}}
+.task h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.task .txt p{margin:0 0 10px}
+.task ul{margin:0 0 10px;padding-left:1.2em}.task li{margin:3px 0}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800}
+.list{background:var(--paper);border-radius:6px;padding:16px 18px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:26px solid #8a5a36;position:relative}
+.list::before{content:"";position:absolute;top:-34px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:6px;background:#c0c7cf;border:2px solid #8a939e}
+.list h3{font:700 28px Caveat,cursive;margin-bottom:6px}
+.list table{width:100%;border-collapse:collapse}
+.list th,.list td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.list th{font-size:13px;color:var(--mut);font-weight:800}
+.list td.v{text-align:right;white-space:nowrap}
+.list .pre{font:700 22px Caveat,cursive;color:#2a5a9a}
+.list .sum td{border-top:2px solid var(--ink);font-weight:800}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:right;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.6em}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.unit{font-weight:800;margin-left:4px}
+.yn{display:inline-flex;gap:6px}
+.yn button{min-width:70px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.yn button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.yn.ok button[aria-pressed=true]{background:#1d8a4c;border-color:#1d8a4c}.yn.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 220px}.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+details{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0}
+summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:6px 0 4px}
+.extra{font-size:15px;color:var(--mut);margin-top:8px}
+.tag{display:inline-block;font:800 12px Nunito,sans-serif;background:var(--card);color:var(--mut);border-radius:99px;padding:2px 8px;margin-left:6px}
+</style>
+<main class="wrap">
+<section class="intro">
+  <h2>Hilf dem Team beim Wiegen! <span class="chip" id="kAll">0 von 3 Listen fertig</span></h2>
+  <p>Kurz vor den Feiertagen laufen die Förderbänder im Verpackungszentrum auf Hochtouren. Drei Wichtel packen und laden – und am Ende muss jeder in seine Liste eintragen, was wie viel wiegt. Was schon feststeht, haben sie bereits eingetragen. Hilf ihnen bei den fehlenden Zahlen!</p>
+</section>
+
+<!-- Aufgabe 1 -->
+<section class="task" id="t1">
+  <div class="txt">
+    <h2>Aufgabe 1: Das große Familienpaket <span class="chip" id="k1">offen</span></h2>
+    <p>Mitarbeiterin Lena packt ein großes Paket für eine Familie. In den Karton legt sie:</p>
+    <ul><li>ein Brettspiel (1 kg 250 g)</li><li>zwei Bücher (je 650 g)</li><li>eine Tüte Lebkuchen (400 g)</li><li>den leeren Karton selbst, der 350 g wiegt.</li></ul>
+    <p class="q">Wie schwer ist das fertige Paket insgesamt? Gib das Ergebnis in Kilogramm und Gramm an.</p>
+    <details><summary>Tipp</summary><p>Rechne zuerst alles in Gramm um: 1 kg = 1 000 g. Vergiss nicht, dass es zwei Bücher sind!</p></details>
+  </div>
+  <div class="list">
+    <h3>Lenas Packliste</h3>
+    <table>
+      <thead><tr><th>Was?</th><th>Anzahl</th><th>Gewicht</th><th style="text-align:right">zusammen in g</th></tr></thead>
+      <tbody>
+        <tr><td>Brettspiel</td><td>1</td><td class="pre">1 kg 250 g</td><td class="v"><input class="num" data-a="1250" inputmode="numeric" autocomplete="off" aria-label="Brettspiel in Gramm"><span class="unit">g</span></td></tr>
+        <tr><td>Bücher</td><td>2</td><td class="pre">je 650 g</td><td class="v"><input class="num" data-a="1300" inputmode="numeric" autocomplete="off" aria-label="Zwei Bücher in Gramm"><span class="unit">g</span></td></tr>
+        <tr><td>Lebkuchen</td><td>1</td><td class="pre">400 g</td><td class="v pre">400 g</td></tr>
+        <tr><td>Karton (leer)</td><td>1</td><td class="pre">350 g</td><td class="v pre">350 g</td></tr>
+        <tr class="sum"><td colspan="3">Paket insgesamt</td><td class="v"><input class="num" data-a="3300" inputmode="numeric" autocomplete="off" aria-label="Paket insgesamt in Gramm"><span class="unit">g</span></td></tr>
+        <tr><td colspan="3">… in Kilogramm und Gramm</td><td class="v"><input class="num s" data-a="3" inputmode="numeric" autocomplete="off" aria-label="Kilogramm"><span class="unit">kg</span> <input class="num s" data-a="300" inputmode="numeric" autocomplete="off" aria-label="Gramm"><span class="unit">g</span></td></tr>
+      </tbody>
+    </table>
+    <div class="row"><button type="button" data-chk="1">Liste prüfen</button><p class="out" id="o1" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<!-- Aufgabe 2 -->
+<section class="task" id="t2">
+  <div class="txt">
+    <h2>Aufgabe 2: Der Lieferwagen wird beladen <span class="chip" id="k2">offen</span></h2>
+    <p>Ein kleiner Lieferwagen darf maximal 1,5 Tonnen (1 500 kg) laden. Der Fahrer Fritz hat bereits zwei große Paletten mit jeweils 580 kg eingeladen. Jetzt stehen noch 15 gleich schwere Kisten bereit. Jede Kiste wiegt 25 kg.</p>
+    <p class="q">Darf der Fahrer alle 15 Kisten noch einladen, ohne das zulässige Gesamtgewicht zu überschreiten?</p>
+    <details><summary>Tipp</summary><p>Rechne aus, wie schwer die Paletten und wie schwer die Kisten zusammen sind. Vergleiche dann mit 1 500 kg.</p></details>
+  </div>
+  <div class="list">
+    <h3>Fritz’ Ladeliste</h3>
+    <table>
+      <thead><tr><th>Was?</th><th>Anzahl</th><th>Gewicht</th><th style="text-align:right">zusammen in kg</th></tr></thead>
+      <tbody>
+        <tr><td>Paletten</td><td>2</td><td class="pre">je 580 kg</td><td class="v"><input class="num" data-a="1160" inputmode="numeric" autocomplete="off" aria-label="Zwei Paletten in Kilogramm"><span class="unit">kg</span></td></tr>
+        <tr><td>Kisten</td><td>15</td><td class="pre">je 25 kg</td><td class="v"><input class="num" data-a="375" inputmode="numeric" autocomplete="off" aria-label="15 Kisten in Kilogramm"><span class="unit">kg</span></td></tr>
+        <tr class="sum"><td colspan="3">Ladung insgesamt</td><td class="v"><input class="num" data-a="1535" inputmode="numeric" autocomplete="off" aria-label="Ladung insgesamt in Kilogramm"><span class="unit">kg</span></td></tr>
+        <tr><td colspan="3">erlaubt (1,5 t)</td><td class="v pre">1 500 kg</td></tr>
+        <tr><td colspan="3">Darf Fritz alle 15 Kisten einladen?</td><td class="v"><span class="yn" id="yn" role="group" aria-label="Ja oder nein"><button type="button" data-y="ja" aria-pressed="false">Ja</button><button type="button" data-y="nein" aria-pressed="false">Nein</button></span></td></tr>
+      </tbody>
+    </table>
+    <p class="extra">Zusatzfrage <span class="tag">freiwillig</span>: Wie viele Kisten darf Fritz höchstens einladen? <input class="num s" id="max" data-x="13" inputmode="numeric" autocomplete="off" aria-label="Höchstens so viele Kisten"> Kisten</p>
+    <div class="row"><button type="button" data-chk="2">Liste prüfen</button><p class="out" id="o2" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<!-- Aufgabe 3 -->
+<section class="task" id="t3">
+  <div class="txt">
+    <h2>Aufgabe 3: Fehlende Gewichte <span class="chip" id="k3">offen</span></h2>
+    <p>Auf dem Packtisch liegt ein Paket, das insgesamt genau 5 kg wiegt. Darin befinden sich ein schwerer Pelzmantel (2 kg 800 g), ein Paar Stiefel (1 450 g) und ein Schal. Das Gewicht des Kartons wird hier nicht mitgezählt.</p>
+    <p class="q">Wie viel Gramm wiegt der Schal?</p>
+    <details><summary>Tipp</summary><p>Rechne alles in Gramm um. Zieh dann vom Gesamtgewicht ab, was du schon kennst.</p></details>
+  </div>
+  <div class="list">
+    <h3>Pauls Inhaltsliste</h3>
+    <table>
+      <thead><tr><th>Was?</th><th>Gewicht laut Zettel</th><th style="text-align:right">in g</th></tr></thead>
+      <tbody>
+        <tr><td>Paket (ohne Karton)</td><td class="pre">5 kg</td><td class="v"><input class="num" data-a="5000" inputmode="numeric" autocomplete="off" aria-label="Paket in Gramm"><span class="unit">g</span></td></tr>
+        <tr><td>Pelzmantel</td><td class="pre">2 kg 800 g</td><td class="v"><input class="num" data-a="2800" inputmode="numeric" autocomplete="off" aria-label="Pelzmantel in Gramm"><span class="unit">g</span></td></tr>
+        <tr><td>Stiefel</td><td class="pre">1 450 g</td><td class="v pre">1 450 g</td></tr>
+        <tr><td>Karton</td><td class="pre">wird nicht gezählt</td><td class="v pre">–</td></tr>
+        <tr class="sum"><td colspan="2">Schal</td><td class="v"><input class="num" data-a="750" inputmode="numeric" autocomplete="off" aria-label="Schal in Gramm"><span class="unit">g</span></td></tr>
+      </tbody>
+    </table>
+    <div class="row"><button type="button" data-chk="3">Liste prüfen</button><p class="out" id="o3" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<details style="margin:10px 0 40px"><summary>Lösung für Lehrkräfte</summary>
+  <p><strong>Aufgabe 1:</strong> 1 250 g + 2 · 650 g + 400 g + 350 g = 1 250 g + 1 300 g + 400 g + 350 g = 3 300 g = <strong>3 kg 300 g</strong>.</p>
+  <p><strong>Aufgabe 2:</strong> 2 · 580 kg = 1 160 kg; 15 · 25 kg = 375 kg; zusammen 1 535 kg. Das sind 35 kg mehr als die erlaubten 1 500 kg – <strong>nein</strong>, er darf nicht alle Kisten einladen. Frei sind nur 1 500 kg − 1 160 kg = 340 kg, das reicht für höchstens 13 Kisten (325 kg).</p>
+  <p><strong>Aufgabe 3:</strong> 5 000 g − 2 800 g − 1 450 g = <strong>750 g</strong>.</p>
+</details>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.flip?' scale(-1,1)':''}`},p);
+ el('rect',{x:-12,y:-30,width:10,height:30,fill:'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ el('path',{d:'M-14,-70 V-30 M14,-70 V-30',stroke:'#2a5a9a','stroke-width':5},g);el('rect',{x:-16,y:-56,width:32,height:26,rx:3,fill:'#2a5a9a'},g);
+ el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+ for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+ el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+ el('path',{d:'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:'none'},g);
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36);
+ if(o.name){el('rect',{x:-30,y:8,width:60,height:22,rx:7,fill:'#fff'},g);el('text',{x:0,y:24,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+const box=(p,x,y,w,h,c)=>{el('rect',{x,y:y-h,width:w,height:h,fill:c||'#c58b52',stroke:'#7a5434','stroke-width':1.5},p);el('path',{d:`M${x+w/2},${y-h}v${h}M${x},${y-h/2}h${w}`,stroke:'#e8d5b0','stroke-width':3},p)};
+function scale(p,x,y,w,id,label,dw=88){const g=el('g',{transform:`translate(${x},${y})`},p);
+ el('rect',{x:-w/2,y:-14,width:w,height:14,rx:4,fill:'#8a93a3'},g);el('rect',{x:-w/2-6,y:-20,width:w+12,height:8,rx:3,fill:'#b8c1cd'},g);
+ el('rect',{x:-dw/2,y:-2,width:dw,height:26,rx:5,fill:'#1b2330',stroke:'#6f7b8a','stroke-width':2},g);
+ el('text',{x:0,y:16,'text-anchor':'middle',class:'disp',fill:'#7fe0a0',id},g).textContent=label;
+ return g}
+
+/* ---------- Szene ---------- */
+(()=>{const S=$('s');
+ for(let x=0;x<=1200;x+=100)el('path',{d:`M${x},0 L${x+50},44 L${x+100},0`,stroke:'#5a4f66','stroke-width':5,fill:'none'},S);
+ el('path',{d:'M0,44H1200',stroke:'#5a4f66','stroke-width':6},S);
+ for(let x=100;x<1200;x+=250)el('path',{d:`M${x-30},50 L${x-110},300 L${x+110},300 L${x+30},50Z`,fill:'#fff6c2',opacity:.05},S);
+ el('rect',{x:0,y:50,width:1200,height:230,fill:'#3a3144'},S);
+ el('rect',{x:420,y:66,width:360,height:50,rx:10,fill:'#d42c3c',stroke:'#fff','stroke-width':3},S);
+ el('text',{x:600,y:101,'text-anchor':'middle',style:"font:800 28px 'Baloo 2',sans-serif",fill:'#fff'},S).textContent='Verpackungszentrum';
+ // Förderbänder oben, Rutsche
+ const belt=(x1,y1,x2,y2)=>{el('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:'#22272f','stroke-width':30,'stroke-linecap':'round'},S);el('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:'#3a404b','stroke-width':20,'stroke-linecap':'round'},S);
+  const L=Math.hypot(x2-x1,y2-y1);for(let t=0;t<L;t+=24)el('circle',{cx:x1+(x2-x1)*t/L,cy:y1+(y2-y1)*t/L+13,r:2.6,fill:'#8a93a3'},S);
+  for(let t=40;t<L;t+=120)el('path',{d:`M${x1+(x2-x1)*t/L},${y1+(y2-y1)*t/L+15} v60`,stroke:'#6f7b8a','stroke-width':4},S)};
+ belt(20,170,1180,170);belt(40,240,560,220);belt(660,220,1160,240);
+ const PC=['#c58b52','#d9a06a','#e8b33a','#d42c3c','#3c7fc4','#2f7d4f'];
+ for(let i=0;i<14;i++){const x=40+i*82,w=26+(i*7)%20,h=18+(i*5)%14;box(S,x,160,w,h,PC[i%6]);if(i%6>2)el('path',{d:`M${x+w/2},${160-h} q-8,-8 0,-10 q8,2 0,10`,fill:'#f2c230'},S)}
+ for(let i=0;i<6;i++){box(S,70+i*80,232-i*2,26,18,PC[(i+2)%6])}
+ for(let i=0;i<6;i++){box(S,690+i*80,226+i*2,28,20,PC[(i+4)%6])}
+ // Boden
+ el('path',{d:'M0,280 H1200 V600 H0Z',fill:'#5a5060'},S);
+ for(let i=0;i<7;i++)el('path',{d:`M${i*220-200},600 L${i*220+60},280`,stroke:'#665c6d','stroke-width':3},S);
+ el('path',{d:'M0,280 H1200',stroke:'#2a2233','stroke-width':4},S);
+ // Station 1: Lena
+ el('rect',{x:30,y:430,width:300,height:14,rx:3,fill:'#a8743f'},S);el('rect',{x:44,y:444,width:10,height:150,fill:'#7a5434'},S);el('rect',{x:306,y:444,width:10,height:150,fill:'#7a5434'},S);
+ scale(S,190,430,140,'d1','? kg');
+ el('path',{d:'M130,410 L250,410 L246,330 L134,330Z',fill:'#c58b52',stroke:'#7a5434','stroke-width':2},S);
+ el('path',{d:'M134,330 L112,300 M246,330 L268,300',stroke:'#c58b52','stroke-width':10,'stroke-linecap':'round'},S);
+ el('rect',{x:148,y:300,width:70,height:44,rx:3,fill:'#3c7fc4',stroke:'#1f4f8a','stroke-width':2,transform:'rotate(-6 183 322)'},S);
+ el('text',{x:183,y:328,'text-anchor':'middle',style:"font:800 12px 'Baloo 2',sans-serif",fill:'#fff',transform:'rotate(-6 183 322)'},S).textContent='Spiel';
+ el('rect',{x:206,y:312,width:16,height:40,fill:'#2f7d4f',stroke:'#1f5a3a'},S);el('rect',{x:224,y:316,width:16,height:36,fill:'#d42c3c',stroke:'#8a1f28'},S);
+ el('path',{d:'M58,420 q-6,-40 20,-50 q26,10 20,50Z',fill:'#e8d6b0',stroke:'#a8743f','stroke-width':2},S);
+ el('circle',{cx:78,cy:392,r:10,fill:'#a0602e'},S);el('text',{x:78,y:416,'text-anchor':'middle',style:'font:800 9px Nunito,sans-serif',fill:'#7a3e14'},S).textContent='Lebkuchen';
+ elf(S,290,566,'#d42c3c','#e36a8f',{hair:'#c2410c',name:'Lena',lh:[-30,-90],rh:[20,-40]});
+ // Station 2: Lieferwagen und Kisten
+ const V=el('g',{transform:'translate(440,560)'},S);
+ el('path',{d:'M0,0 V-170 H240 V0Z',fill:'#e6e9ee',stroke:'#8a93a3','stroke-width':3},V);
+ el('path',{d:'M240,0 V-120 L300,-120 L330,-70 V0Z',fill:'#f2c230',stroke:'#a87d00','stroke-width':3},V);
+ el('path',{d:'M250,-112 L296,-112 L318,-74 H250Z',fill:'#cfe6ff',stroke:'#a87d00','stroke-width':2},V);
+ el('rect',{x:10,y:-160,width:220,height:150,fill:'#3a404b'},V);
+ for(const [x,w] of [[24,92],[124,92]]){el('rect',{x,y:-26,width:w,height:12,fill:'#a8743f'},V);for(let k=0;k<3;k++)el('rect',{x:x+4+k*30,y:-14,width:22,height:6,fill:'#7a5434'},V);
+  box(V,x+6,-26,40,34,'#c58b52');box(V,x+48,-26,40,34,'#d9a06a');box(V,x+6,-60,40,30,'#d9a06a');box(V,x+48,-60,40,30,'#c58b52')}
+ for(const cx of [70,280])el('circle',{cx,cy:4,r:24,fill:'#2a2f38',stroke:'#14181f','stroke-width':4},V),el('circle',{cx,cy:4,r:9,fill:'#8a93a3'},V);
+ el('rect',{x:30,y:-210,width:190,height:34,rx:8,fill:'#fff',stroke:'#d42c3c','stroke-width':3},V);
+ el('text',{x:125,y:-187,'text-anchor':'middle',id:'vs',style:"font:800 17px 'Baloo 2',sans-serif",fill:'#d42c3c'},V).textContent='max. 1,5 t';
+ // 15 Kisten
+ for(let i=0;i<15;i++){const c=i%5,r=Math.floor(i/5),x=800+c*30,y=592-r*28;el('rect',{x,y:y-26,width:28,height:26,fill:'#c58b52',stroke:'#7a5434','stroke-width':1.5},S);el('path',{d:`M${x+2},${y-24} L${x+26},${y-2} M${x+26},${y-24} L${x+2},${y-2}`,stroke:'#a8743f','stroke-width':1.5},S)}
+ el('rect',{x:800,y:494,width:148,height:20,rx:5,fill:'#fff'},S);el('text',{x:874,y:509,'text-anchor':'middle',style:'font:800 12px Nunito,sans-serif',fill:'#14223a'},S).textContent='15 Kisten · je 25 kg';
+ elf(S,770,566,'#2f7d4f','#e8b33a',{name:'Fritz',lh:[-30,-60],rh:[28,-60]});
+ el('rect',{x:741,y:494,width:58,height:24,fill:'#c58b52',stroke:'#7a5434','stroke-width':1.5},S);
+ // Station 3: Paul
+ el('rect',{x:960,y:430,width:220,height:14,rx:3,fill:'#a8743f'},S);el('rect',{x:972,y:444,width:10,height:150,fill:'#7a5434'},S);el('rect',{x:1158,y:444,width:10,height:150,fill:'#7a5434'},S);
+ scale(S,1080,430,130,'d3','5,000 kg',124);
+ el('path',{d:'M1024,410 L1136,410 L1132,350 L1028,350Z',fill:'#c58b52',stroke:'#7a5434','stroke-width':2},S);
+ el('path',{d:'M1034,354 q20,-40 46,-30 q26,-10 46,30Z',fill:'#7a4e2c'},S);for(let k=0;k<6;k++)el('path',{d:`M${1040+k*14},350 q4,-10 0,-20`,stroke:'#9a6a40','stroke-width':3,fill:'none'},S);
+ el('path',{d:'M1100,346 l6,-36 h14 l2,30 h10 v10Z',fill:'#3a2a1a'},S);
+ el('path',{d:'M1040,350 q30,-20 64,-6',stroke:'#d42c3c','stroke-width':8,fill:'none','stroke-linecap':'round'},S);el('path',{d:'M1040,350 q30,-20 64,-6',stroke:'#fff','stroke-width':8,fill:'none','stroke-dasharray':'6 8'},S);
+ elf(S,1000,566,'#3c7fc4','#2a9d8f',{name:'Paul',lh:[-26,-40],rh:[30,-88]});
+ for(let i=0;i<30;i++)el('circle',{cx:Math.random()*1200,cy:60+Math.random()*200,r:1.2,fill:'#fff',opacity:.3},S);
+})();
+
+/* ---------- Listen prüfen ---------- */
+const clean=v=>v.replace(/[\s.]/g,'').replace(',','');
+document.querySelectorAll('.num').forEach(n=>n.addEventListener('input',()=>{n.value=n.value.replace(/[^\d.\s]/g,'');n.classList.remove('ok','bad')}));
+let yn=null;
+$('yn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;yn=b.dataset.y;$('yn').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('yn').classList.remove('ok','bad')});
+const done={1:0,2:0,3:0};
+function chip(n,ok){const c=$('k'+n);c.textContent=ok?'gelöst ✓':'offen';c.classList.toggle('done',!!ok);done[n]=ok?1:0;
+ const t=Object.values(done).reduce((a,b)=>a+b,0),k=$('kAll');k.textContent=t===3?'alle 3 Listen fertig ✓':`${t} von 3 Listen fertig`;k.classList.toggle('done',t===3)}
+const MSG={1:'Richtig! Das Paket wiegt 3 300 g = 3 kg 300 g.',2:'Richtig! 1 160 kg + 375 kg = 1 535 kg – das sind 35 kg zu viel. Fritz darf nicht alle 15 Kisten einladen.',3:'Richtig! Der Schal wiegt 750 g.'};
+document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{const n=+b.dataset.chk,sec=$('t'+n),ins=[...sec.querySelectorAll('.num[data-a]')];let r=0,f=0;
+ ins.forEach(i=>{const v=clean(i.value);if(v===''){i.classList.remove('ok','bad');return}f++;const ok=+v===+i.dataset.a;i.classList.toggle('ok',ok);i.classList.toggle('bad',!ok);if(ok)r++});
+ let total=ins.length;
+ if(n===2){total++;if(yn){f++;const ok=yn==='nein';$('yn').classList.toggle('ok',ok);$('yn').classList.toggle('bad',!ok);if(ok)r++}
+  const m=$('max'),mv=clean(m.value);if(mv!==''){const ok=+mv===13;m.classList.toggle('ok',ok);m.classList.toggle('bad',!ok)}}
+ const o=$('o'+n);
+ if(r===total){o.textContent=MSG[n]+(n===2&&clean($('max').value)==='13'?' Und höchstens 13 Kisten passen noch – super!':'');o.className='out good';chip(n,1);
+  if(n===1)$('d1').textContent='3,300 kg';if(n===2)$('vs').textContent='1535 kg – zu viel!';if(n===3)$('d3').textContent='Schal: 750 g'}
+ else{o.textContent=`${r} von ${total} Einträgen stimmen`+(f<total?` – ${total-f} ${total-f>1?'sind':'ist'} noch leer.`:'.')+' Rote Felder noch einmal nachrechnen.';o.className='out warn';chip(n,0)}});
+}
+</script>
+</body>
+</html>

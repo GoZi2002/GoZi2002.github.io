@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wichtelhafen</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zum Verdoppeln und Halbieren: Im Wichtelhafen liegen drei Schiffe – Tannenente, Zuckerstern und Schneeflocke – mit Geschenkstapeln. Die Kinder zählen die Geschenke durch Antippen oder rechnen mit doppelt so viele und halb so viele und tragen alles in die Ladeliste ein. Bei richtiger Lösung fahren die Schiffe los. Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffaf0,#1c2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+.intro{padding-top:30px;padding-bottom:6px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p{font-size:18px;margin:0 0 10px;max-width:78ch}
+.intro ul{margin:0 0 10px;padding-left:1.2em;max-width:78ch}.intro li{margin:3px 0}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;max-width:78ch}
+section.part{padding:22px 0;border-top:1px solid var(--line)}
+section.part h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+section.part>p{margin:0 0 12px;max-width:78ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 240px}.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:right;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.6em;text-align:center}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.pre{font:700 22px Caveat,cursive;color:light-dark(#2a5a9a,#9cc4ff)}
+details{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0;max-width:900px}
+summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:6px 0 4px}
+details.sol{margin:10px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Wichtelhafen</h1>
+    <p>Am Leuchtturm schaukeln drei Wichtelschiffe voller Geschenke.</p>
+  </div>
+</header>
+<style>
+.ship{transition:transform 5s cubic-bezier(.5,0,.8,1)}
+.bob{animation:bob 3s ease-in-out infinite alternate}
+.bob.b{animation-delay:-1s}.bob.c{animation-delay:-2s}
+@keyframes bob{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(5px) rotate(.6deg)}}
+.beam{transform-box:view-box;transform-origin:80px 112px;animation:beam 6s linear infinite}
+@keyframes beam{0%{transform:scaleX(1)}25%{transform:scaleX(.1)}50%{transform:scaleX(-1)}75%{transform:scaleX(.1)}100%{transform:scaleX(1)}}
+.gift{cursor:pointer}
+.gift .chk{opacity:0;transition:opacity .2s}
+.gift.on .chk{opacity:1}
+.snow{animation:snow 9s linear infinite;pointer-events:none}
+@keyframes snow{from{transform:translateY(-600px)}to{transform:translateY(0)}}
+.load{background:var(--paper);border-radius:6px;padding:16px 18px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12);border-top:26px solid #2a5a9a;max-width:720px;position:relative}
+.load h3{font:700 30px Caveat,cursive;margin-bottom:6px}
+.load table{width:100%;border-collapse:collapse}
+.load th,.load td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.load th{font-size:14px;color:var(--mut)}
+.load td.r{text-align:right;white-space:nowrap}
+.load .sum td{border-top:2px solid var(--ink);font-weight:800}
+.cnt{font-weight:800;color:var(--mut);font-size:15px}
+</style>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="Der verschneite Wichtelhafen bei Nacht: Links leuchtet ein Leuchtturm. Am Steg liegen drei kleine Schiffe mit Geschenkstapeln: die Tannenente, der Zuckerstern und die Schneeflocke. Im Stapel der Schneeflocke ist eine verdächtige Lücke. Die Geschenke kann man antippen, um sie zu zählen.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1838"/><stop offset="1" stop-color="#2d4a8a"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3f7a"/><stop offset="1" stop-color="#0f2450"/></linearGradient>
+  <linearGradient id="lb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="intro">
+  <h2>Drei Schiffe, viele Geschenke <span class="chip" id="kAll">offen</span></h2>
+  <p>Im Wichtelhafen liegen drei Schiffe:</p>
+  <ul>
+    <li>Die <strong>Tannenente</strong> transportiert 10 Geschenke.</li>
+    <li>Der <strong>Zuckerstern</strong> transportiert doppelt so viele.</li>
+    <li>Die <strong>Schneeflocke</strong> transportiert halb so viele wie der Zuckerstern.</li>
+  </ul>
+  <p class="q">Wie viele Geschenke transportieren alle drei Schiffe zusammen?</p>
+  <p style="margin-top:10px">Tipp die Geschenke im Bild an, um sie zu zählen, oder rechne. Erst wenn die Ladeliste stimmt, dürfen die Schiffe ablegen!</p>
+</section>
+<section class="part">
+  <h2>Die Ladeliste des Hafenmeisters</h2>
+  <div class="load">
+    <h3>Ladeliste Wichtelhafen</h3>
+    <table>
+      <thead><tr><th>Schiff</th><th>Was steht im Text?</th><th class="r">Geschenke</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tannenente</strong><br><span class="cnt" id="c0">gezählt: 0</span></td><td class="pre">10 Geschenke</td><td class="r"><input class="num s" data-a="10" inputmode="numeric" autocomplete="off" aria-label="Geschenke auf der Tannenente"></td></tr>
+        <tr><td><strong>Zuckerstern</strong><br><span class="cnt" id="c1">gezählt: 0</span></td><td class="pre">doppelt so viele wie die Tannenente</td><td class="r"><input class="num s" data-a="20" inputmode="numeric" autocomplete="off" aria-label="Geschenke auf dem Zuckerstern"></td></tr>
+        <tr><td><strong>Schneeflocke</strong><br><span class="cnt" id="c2">gezählt: 0</span></td><td class="pre">halb so viele wie der Zuckerstern</td><td class="r"><input class="num s" data-a="10" inputmode="numeric" autocomplete="off" aria-label="Geschenke auf der Schneeflocke"></td></tr>
+        <tr class="sum"><td colspan="2">Alle drei Schiffe zusammen</td><td class="r"><input class="num s" data-a="40" inputmode="numeric" autocomplete="off" aria-label="Geschenke zusammen"></td></tr>
+      </tbody>
+    </table>
+    <div class="row"><button type="button" id="chk">Ladeliste prüfen</button><button type="button" class="sec" id="back" hidden>Schiffe zurückholen</button><p class="out" id="out" aria-live="polite"></p></div>
+  </div>
+  <details><summary>Tipp 1</summary><p><strong>Doppelt so viele</strong> heißt: zweimal so viele. Rechne 2 · 10.</p></details>
+  <details><summary>Tipp 2</summary><p><strong>Halb so viele wie der Zuckerstern</strong> heißt: Teile die Geschenke vom Zuckerstern durch 2.</p></details>
+  <details><summary>Tipp 3</summary><p>Schau dir die Schneeflocke genau an: Im Stapel ist eine Lücke. Zähl nach, ob die Zahl zu deiner Rechnung passt!</p></details>
+</section>
+<details class="sol"><summary>Lösung für Lehrkräfte</summary>
+  <p>Tannenente 10 · Zuckerstern 2 · 10 = 20 · Schneeflocke 20 : 2 = 10.</p>
+  <p>Zusammen: 10 + 20 + 10 = <strong>40 Geschenke</strong>.</p>
+  <p>Die „verdächtige Lücke“ im Stapel der Schneeflocke zeigt: Sie hat genauso viel Platz wie der Zuckerstern, trägt aber nur die Hälfte. Wer zählt, kommt ebenfalls auf 10, 20 und 10.</p>
+</details>
+</main>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,style,fill,anchor='middle')=>{const t=el('text',{x,y,'text-anchor':anchor,style,fill},p);t.textContent=s;return t};
+const star=(cx,cy,R,r,n=5)=>{let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.s?` scale(${o.s})`:''}${o.flip?' scale(-1,1)':''}`},p);
+ if(!o.noLegs){el('rect',{x:-12,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g)}
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ if(o.apron){el('rect',{x:-15,y:-60,width:30,height:32,rx:4,fill:o.apron},g)}
+ else{el('path',{d:'M-24,-34 H24',stroke:'#00000033','stroke-width':4},g)}
+ if(o.back){ // Rückenansicht
+  el('circle',{cx:0,cy:-86,r:17,fill:o.hair||'#8a5a2b'},g);
+  for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ }else{
+  el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+  for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+  if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+  if(o.braids)for(const s of [-1,1]){el('path',{d:`M${s*16},-86 q${s*8},20 ${s*4},38`,stroke:o.braids,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:s*20,cy:-48,r:4,fill:'#d42c3c'},g)}
+  el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+  el('ellipse',{cx:-10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);el('ellipse',{cx:10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);
+  el('path',{d:o.open?'M-6,-80 q6,8 12,0Z':'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:o.open?'#8a3b2b':'none'},g);
+ }
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ if(!o.noArms){arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36)}
+ if(o.name){const ny=o.ny??8;el('rect',{x:-32,y:ny,width:64,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},g);el('text',{x:0,y:ny+16,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+const clean=v=>(v||'').replace(/[\s.']/g,'').replace(',','.');
+function chipSet(id,ok,on,off){const c=$(id);c.textContent=ok?on:off;c.classList.toggle('done',!!ok)}
+
+const COL=[['#d42c3c','#ffd23f'],['#2e7d4f','#ffffff'],['#e8b33a','#d42c3c'],['#2a5a9a','#ffd23f'],['#7a5cc4','#ffffff'],['#f06a9a','#2e7d4f']];
+const counts=[0,0,0],ships=[];
+const S=$('s');
+function gift(p,x,y,w,k,ship){const g=el('g',{class:'gift',transform:`translate(${x},${y})`,'data-ship':ship,tabindex:0,role:'button','aria-label':'Geschenk zählen','aria-pressed':'false'},p),[c,r]=COL[k%6];
+ el('rect',{x:-w/2,y:-w,width:w,height:w,rx:2,fill:c,stroke:'#00000055','stroke-width':1.5},g);
+ el('rect',{x:-2.5,y:-w,width:5,height:w,fill:r},g);el('rect',{x:-w/2,y:-w*.6,width:w,height:4,fill:r},g);
+ el('path',{d:`M0,${-w} q-7,-7 -9,-1 q3,4 9,1 q7,-7 9,-1 q-3,4 -9,1`,fill:r},g);
+ const ck=el('g',{class:'chk'},g);el('circle',{cx:0,cy:-w/2,r:w*.42,fill:'#1d8a4c',stroke:'#fff','stroke-width':2},ck);el('path',{d:`M${-w*.2},${-w/2} l${w*.14},${w*.14} l${w*.26},${-w*.28}`,stroke:'#fff','stroke-width':2.6,fill:'none','stroke-linecap':'round'},ck);
+ const tog=()=>{const on=!g.classList.contains('on');g.classList.toggle('on',on);g.setAttribute('aria-pressed',on);counts[ship]+=on?1:-1;$('c'+ship).textContent='gezählt: '+counts[ship]};
+ g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});return g}
+function stack(p,x0,y0,heights,ship,w=24){let k=ship*3;heights.forEach((h,c)=>{for(let r=0;r<h;r++)gift(p,x0+c*(w+2)+w/2,y0-r*(w+1),w-2,k++,ship)})}
+(()=>{
+ // Sterne, Mond, Berge
+ for(let i=0;i<60;i++)el('circle',{cx:(i*173)%1200,cy:(i*61)%250,r:i%5?1:1.8,fill:'#fff',opacity:.8},S);
+ el('circle',{cx:960,cy:80,r:30,fill:'#fdf3c4'},S);el('circle',{cx:972,cy:72,r:26,fill:'#152a5a'},S);
+ el('path',{d:'M200,300 L330,220 L420,270 L520,200 L650,290 L760,240 L880,300Z',fill:'#5b74a8'},S);
+ el('path',{d:'M320,226 L330,220 L344,230 L334,236Z M512,206 L520,200 L534,212 L522,216Z M752,246 L760,240 L774,250 L764,254Z',fill:'#fff'},S);
+ // Meer
+ el('rect',{x:0,y:298,width:1200,height:302,fill:'url(#sea)'},S);
+ for(let y=320;y<600;y+=26)for(let x=(y%52)?0:40;x<1200;x+=90)el('path',{d:`M${x},${y} q12,-6 24,0`,stroke:'#5b7fc0','stroke-width':2,fill:'none',opacity:.6},S);
+ // Segelschiff in der Ferne
+ el('path',{d:'M590,300 h40 l-6,8 h-28z',fill:'#0b1838'},S);el('path',{d:'M610,298 V270 L628,296Z M608,296 V276 L594,296Z',fill:'#0b1838'},S);
+ // Leuchtturm links auf Fels
+ el('path',{d:'M0,330 Q40,280 120,286 Q170,296 180,330Z',fill:'#eef4fb'},S);
+ el('path',{d:'M54,290 L62,150 H98 L106,290Z',fill:'#f4f4f6',stroke:'#c8ced6','stroke-width':2},S);
+ for(const y of [180,236])el('path',{d:`M${60-((y-150)/140)*8+8},${y} H${100+((y-150)/140)*8-8} L${101+((y-150)/140)*8-7},${y+22} H${59-((y-150)/140)*8+7}Z`,fill:'#d42c3c'},S);
+ el('rect',{x:56,y:140,width:48,height:10,fill:'#3b3550'},S);el('rect',{x:64,y:100,width:32,height:40,fill:'#ffe27a',stroke:'#3b3550','stroke-width':3},S);
+ el('path',{d:'M60,100 L80,80 L100,100Z',fill:'#d42c3c'},S);
+ el('path',{d:'M80,112 L520,40 L520,190Z',fill:'url(#lb)',class:'beam'},S);
+ el('rect',{x:110,y:262,width:56,height:30,fill:'#f4f4f6',stroke:'#c8ced6'},S);el('path',{d:'M104,264 L138,240 L172,264Z',fill:'#d42c3c'},S);el('rect',{x:122,y:272,width:12,height:10,fill:'#ffe27a'},S);el('rect',{x:144,y:272,width:12,height:10,fill:'#ffe27a'},S);
+ for(const [x,h] of [[20,60],[180,44],[200,30]]){el('path',{d:`M${x-16},318 L${x},${318-h} L${x+16},318Z`,fill:'#1f5a3a'},S);el('path',{d:`M${x-10},${318-h*.45} L${x},${318-h*.7} L${x+10},${318-h*.45}`,stroke:'#fff','stroke-width':4,fill:'none'},S)}
+ // Schiffe
+ const NAMES=['Tannenente','Zuckerstern','Schneeflocke'];
+ const mk=(i,x,y)=>{const out=el('g',{class:'ship'},S),G=el('g',{transform:`translate(${x},${y})`},out),B=el('g',{class:'bob'+['',' b',' c'][i]},G);ships.push(out);return B};
+ // 1 Tannenente: blau, zwei Schornsteine
+ {const B=mk(0,280,470);
+  el('path',{d:'M110,-118 q-10,-40 30,-50 q10,-40 50,-20 q36,-12 40,24 q24,20 -6,40Z',fill:'#9aa3ad',opacity:.85,transform:'translate(-76,-30) scale(.9)'},B);
+  for(const fx of [20,62]){el('rect',{x:fx,y:-130,width:28,height:46,fill:'#e8551e',stroke:'#8e2a0a','stroke-width':2},B);el('rect',{x:fx,y:-130,width:28,height:10,fill:'#1b1b22'},B)}
+  el('rect',{x:-6,y:-90,width:126,height:36,rx:4,fill:'#2a6fc4',stroke:'#173f7a','stroke-width':2},B);
+  for(const wx of [10,40])el('rect',{x:wx,y:-82,width:20,height:16,fill:'#cfe6ff',stroke:'#e8b33a','stroke-width':2},B);
+  el('path',{d:'M-150,-54 H150 L128,12 H-128Z',fill:'#2a6fc4',stroke:'#173f7a','stroke-width':3},B);
+  el('path',{d:'M-152,-56 H152',stroke:'#e9f5ff','stroke-width':6},B);
+  tx(B,-10,-20,'Tannenente',"font:800 20px 'Baloo 2',sans-serif",'#fff');
+  el('path',{d:'M104,-34 v16 m-8,-6 q8,10 16,0 M104,-34 m-5,0 h10',stroke:'#ffd23f','stroke-width':2.5,fill:'none'},B);
+  stack(B,-138,-56,[2,2,2,2,2],0);
+  elf(B,94,-58,'#d42c3c','#2a5a9a',{s:.55,noLegs:true})}
+ // 2 Zuckerstern: roter Schlepper
+ {const B=mk(1,640,476);
+  el('path',{d:'M70,-170 V-110 M54,-156 H86 M58,-140 H82',stroke:'#c9ccd3','stroke-width':6},B);el('rect',{x:60,y:-180,width:20,height:12,fill:'#f4f4f6'},B);
+  el('path',{d:'M30,-114 H112 V-58 H30Z',fill:'#f4f4f6',stroke:'#9fb3c8','stroke-width':2},B);el('rect',{x:24,y:-120,width:94,height:10,rx:4,fill:'#d42c3c'},B);
+  for(const wx of [40,64,88])el('rect',{x:wx,y:-104,width:16,height:16,rx:2,fill:'#8fc1f0',stroke:'#2a5a9a','stroke-width':2},B);
+  el('path',{d:'M-160,-64 Q-150,-44 -140,-50 H140 Q160,-60 168,-74 L130,12 H-124Z',fill:'#d9283a',stroke:'#8e1a20','stroke-width':3},B);
+  for(let k=0;k<3;k++)el('path',{d:`M-140,${-36+k*14} H${140-k*8}`,stroke:'#a8262f','stroke-width':2},B);
+  for(const cx of [-60,-20])el('circle',{cx,cy:-30,r:11,fill:'none',stroke:'#1b1b22','stroke-width':6},B);
+  tx(B,60,-18,'Zuckerstern',"font:800 20px 'Baloo 2',sans-serif",'#fff');
+  el('path',{d:star(116,-30,9,4),fill:'#ffd23f'},B);
+  stack(B,-140,-52,[4,4,4,4,4],1);
+  elf(B,130,-60,'#2e7d4f','#e8b33a',{s:.55,noLegs:true})}
+ // 3 Schneeflocke: blau-weiß mit brauner Kajüte – Stapel mit Lücke
+ {const B=mk(2,1000,474);
+  el('path',{d:'M86,-160 V-104',stroke:'#3b3550','stroke-width':4},B);el('path',{d:'M86,-160 l28,8 l-28,8z',fill:'#d42c3c'},B);
+  el('rect',{x:110,y:-120,width:14,height:60,fill:'#1d3557'},B);el('rect',{x:106,y:-126,width:22,height:8,fill:'#1d3557'},B);
+  el('path',{d:'M10,-104 H104 V-56 H10Z',fill:'#f4efe4',stroke:'#7a4a28','stroke-width':2},B);el('rect',{x:4,y:-112,width:106,height:10,rx:3,fill:'#e8551e'},B);
+  for(const wx of [20,46,72])el('rect',{x:wx,y:-96,width:18,height:16,rx:2,fill:'#8fc1f0',stroke:'#7a4a28','stroke-width':2},B);
+  el('path',{d:'M-156,-60 H156 L128,12 H-120Z',fill:'#1d4f9a',stroke:'#0f2a5a','stroke-width':3},B);
+  el('path',{d:'M-156,-60 H156 L150,-44 H-150Z',fill:'#f4f4f6'},B);
+  el('path',{d:'M-150,-70 H150',stroke:'#8a5230','stroke-width':4},B);for(let x=-140;x<150;x+=28)el('path',{d:`M${x},-70 v-12`,stroke:'#8a5230','stroke-width':3},B);
+  for(const cx of [-110,40])el('circle',{cx,cy:-24,r:10,fill:'none',stroke:'#3b3550','stroke-width':5},B);
+  tx(B,-30,-16,'Schneeflocke',"font:800 20px 'Baloo 2',sans-serif",'#fff');
+  el('path',{d:'M98,-30 h20 M108,-40 v20 M101,-37 l14,14 M115,-37 l-14,14',stroke:'#fff','stroke-width':2.5},B);
+  stack(B,-142,-62,[4,3,0,0,3],2);
+  tx(B,-74,-150,'?',"font:800 30px 'Baloo 2',sans-serif",'#ffe27a');
+  elf(B,60,-58,'#7a5cc4','#d42c3c',{s:.55,noLegs:true})}
+ // Steg vorne
+ el('rect',{x:0,y:520,width:1200,height:80,fill:'#6b4a32'},S);
+ for(let x=0;x<1200;x+=60)el('path',{d:`M${x},520 V600`,stroke:'#4f3322','stroke-width':3},S);
+ el('path',{d:'M0,522 H1200',stroke:'#fff','stroke-width':8,'stroke-linecap':'round'},S);
+ for(const x of [120,460,820,1160]){el('rect',{x:x-12,y:498,width:24,height:30,rx:5,fill:'#3b3550'},S);el('ellipse',{cx:x,cy:498,rx:14,ry:5,fill:'#fff'},S)}
+ elf(S,1110,596,'#d42c3c','#2a5a9a',{s:.9,rh:[30,-80]});
+ // Schneefall
+ const SN=el('g',{class:'snow'},S);for(let i=0;i<120;i++)el('circle',{cx:(i*97)%1200,cy:((i*137)%1200),r:i%3?1.6:2.6,fill:'#fff',opacity:.8},SN);
+})();
+/* ---------- Ladeliste ---------- */
+const ins=[...document.querySelectorAll('.load .num')];
+ins.forEach(n=>n.addEventListener('input',()=>{n.value=n.value.replace(/[^\d]/g,'');n.classList.remove('ok','bad')}));
+$('chk').onclick=()=>{let r=0,f=0;ins.forEach(i=>{if(i.value===''){i.classList.remove('ok','bad');return}f++;const ok=+i.value===+i.dataset.a;i.classList.toggle('ok',ok);i.classList.toggle('bad',!ok);if(ok)r++});
+ const o=$('out');
+ if(r===4){o.className='out good';o.textContent='Leinen los! 10 + 20 + 10 = 40 Geschenke sind unterwegs.';chipSet('kAll',1,'gelöst ✓');
+  ships.forEach((s,i)=>setTimeout(()=>s.style.transform='translateX(1500px)',(2-i)*700));$('back').hidden=false}
+ else{o.className='out warn';o.textContent=`${r} von 4 Einträgen stimmen`+(f<4?` – ${4-f} noch leer.`:'.')+' Die Schiffe bleiben noch im Hafen.'}};
+$('back').onclick=()=>{ships.forEach(s=>{s.style.transition='none';s.style.transform='';void s.getBoundingClientRect();s.style.transition=''})};
+}
+</script>
+
+</body>
+</html>

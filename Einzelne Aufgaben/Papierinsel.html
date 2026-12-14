@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papierinsel</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zum Faltschnitt: Auf der Papierinsel falten und schneiden Wichtelkinder Papiersterne für den Weihnachtsmarkt. Ein Quadrat wird dreimal gefaltet, dann werden Teile herausgeschnitten. Welches von vier Mustern entsteht beim Auffalten? Mit Faltanleitung und Schnittvorlage zum Selbermachen, schrittweisem Auffalten und einem Legespiel mit acht Dreiecken. Bonus: Weihnachtsbude mit Christbaumschmuck, an der Netze von Tetraeder, Oktaeder und Ikosaeder zugeordnet werden. Symmetrie, Achsenspiegelung, Körpernetze, Adventsrätsel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:#cfe9f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+.pp{filter:drop-shadow(0 0 .012px #5b8fae) drop-shadow(0 .02px .03px rgba(20,40,70,.35))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Papierinsel</h1>
+    <p>Falten, schneiden, auffalten – wie sieht der Papierstern aus?</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 560" role="img" aria-label="Die Papierinsel auf dem Weihnachtsmarkt: Unter einem bunten Dach sitzen Wichtelkinder an einem Tisch, falten Papier und schneiden Muster aus. Ein Kind hält ein gefaltetes Dreieck und eine Schere. An einer Leine hängen ausgeschnittene Papiersterne, im Hintergrund steht ein großer Weihnachtsbaum mit Papiersternen.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16294d"/><stop offset="1" stop-color="#4a6f9e"/></linearGradient>
+</defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding-top:34px;padding-bottom:10px;align-items:start}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.q{background:var(--night);color:#fff;border-radius:18px;padding:18px 20px}
+.q h3{font-size:clamp(22px,2.6vw,28px)}
+.q p{color:#c9d8ec;font-size:16px;margin:8px 0 0}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 0}
+.st{background:var(--card);border-radius:16px;padding:10px;text-align:center;font-weight:700;font-size:15px}
+.st svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 6px}
+.st b{display:block;font:800 18px 'Baloo 2',sans-serif}
+.tpl{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border-radius:18px;padding:16px;margin-top:14px}
+.tpl svg{display:block;width:100%;height:auto}
+.tpl p{margin:0 0 8px}
+@media(max-width:700px){.tpl{grid-template-columns:minmax(0,1fr)}}
+.sec h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sec>p,.sec .lead{margin:0 0 12px;color:var(--mut);max-width:80ch}
+.sec{padding-top:26px;padding-bottom:6px}
+</style>
+<main>
+<section class="wrap intro">
+  <div>
+    <h2>Sterne für den Weihnachtsbaum</h2>
+    <p>Auf der Papierinsel herrscht Hochbetrieb: Für den großen Weihnachtsbaum auf dem Weihnachtsmarkt werden Sterne gefaltet und geschnitten. Ein paar Wichtelkinder falten ein quadratisches Blatt Papier dreimal und schneiden dann mit der Schere Teile heraus – die dunklen Flächen.</p>
+    <p>Probiere es mit echtem Papier aus – oder lass dir das Muster unten Schritt für Schritt auffalten und lege es selbst zusammen.</p>
+  </div>
+  <div class="q">
+    <h3>Wie sieht das Muster aus, wenn das Papier wieder aufgefaltet wird?</h3>
+    <p>Wähle unten das richtige von vier Mustern.</p>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Faltanleitung</h2>
+  <p class="lead">So haben die Wichtelkinder gefaltet. Nimm ein quadratisches Blatt und mach mit!</p>
+  <div class="steps" id="steps"></div>
+  <div class="tpl">
+    <svg id="tplSvg" viewBox="-0.08 -0.12 1.2 1.2" aria-label="Schnittvorlage: gefaltetes Dreieck, die auszuschneidenden Flächen sind dunkel"></svg>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:6px">Schnittvorlage</h3>
+      <p>Zeichne die dunklen Flächen auf dein gefaltetes Dreieck und schneide sie aus. Achte darauf, wo die <strong>Mitte des Blattes</strong> (roter Punkt) liegt: Oben und schräg sind Faltkanten, rechts liegen die offenen Papierränder.</p>
+      <p>Dann falte vorsichtig auf und vergleiche mit den Mustern unten.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start;background:light-dark(#eaf2f9,#10203a);border-radius:20px;padding:16px}
+.lay>svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:14px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.slot{cursor:pointer;outline:none}
+.slot .ol{fill:transparent;stroke:#9fb1c6;stroke-width:.012;stroke-dasharray:.04 .03}
+.slot.hot .ol{fill:rgba(212,44,60,.12);stroke:#d42c3c;stroke-width:.02;stroke-dasharray:none}
+.slot.bad .ol{stroke:#d42c3c;stroke-width:.03;stroke-dasharray:none}
+.slot.ok .ol{stroke:#1d8a4c;stroke-width:.02;stroke-dasharray:none}
+.slot:focus-visible .ol{stroke:#3c7fc4;stroke-width:.03}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:96px;padding:10px;border-radius:14px;background:var(--bg);border:2px dashed var(--line);align-content:flex-start}
+.tray.hot{border-color:var(--red)}
+.pc{width:84px;height:84px;padding:4px;border-radius:12px;background:var(--card);border:3px solid transparent;touch-action:none;cursor:grab;min-height:0}
+.pc svg{display:block;width:100%;height:100%;pointer-events:none}
+.pc[aria-pressed=true]{border-color:var(--red);background:light-dark(#fff3d6,#3a2f12)}
+.tray .empty{align-self:center;color:var(--mut);font-weight:700}
+.ghost{position:fixed;left:0;top:0;width:96px;height:96px;pointer-events:none;z-index:60;background:var(--bg);border-radius:12px;padding:4px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.ghost svg{width:100%;height:100%}
+.lay .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lay .btns .sec2{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+#layTxt{font-weight:800;min-height:1.5em;margin:10px 0 0}
+#layTxt.good{color:var(--ok)}#layTxt.warn{color:var(--warn)}
+.lay ol{margin:0 0 10px;padding-left:1.2em}.lay li{margin:3px 0}
+@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}}
+.help{margin-top:14px}
+.help>summary{font-size:22px}
+.unf{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+.unf svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seg button{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+#unfTxt{font-weight:700;min-height:3em}
+.grow{animation:grow 1.6s ease-out both}
+@keyframes grow{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.unf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap sec">
+  <h2>Legespiel: Papierstücke ins Quadrat legen <span class="chip" id="k0">offen</span></h2>
+  <p class="lead">Das gefaltete Papier besteht aus 8 Lagen – also aus 8 gleichen Dreiecken. Lege die 8 Papierstücke in das aufgefaltete Quadrat und finde so heraus, wie das Muster aussieht.</p>
+  <div class="lay">
+    <svg id="laySvg" viewBox="-1.12 -1.12 2.24 2.24" aria-label="Aufgefaltetes Quadrat mit 8 dreieckigen Feldern"></svg>
+    <div>
+      <ol>
+        <li>Ziehe ein Papierstück auf ein Feld – oder tippe erst ein Stück und dann ein Feld an.</li>
+        <li>Tippe ein gelegtes Stück an, um es <strong>umzudrehen</strong> (wie ein Blatt, das du wendest).</li>
+        <li>Ziehe ein gelegtes Stück zurück in die Ablage, um es herauszunehmen.</li>
+      </ol>
+      <p style="margin:0 0 8px;font-size:15px;color:var(--mut)">Der rote Punkt auf jedem Stück ist die Mitte des Blattes. Passen die Ausschnitte an den Faltkanten zusammen?</p>
+      <div class="tray" id="tray" aria-label="Ablage mit Papierstücken"></div>
+      <div class="btns"><button type="button" id="layChk">Muster prüfen</button><button type="button" class="sec2" id="layClr">Alle zurück in die Ablage</button></div>
+      <p id="layTxt" aria-live="polite"></p>
+    </div>
+  </div>
+  <details class="help">
+    <summary>Hilfe: Papier Schritt für Schritt aufklappen</summary>
+    <p style="margin:8px 0 0;color:var(--mut)">Erst selbst legen, dann hier vergleichen! Bei jedem Aufklappen wird das Muster an der Faltkante gespiegelt. Klappe eine Falte nach der anderen auf.</p>
+    <div class="unf">
+      <svg id="unfSvg" viewBox="-1.12 -1.12 2.24 2.24" aria-label="Aufgeklapptes Papier"></svg>
+      <div>
+        <div class="seg" role="group" aria-label="Aufklappen">
+          <button type="button" data-u="0" aria-pressed="true">gefaltet</button>
+          <button type="button" data-u="1" aria-pressed="false">1. Falte auf</button>
+          <button type="button" data-u="2" aria-pressed="false" disabled>2. Falte auf</button>
+          <button type="button" data-u="3" aria-pressed="false" disabled>3. Falte auf</button>
+        </div>
+        <p id="unfTxt"></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.opt{position:relative;display:block;width:100%;padding:12px;border-radius:20px;background:var(--card);border:4px solid transparent;min-height:0}
+.opt svg{display:block;width:100%;height:auto}
+.opt .nb{position:absolute;top:8px;left:8px;width:42px;height:42px;border-radius:50%;background:var(--night);color:#fff;font:800 22px/42px 'Baloo 2',sans-serif;text-align:center}
+.opt[aria-pressed=true]{border-color:#7fc4ff}
+.opt.ok{border-color:#2fbf6b}.opt.no{border-color:var(--red)}
+#fb{font-weight:800;font-size:18px;min-height:1.5em;margin:12px 0 0}
+#fb.good{color:var(--ok)}#fb.warn{color:var(--warn)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px;max-width:75ch}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px;margin-top:10px}
+</style>
+<section class="wrap sec">
+  <h2>Welches Muster entsteht? <span class="chip" id="k1">offen</span></h2>
+  <div class="opts" id="opts"></div>
+  <p id="fb" aria-live="polite"></p>
+  <div class="tg">
+    <details><summary>Tipp 1</summary><p>Wo ist die Mitte des Blattes? Das Loch an dieser Spitze wird beim Auffalten zu einem Loch genau in der Mitte des Sterns.</p></details>
+    <details><summary>Tipp 2</summary><p>Was an einer Faltkante herausgeschnitten wird, wird beim Auffalten gespiegelt – aus einem halben Dreieck wird eine ganze Raute.</p></details>
+    <details><summary>Tipp 3</summary><p>Am offenen Rand gibt es nichts zu spiegeln: Dort entstehen Kerben im Rand des Sterns.</p></details>
+  </div>
+  <details><summary>Lösung für Lehrkräfte</summary>
+    <p><strong>Richtig ist Muster <span id="solNr"></span>.</strong> Das Dreieck ist ein Achtel des Quadrats. Beim Auffalten wird es dreimal gespiegelt: an der schrägen Faltkante, an der senkrechten und an der waagerechten Mittellinie. Das fertige Muster ist deshalb achsensymmetrisch zu beiden Mittellinien und beiden Diagonalen.</p>
+    <p>Die anderen Muster zeigen typische Fehler: das Dreieck verkehrt herum gehalten (Mitte und Ecke vertauscht), die beiden Faltkanten verwechselt, oder die schräge Falte beim Auffalten vergessen.</p>
+  </details>
+</section>
+
+<style>
+.bude{background:light-dark(#fff5e6,#2a1d14);margin-top:30px;padding:28px 0 36px}
+.bude h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bude .lead{margin:0 0 12px;color:var(--mut);max-width:80ch}
+#budeSvg{display:block;width:100%;min-width:760px;height:auto}
+.nets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.net{background:var(--bg);border-radius:18px;padding:12px 14px;border:3px solid transparent}
+.net.ok{border-color:#1d8a4c}.net.bad{border-color:var(--red)}
+.net h3{font-size:21px;margin-bottom:4px}
+.net svg{display:block;width:100%;height:auto;max-height:230px}
+.ab{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ab button{min-width:58px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:18px}
+.ab button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.nchk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+#nres{margin:0;font-weight:800;flex:1 1 260px}#nres.good{color:var(--ok)}#nres.warn{color:var(--warn)}
+footer{padding:10px 0 40px}
+</style>
+<section class="bude">
+  <div class="wrap">
+    <h2>Bonus: Weihnachtsbude Christbaumschmuck <span class="chip" id="k2">offen</span></h2>
+    <p class="lead">Für alle, denen das Falten Spaß gemacht hat: An der Weihnachtsbude gibt es Christbaumschmuck aus Papier. Aus welchem Netz wird welcher Schmuck? Zähle die Dreiecke und überlege, wie sie zusammengeklebt werden. Die grauen Streifen sind Klebelaschen.</p>
+    <div class="scroll"><svg id="budeSvg" viewBox="0 0 1200 420" role="img" aria-label="Eine Weihnachtsbude mit rot-weißem Dach und dem Schild Christbaumschmuck. An einer Stange hängen vier rote Papierkörper: a) ein Tetraeder, b) ein Oktaeder, c) ein Ikosaeder und d) ein Stern."></svg></div>
+    <div class="nets" id="nets"></div>
+    <div class="nchk"><button type="button" id="ncheck">Zuordnung prüfen</button><p id="nres" aria-live="polite"></p></div>
+    <details><summary>Lösung für Lehrkräfte</summary>
+      <p><strong>Netz 1 → b) Oktaeder</strong> (8 Dreiecke) · <strong>Netz 2 → a) Tetraeder</strong> (4 Dreiecke) · <strong>Netz 3 → c) Ikosaeder</strong> (20 Dreiecke).</p>
+      <p>Für den Stern d) gibt es hier kein Netz: Er besteht aus einem Oktaeder, auf dessen 8 Flächen kleine Tetraeder geklebt sind – das ist ein Sternkörper aus mehreren Teilen.</p>
+    </details>
+  </div>
+</section>
+<footer></footer>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const PAPER='#a7d4ee',FOLD='#5a87a6',DARK='#4b5a6a';
+/* ---------- Geometrie ----------
+   Ein Quadrat von -1 bis 1, Mitte (0,0). Das gefaltete Dreieck ist das Achtel 0 ≤ y ≤ x ≤ 1:
+   Ecke (0,0) = Mitte des Blattes, oben (y=0) und schräg (y=x) sind Faltkanten, rechts (x=1) ist der offene Rand. */
+const DOM=[[0,0],[1,0],[1,1]];
+const CUTS=[
+ [[1,.18],[.8,.3],[1,.42]],            // Kerbe am offenen Rand
+ [[.3,0],[.42,.13],[.56,0]],           // an der oberen Faltkante
+ [[.5,.5],[.68,.55],[.72,.72]],        // an der schrägen Faltkante
+ [[.6,.12],[.72,.16],[.68,.28],[.57,.24]], // Loch innen
+ [[1,1],[.84,.84],[1,.74]],            // äußere Ecke
+ [[0,0],[.14,0],[.14,.14]]];           // Spitze in der Mitte
+const I=p=>p,D=([x,y])=>[y,x],X=([x,y])=>[-x,y],Y=([x,y])=>[x,-y],F=([x,y])=>[1-y,1-x],T=([x,y])=>[x,x-y];
+const comp=(...fs)=>p=>fs.reduceRight((q,f)=>f(q),p);
+const G=[I,D,X,comp(X,D),Y,comp(Y,D),comp(Y,X),comp(Y,X,D)];
+const STAGE=[[0],[0,1],[0,1,2,3],[0,1,2,3,4,5,6,7]];
+const pts=a=>a.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(' ');
+let mid=0;
+/* pieces: Liste von {g: Abbildung für das Dreieck, c: Abbildung für die Schnitte} */
+function paper(svg,pieces,o={}){
+ const id='m'+(mid++),m=el('mask',{id,maskUnits:'userSpaceOnUse',x:-2,y:-2,width:4,height:4},svg);
+ el('rect',{x:-2,y:-2,width:4,height:4,fill:'#000'},m);
+ pieces.forEach(pc=>el('polygon',{points:pts(DOM.map(pc.g)),fill:'#fff',stroke:'#fff','stroke-width':.004},m));
+ pieces.forEach(pc=>CUTS.forEach(c=>el('polygon',{points:pts(c.map(q=>pc.g(pc.c(q)))),fill:'#000',stroke:'#000','stroke-width':.008,'stroke-linejoin':'round'},m)));
+ const g=el('g',{class:'pp',mask:`url(#${id})`},svg);
+ el('rect',{x:-2,y:-2,width:4,height:4,fill:o.fill||PAPER},g);
+ if(o.folds!==false)pieces.forEach(pc=>{const [a,b,c]=DOM.map(pc.g);
+  el('path',{d:`M${a}L${b}M${a}L${c}`,stroke:FOLD,'stroke-width':o.sw||.008,'stroke-dasharray':o.dash||'.03 .02',fill:'none'},g)});
+ return g}
+const correct=G.map(g=>({g,c:I}));
+
+/* ---------- Faltanleitung ---------- */
+(()=>{const S=$('steps');
+ const mk=(title,txt,draw)=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<svg viewBox="-1.2 -1.2 2.4 2.4" aria-hidden="true"></svg><b>${title}</b>${txt}`;S.appendChild(d);draw(d.querySelector('svg'))};
+ const arrow=(s,d)=>{el('path',{d,fill:'none',stroke:'#e8642c','stroke-width':.09,'stroke-linecap':'round'},s)};
+ const head=(s,x,y,a)=>{const g=el('g',{transform:`translate(${x},${y}) rotate(${a})`},s);el('path',{d:'M0,0 L-.2,-.13 L-.2,.13Z',fill:'#e8642c'},g)};
+ mk('1.','Falte das Quadrat in der Mitte: die obere Hälfte nach unten.',s=>{el('rect',{x:-1,y:-1,width:2,height:2,fill:PAPER,stroke:FOLD,'stroke-width':.03},s);el('path',{d:'M-1,0H1',stroke:FOLD,'stroke-width':.03,'stroke-dasharray':'.08 .06'},s);arrow(s,'M-.1,-.7 Q.35,-.45 .1,.35');head(s,.1,.4,100)});
+ mk('2.','Falte die linke Hälfte nach rechts.',s=>{el('rect',{x:-1,y:0,width:2,height:1,fill:PAPER,stroke:FOLD,'stroke-width':.03},s);el('path',{d:'M0,0V1',stroke:FOLD,'stroke-width':.03,'stroke-dasharray':'.08 .06'},s);arrow(s,'M-.7,.6 Q0,-.3 .6,.45');head(s,.62,.48,50)});
+ mk('3.','Falte schräg: die untere linke Ecke nach oben rechts.',s=>{el('rect',{x:0,y:0,width:1,height:1,fill:PAPER,stroke:FOLD,'stroke-width':.03},s);el('path',{d:'M0,0L1,1',stroke:FOLD,'stroke-width':.03,'stroke-dasharray':'.08 .06'},s);el('circle',{cx:0,cy:0,r:.07,fill:'#d42c3c'},s);arrow(s,'M.15,.85 Q.1,.2 .7,.25');head(s,.72,.25,-10)});
+ mk('4.','Fertig gefaltet: ein Dreieck. Der rote Punkt ist die Mitte des Blattes.',s=>{el('polygon',{points:pts(DOM),fill:PAPER,stroke:FOLD,'stroke-width':.03},s);el('circle',{cx:0,cy:0,r:.07,fill:'#d42c3c'},s)});
+ mk('5.','Schneide die dunklen Flächen heraus (Vorlage unten).',s=>{el('polygon',{points:pts(DOM),fill:PAPER,stroke:FOLD,'stroke-width':.03},s);CUTS.forEach(c=>el('polygon',{points:pts(c),fill:DARK},s));el('circle',{cx:0,cy:0,r:.07,fill:'#d42c3c'},s)});
+})();
+function template(svg,small){el('polygon',{points:pts(DOM),fill:PAPER,stroke:FOLD,'stroke-width':.012},svg);
+ CUTS.forEach(c=>el('polygon',{points:pts(c),fill:DARK},svg));
+ el('circle',{cx:0,cy:0,r:.035,fill:'#d42c3c'},svg);
+ if(!small){const t=(x,y,s,a)=>el('text',{x,y,'text-anchor':'middle',transform:a?`rotate(${a} ${x} ${y})`:null,style:`font:800 ${s}px Nunito,sans-serif`,fill:'#4a5b75'},svg);
+  t(.5,-.04,.055).textContent='Faltkante';t(.38,.5,.055,45).textContent='Faltkante';t(1.07,.5,.055,90).textContent='offener Rand';
+  t(.1,-.04,.05).textContent='Mitte';
+  // Scheren
+  [[.43,-.02],[.92,.29],[.62,.64],[.92,.86]].forEach(([x,y])=>{const g=el('g',{transform:`translate(${x},${y}) scale(.028)`},svg);
+   el('circle',{cx:-.6,cy:.6,r:.45,fill:'none',stroke:'#1b2a41','stroke-width':.25},g);el('circle',{cx:.6,cy:.6,r:.45,fill:'none',stroke:'#1b2a41','stroke-width':.25},g);
+   el('path',{d:'M-.3,.3 L.7,-1.2 M.3,.3 L-.7,-1.2',stroke:'#1b2a41','stroke-width':.25},g)})}}
+template($('tplSvg'));
+
+/* ---------- Hilfe: Aufklappen ---------- */
+const UT=['Das gefaltete Dreieck mit den Ausschnitten. Es hat 8 Lagen Papier. Klappe die erste Falte auf!',
+ 'Die schräge Falte ist auf: Das Dreieck wurde an der schrägen Kante gespiegelt – jetzt ist es ein Viertel des Quadrats.',
+ 'Die senkrechte Falte ist auf: Das Viertel wurde an der senkrechten Mittellinie gespiegelt – jetzt ist es die halbe Seite.',
+ 'Die waagerechte Falte ist auf – ganz aufgefaltet! Das Muster ist an beiden Mittellinien und beiden Diagonalen gespiegelt.'];
+function unfold(n){const s=$('unfSvg');s.textContent='';
+ el('rect',{x:-1,y:-1,width:2,height:2,fill:'none',stroke:'#d3deea','stroke-width':.008,'stroke-dasharray':'.03 .03'},s);
+ if(n>0)paper(s,STAGE[n-1].map(k=>({g:G[k],c:I})));
+ const add=n===0?STAGE[0]:STAGE[n].filter(k=>!STAGE[n-1].includes(k));
+ const gg=paper(s,add.map(k=>({g:G[k],c:I})));if(n>0)gg.classList.add('grow');
+ if(n<3)el('circle',{cx:0,cy:0,r:.03,fill:'#d42c3c'},s);
+ $('unfTxt').textContent=UT[n];
+ document.querySelectorAll('[data-u]').forEach(b=>{const u=+b.dataset.u;b.setAttribute('aria-pressed',u===n);b.disabled=u>n+1})}
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>unfold(+b.dataset.u));unfold(0);
+
+/* ---------- Legespiel ---------- */
+const P=[1,0,0,1,0,1,1,0];            // 1 = Feld wird ohne Wenden erreicht (Drehung)
+const lay=Array(8).fill(null);        // null | 'r' (gelegt wie es liegt) | 'f' (umgedreht)
+const cOf=(k,v)=>((v==='r')===!!P[k])?I:F;
+const PIECE=(()=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-0.08 -0.12 1.2 1.2');s.setAttribute('aria-hidden','true');template(s,1);return s.outerHTML})();
+const tray=$('tray'),LS=$('laySvg');let sel=false,marks=false,drag=null,hot=null;
+const say=(t,c)=>{const e=$('layTxt');e.textContent=t;e.className=c||''};
+function drawLay(){LS.textContent='';
+ el('rect',{x:-1,y:-1,width:2,height:2,fill:'none',stroke:'#c3d1e0','stroke-width':.01},LS);
+ const pcs=[];lay.forEach((v,k)=>{if(v)pcs.push({g:G[k],c:cOf(k,v)})});
+ if(pcs.length)paper(LS,pcs,{dash:'none',sw:.006});
+ lay.forEach((v,k)=>{if(v){const c=G[k](cOf(k,v)([0,0]));el('circle',{cx:c[0],cy:c[1],r:.035,fill:'#d42c3c',stroke:'#fff','stroke-width':.008},LS)}});
+ G.forEach((g,k)=>{const sl=el('g',{class:'slot'+(marks&&lay[k]?(cOf(k,lay[k])===I?' ok':' bad'):''),tabindex:0,role:'button','data-k':k,
+  'aria-label':`Feld ${k+1}: ${lay[k]?(lay[k]==='r'?'Papierstück liegt':'Papierstück umgedreht'):'leer'}`},LS);
+  el('polygon',{class:'ol',points:pts(DOM.map(g))},sl)});
+ const n=8-lay.filter(Boolean).length;
+ tray.innerHTML=n?[...Array(n)].map(()=>`<button type="button" class="pc" aria-pressed="${sel}" aria-label="Papierstück">${PIECE}</button>`).join(''):'<span class="empty">Alle 8 Stücke liegen im Quadrat.</span>'}
+function changed(){marks=false;drawLay();if($('layTxt').className==='good'){say('');chip0(0)}}
+function chip0(ok){const c=$('k0');c.textContent=ok?'gelöst ✓':'offen';c.classList.toggle('done',!!ok)}
+function placeAt(k,from){if(lay[k]){say('Dieses Feld ist schon belegt. Tippe das Stück an, um es umzudrehen.','warn');return false}
+ lay[k]=from>=0?lay[from]:'r';if(from>=0)lay[from]=null;sel=false;changed();say(`Stück liegt in Feld ${k+1}. Passt es? Antippen dreht es um.`);return true}
+function flip(k){lay[k]=lay[k]==='r'?'f':'r';changed();say(`Stück in Feld ${k+1} umgedreht.`)}
+function removeAt(k){lay[k]=null;changed();say('Stück liegt wieder in der Ablage.')}
+const slotAt=(x,y)=>{const h=document.elementFromPoint(x,y);return h&&h.closest?h.closest('.slot'):null};
+const trayAt=(x,y)=>{const h=document.elementFromPoint(x,y);return h&&h.closest?h.closest('#tray'):null};
+function setHot(x,y){const s=slotAt(x,y),t=trayAt(x,y);if(hot&&hot!==s&&hot!==t)hot.classList.remove('hot');hot=s||t;if(hot)hot.classList.add('hot')}
+function startDrag(e,from){drag={from,x0:e.clientX,y0:e.clientY,moved:false,id:e.pointerId,g:null}}
+tray.addEventListener('pointerdown',e=>{if(e.target.closest('.pc'))startDrag(e,-1)});
+LS.addEventListener('pointerdown',e=>{const s=e.target.closest('.slot');if(!s)return;startDrag(e,+s.dataset.k);if(lay[+s.dataset.k])e.preventDefault()});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){if(drag.from>=0&&!lay[drag.from]){drag=null;return}
+  drag.moved=true;const g=document.createElement('div');g.className='ghost';g.innerHTML=PIECE;document.body.appendChild(g);drag.g=g;sel=false}
+ if(drag.moved){drag.g.style.transform=`translate(${e.clientX-48}px,${e.clientY-48}px)`;setHot(e.clientX,e.clientY);e.preventDefault()}},{passive:false});
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(hot){hot.classList.remove('hot');hot=null}
+ if(!d.moved){ // Tippen
+  if(d.from<0){sel=!sel;drawLay();say(sel?'Stück ausgewählt – tippe jetzt ein freies Feld an.':'');return}
+  const k=d.from;if(lay[k])flip(k);else if(sel)placeAt(k,-1);else say('Wähle zuerst ein Papierstück aus der Ablage.','warn');return}
+ d.g.remove();const s=slotAt(e.clientX,e.clientY);
+ if(s){const k=+s.dataset.k;if(k!==d.from)placeAt(k,d.from)}
+ else if(d.from>=0&&trayAt(e.clientX,e.clientY))removeAt(d.from);
+ else drawLay()});
+addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null;if(hot){hot.classList.remove('hot');hot=null}});
+LS.addEventListener('keydown',e=>{const s=e.target.closest('.slot');if(!s)return;const k=+s.dataset.k;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();if(lay[k])flip(k);else if(sel)placeAt(k,-1);else{sel=true;placeAt(k,-1)}}
+ else if((e.key==='Delete'||e.key==='Backspace')&&lay[k]){e.preventDefault();removeAt(k)}});
+tray.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.pc')){e.preventDefault();sel=!sel;drawLay();say(sel?'Stück ausgewählt – tippe jetzt ein freies Feld an.':'')}});
+$('layClr').onclick=()=>{lay.fill(null);sel=false;changed();say('Alle Stücke liegen wieder in der Ablage.')};
+$('layChk').onclick=()=>{const n=lay.filter(Boolean).length,r=lay.filter((v,k)=>v&&cOf(k,v)===I).length;marks=true;drawLay();
+ if(r===8){say('Super! Alle 8 Stücke liegen richtig – so sieht das aufgefaltete Muster aus. Welches der vier Muster unten ist es?','good');chip0(1)}
+ else if(!n)say('Lege zuerst Papierstücke in das Quadrat.','warn');
+ else say(`${r} von 8 Stücken liegen richtig`+(n<8?`, ${8-n} fehlen noch`:'')+'. Rot umrandete Stücke musst du umdrehen. Tipp: Der rote Punkt gehört in die Mitte.','warn')};
+drawLay();
+
+/* ---------- Vier Muster ---------- */
+const VAR={
+ ok:{p:correct,fb:'Richtig! Beim Auffalten wird jeder Ausschnitt an den Faltkanten gespiegelt: In der Mitte entsteht ein Quadrat, an den Faltkanten Rauten, am Rand Kerben.'},
+ flip:{p:G.map(g=>({g,c:F})),fb:'Noch nicht. Hier wurde das Dreieck verkehrt herum gehalten: Die Mitte des Blattes und die äußere Ecke sind vertauscht. Wo liegt der rote Punkt?'},
+ swap:{p:G.map(g=>({g,c:T})),fb:'Noch nicht. Hier sind die beiden Faltkanten vertauscht: Was an der oberen Kante geschnitten wurde, sitzt jetzt auf den Diagonalen.'},
+ nod:{p:[0,2,4,6].map(k=>({g:G[k],c:I})).concat([1,3,5,7].map(k=>({g:G[k],c:()=>[2,2]}))),fb:'Noch nicht. Hier wurde die schräge Falte vergessen: Die Ausschnitte fehlen in der Hälfte der Dreiecke, das Muster ist nicht an den Diagonalen gespiegelt.'}};
+const ORDER=['flip','ok','nod','swap'];
+$('solNr').textContent=ORDER.indexOf('ok')+1;
+const OP=$('opts');
+ORDER.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Muster '+(i+1));
+ b.innerHTML=`<svg viewBox="-1.12 -1.12 2.24 2.24" aria-hidden="true"></svg><span class="nb">${i+1}</span>`;OP.appendChild(b);
+ paper(b.querySelector('svg'),VAR[v].p,{sw:.006});
+ b.onclick=()=>{OP.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('ok','no')});
+  b.setAttribute('aria-pressed','true');const ok=v==='ok';b.classList.add(ok?'ok':'no');
+  const f=$('fb');f.textContent=VAR[v].fb;f.className=ok?'good':'warn';if(ok){$('k1').textContent='gelöst ✓';$('k1').classList.add('done')}}});
+
+/* ---------- Szene ---------- */
+(()=>{const S=$('s');
+ for(let i=0;i<60;i++)el('circle',{cx:Math.random()*1200,cy:Math.random()*300,r:1+Math.random()*1.6,fill:'#fff',opacity:.7},S);
+ // Marktbuden im Hintergrund
+ for(const [x,w,c] of [[620,140,'#8a3b2b'],[1040,150,'#2f5d4a']]){el('rect',{x,y:270,width:w,height:130,fill:'#5a3a22'},S);el('path',{d:`M${x-12},272 L${x+w/2},222 L${x+w+12},272Z`,fill:c},S);el('rect',{x:x+12,y:300,width:w-24,height:56,fill:'#ffe3a3',opacity:.85},S)}
+ // Weihnachtsbaum
+ for(let k=0;k<5;k++){const w=90+k*44,y=90+k*60;el('path',{d:`M860,${y-50} L${860+w/2},${y+30} L${860-w/2},${y+30}Z`,fill:k%2?'#2f6b45':'#2a5d3e'},S)}
+ el('rect',{x:846,y:400,width:28,height:40,fill:'#6b4426'},S);
+ const star5=(x,y,r,c)=>{let d='';for(let k=0;k<10;k++){const rr=k%2?r*.45:r,a=k*Math.PI/5-Math.PI/2;d+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1)}el('path',{d:d+'Z',fill:c,stroke:'#fff','stroke-width':1.5},S)};
+ star5(860,38,26,'#f2c230');
+ [[830,130],[892,170],[810,220],[880,250],[835,300],[930,320],[790,350],[900,380]].forEach(([x,y],i)=>star5(x,y,11,['#fff','#f4d6e0','#d5ecf7'][i%3]));
+ // Papierinsel-Stand
+ el('rect',{x:40,y:150,width:12,height:360,fill:'#6b4426'},S);el('rect',{x:548,y:150,width:12,height:360,fill:'#6b4426'},S);
+ for(let i=0;i<8;i++)el('path',{d:`M${30+i*68},150 h68 v26 q-34,22 -68,0Z`,fill:i%2?'#fff':'#3c7fc4'},S);
+ el('rect',{x:30,y:120,width:544,height:32,fill:'#2a5a9a'},S);
+ el('rect',{x:200,y:84,width:200,height:44,rx:10,fill:'#fff',stroke:'#2a5a9a','stroke-width':4},S);
+ el('text',{x:300,y:116,'text-anchor':'middle',style:"font:800 26px 'Baloo 2',sans-serif",fill:'#2a5a9a'},S).textContent='Papierinsel';
+ // Leine mit Papiersternen (andere Muster)
+ el('path',{d:'M52,200 Q300,240 548,200',fill:'none',stroke:'#c9b8a6','stroke-width':2},S);
+ const deco=[[[.2,0],[.35,.2],[.5,0]],[[.55,.55],[.75,.6],[.8,.8]],[[1,.5],[.85,.6],[1,.7]],[[.05,0],[.25,0],[.25,.18]]];
+ [[120,226],[230,240],[370,240],[480,226]].forEach(([x,y],i)=>{const g=el('g',{transform:`translate(${x},${y}) scale(34)`},S);
+  const mIdk='dm'+i,m=el('mask',{id:mIdk,maskUnits:'userSpaceOnUse',x:-2,y:-2,width:4,height:4},g);el('rect',{x:-2,y:-2,width:4,height:4,fill:'#000'},m);
+  G.forEach(gg=>el('polygon',{points:pts(DOM.map(gg)),fill:'#fff',stroke:'#fff','stroke-width':.01},m));
+  G.forEach(gg=>[deco[i],deco[(i+1)%4]].forEach(c=>el('polygon',{points:pts(c.map(gg)),fill:'#000'},m)));
+  el('rect',{x:-1,y:-1,width:2,height:2,fill:['#f4d6e0','#fff3c4','#d5ecf7','#e2f4d8'][i],mask:`url(#${mIdk})`,transform:'rotate(45)'},g);
+  el('path',{d:'M0,-1.45 V-1',stroke:'#c9b8a6','stroke-width':.05},g)});
+ // Tisch
+ el('rect',{x:70,y:420,width:460,height:18,rx:4,fill:'#a8743f'},S);el('rect',{x:84,y:438,width:12,height:110,fill:'#7a5434'},S);el('rect',{x:504,y:438,width:12,height:110,fill:'#7a5434'},S);
+ [[120,'#f4d6e0'],[150,'#d5ecf7'],[176,'#fff3c4']].forEach(([x,c],i)=>el('rect',{x,y:410-i*4,width:44,height:8,fill:c,stroke:'#c9d6e3'},S));
+ el('polygon',{points:'420,418 470,418 470,404',fill:PAPER},S);
+ // Wichtelkinder
+ const SK='#f3cfae';
+ const kid=(x,y,hat,sw,act)=>{const g=el('g',{},S);
+  el('path',{d:`M${x-30},${y+30} Q${x},${y+18} ${x+30},${y+30} L${x+36},422 H${x-36}Z`,fill:sw},g);
+  el('circle',{cx:x,cy:y,r:24,fill:SK},g);
+  for(const s of [-1,1])el('path',{d:`M${x+s*22},${y-2} L${x+s*40},${y-16} L${x+s*24},${y+10}Z`,fill:'#e0b088'},g);
+  el('circle',{cx:x-8,cy:y-2,r:2.6,fill:'#1b2a41'},g);el('circle',{cx:x+8,cy:y-2,r:2.6,fill:'#1b2a41'},g);
+  el('path',{d:`M${x-8},${y+9} Q${x},${y+16} ${x+8},${y+9}`,stroke:'#8a3b2b','stroke-width':2.2,fill:'none','stroke-linecap':'round'},g);
+  el('path',{d:`M${x-26},${y-12} Q${x-16},${y-58} ${x+20},${y-84} Q${x+12},${y-46} ${x+26},${y-12}Z`,fill:hat},g);el('circle',{cx:x+21,cy:y-86,r:6,fill:'#fff'},g);
+  el('rect',{x:x-28,y:y-18,width:56,height:10,rx:5,fill:'#fff'},g);
+  if(act==='cut'){el('path',{d:`M${x-26},${y+40} Q${x-40},${y+60} ${x-20},${y+74}`,stroke:sw,'stroke-width':12,fill:'none','stroke-linecap':'round'},g);
+   el('path',{d:`M${x+26},${y+40} Q${x+46},${y+56} ${x+40},${y+70}`,stroke:sw,'stroke-width':12,fill:'none','stroke-linecap':'round'},g);
+   el('polygon',{points:`${x+28},${y+56} ${x+70},${y+56} ${x+70},${y+98}`,fill:PAPER,stroke:FOLD},g);
+   el('circle',{cx:x+40,cy:y+70,r:7,fill:SK},g);
+   const sc=el('g',{transform:`translate(${x-20},${y+74}) rotate(-30)`},g);el('circle',{cx:-6,cy:8,r:5,fill:'none',stroke:'#d42c3c','stroke-width':3},sc);el('circle',{cx:6,cy:8,r:5,fill:'none',stroke:'#d42c3c','stroke-width':3},sc);el('path',{d:'M-3,4 L8,-18 M3,4 L-8,-18',stroke:'#9aa3ad','stroke-width':3},sc);
+   el('circle',{cx:x-20,cy:y+74,r:7,fill:SK},g)}
+  else{el('path',{d:`M${x-26},${y+40} Q${x-34},${y+70} ${x-14},${y+86}`,stroke:sw,'stroke-width':12,fill:'none','stroke-linecap':'round'},g);el('path',{d:`M${x+26},${y+40} Q${x+34},${y+70} ${x+14},${y+86}`,stroke:sw,'stroke-width':12,fill:'none','stroke-linecap':'round'},g);
+   el('rect',{x:x-24,y:y+80,width:48,height:30,fill:act,stroke:'#c9d6e3',transform:`rotate(-8 ${x} ${y+95})`},g);el('circle',{cx:x-14,cy:y+86,r:7,fill:SK},g);el('circle',{cx:x+14,cy:y+86,r:7,fill:SK},g)}};
+ kid(170,320,'#d42c3c','#2f7d4f','cut');kid(330,330,'#2f7d4f','#e8b33a','#f4d6e0');kid(470,318,'#8e4fc0','#3c7fc4','#fff3c4');
+ // Schnee am Boden
+ el('path',{d:'M0,510 Q300,490 600,510 T1200,500 V560 H0Z',fill:'#eef4fa'},S);
+})();
+
+/* ---------- Weihnachtsbude ---------- */
+(()=>{const S=$('budeSvg');
+ el('rect',{width:1200,height:420,fill:'#24365a'},S);
+ for(let i=0;i<40;i++)el('circle',{cx:Math.random()*1200,cy:Math.random()*120,r:1.2+Math.random()*1.4,fill:'#fff',opacity:.7},S);
+ el('rect',{x:110,y:80,width:980,height:300,fill:'#8a5a36'},S);
+ for(let x=120;x<1090;x+=28)el('path',{d:`M${x},80V380`,stroke:'#7a4e2c','stroke-width':3},S);
+ el('rect',{x:130,y:110,width:940,height:210,fill:'#3a2618'},S);
+ el('path',{d:'M80,84 L600,20 L1120,84Z',fill:'#c0262d'},S);
+ for(let i=0;i<14;i++)el('path',{d:`M${90+i*74},84 h74 v28 q-37,20 -74,0Z`,fill:i%2?'#fff':'#d42c3c'},S);
+ el('rect',{x:430,y:36,width:340,height:42,rx:10,fill:'#f4ead6',stroke:'#5a3a22','stroke-width':3},S);
+ el('text',{x:600,y:66,'text-anchor':'middle',style:"font:800 24px 'Baloo 2',sans-serif",fill:'#8a2620'},S).textContent='Christbaumschmuck';
+ const LC=['#ff5a5a','#fff3c4','#6fd18f','#7fc4ff'];for(let i=0;i<30;i++)el('circle',{cx:100+i*34,cy:118+Math.sin(i)*3,r:4.5,fill:LC[i%4]},S);
+ el('rect',{x:150,y:138,width:900,height:8,rx:4,fill:'#c9a06a'},S);
+ el('rect',{x:110,y:320,width:980,height:60,fill:'#a8743f'},S);el('rect',{x:100,y:314,width:1000,height:12,rx:3,fill:'#c08a4c'},S);
+ const R1='#e53b30',R2='#c32a22',R3='#9e1f19',R4='#f26a5f';
+ const str=(x,y)=>{el('path',{d:`M${x},146 Q${x+16},${(146+y)/2} ${x},${y}`,fill:'none',stroke:'#e6e6ea','stroke-width':2.5},S)};
+ const poly=(p,c)=>el('polygon',{points:p.map(q=>q.join(',')).join(' '),fill:c,stroke:'#7a1712','stroke-width':1.5,'stroke-linejoin':'round'},S);
+ const lab=(x,t)=>{el('circle',{cx:x,cy:350,r:20,fill:'#fff'},S);el('text',{x,y:357,'text-anchor':'middle',style:"font:800 22px 'Baloo 2',sans-serif",fill:'#14223a'},S).textContent=t};
+ // a) Tetraeder
+ {const x=260,y=240;str(x,182);poly([[x-70,y-50],[x+10,y-62],[x,y+60]],R1);poly([[x+10,y-62],[x+70,y-44],[x,y+60]],R3);poly([[x-70,y-50],[x+10,y-62],[x+70,y-44],[x-4,y-40]],R4);lab(x,'a')}
+ // b) Oktaeder
+ {const x=480,y=236;str(x,170);poly([[x,y-66],[x-52,y+2],[x+12,y+16]],R1);poly([[x,y-66],[x+12,y+16],[x+50,y-4]],R2);poly([[x-52,y+2],[x,y+70],[x+12,y+16]],R3);poly([[x+12,y+16],[x,y+70],[x+50,y-4]],R3);lab(x,'b')}
+ // c) Ikosaeder
+ {const x=720,y=236,r=62;str(x,174);const H=[...Array(6)].map((_,k)=>[x+r*Math.cos(Math.PI/6+k*Math.PI/3),y+r*Math.sin(Math.PI/6+k*Math.PI/3)]);
+  const Q=[...Array(3)].map((_,k)=>[x+r*.52*Math.cos(-Math.PI/2+k*2*Math.PI/3),y+r*.52*Math.sin(-Math.PI/2+k*2*Math.PI/3)]);
+  const cs=[R1,R2,R4,R3,R2,R1];
+  // Außenring-Dreiecke
+  poly([H[5],H[0],Q[1]],cs[0]);poly([H[0],H[1],Q[1]],cs[1]);poly([H[1],H[2],Q[2]],cs[3]);poly([H[2],H[3],Q[2]],cs[4]);poly([H[3],H[4],Q[0]],cs[2]);poly([H[4],H[5],Q[0]],cs[5]);
+  poly([H[1],Q[1],Q[2]],R2);poly([H[3],Q[2],Q[0]],R3);poly([H[5],Q[0],Q[1]],R4);poly(Q,R1);lab(x,'c')}
+ // d) Stern
+ {const x=950,y=240,r=72;str(x,166);const U=[0,1,2].map(k=>[x+r*Math.cos(-Math.PI/2+k*2*Math.PI/3),y+r*Math.sin(-Math.PI/2+k*2*Math.PI/3)]),Dn=[0,1,2].map(k=>[x+r*Math.cos(Math.PI/2+k*2*Math.PI/3),y+r*Math.sin(Math.PI/2+k*2*Math.PI/3)]);
+  poly(Dn,R3);poly(U,R1);
+  const c=[x,y];[U[0],U[1],U[2]].forEach((p,k)=>{const q=U[(k+1)%3];el('path',{d:`M${p}L${c}`,stroke:'#7a1712','stroke-width':1.2},S)});
+  Dn.forEach(p=>{el('path',{d:`M${p}L${c}`,stroke:'#7a1712','stroke-width':1.2,opacity:.6},S)});
+  poly([U[0],[x+r*.29,y-r*.17],[x,y]],R4);poly([U[1],[x,y+r*.33],[x,y]],R2);lab(x,'d')}
+ // Verkäufer-Wichtel
+ const SK='#f3cfae',x=1120,y=300;
+ el('path',{d:`M${x-26},${y+20} Q${x},${y+10} ${x+26},${y+20} L${x+30},${y+100} H${x-30}Z`,fill:'#2f7d4f'},S);
+ el('circle',{cx:x,cy:y,r:22,fill:SK},S);el('circle',{cx:x-7,cy:y-2,r:2.4,fill:'#1b2a41'},S);el('circle',{cx:x+7,cy:y-2,r:2.4,fill:'#1b2a41'},S);
+ el('path',{d:`M${x-7},${y+8} Q${x},${y+14} ${x+7},${y+8}`,stroke:'#8a3b2b','stroke-width':2,fill:'none'},S);
+ el('path',{d:`M${x-24},${y-10} Q${x-14},${y-50} ${x-40},${y-76} Q${x+6},${y-52} ${x+24},${y-10}Z`,fill:'#d42c3c'},S);el('circle',{cx:x-41,cy:y-78,r:6,fill:'#fff'},S);
+ el('rect',{x:x-26,y:y-16,width:52,height:9,rx:4.5,fill:'#fff'},S);
+})();
+
+/* ---------- Netze ---------- */
+const NETS=[
+ {name:'Netz 1',ans:'b',tri:[ [[58,172],[100,97],[143,172]],[[100,97],[143,172],[185,97]],[[143,172],[185,97],[230,172]],[[185,97],[230,172],[272,97]],[[230,172],[272,97],[316,172]],[[272,97],[316,172],[358,97]],[[100,97],[185,97],[142,24]],[[230,172],[316,172],[273,246]] ],
+  tabs:[[[100,97],[142,24]],[[358,97],[316,172]],[[185,97],[272,97]],[[58,172],[143,172]],[[273,246],[230,172]]],vb:'30 10 360 250'},
+ {name:'Netz 2',ans:'a',tri:[ [[100,110.7],[180,110.7],[140,41.4]],[[60,180],[140,180],[100,110.7]],[[140,180],[220,180],[180,110.7]],[[100,110.7],[180,110.7],[140,180]] ],
+  tabs:[[[100,110.7],[140,41.4]],[[180,110.7],[220,180]],[[60,180],[140,180]]],vb:'40 25 200 170'},
+ {name:'Netz 3',ans:'c',tri:(()=>{const a=[],s=40,h=34.64;for(let i=0;i<5;i++){const x=20+i*s;
+   a.push([[x,60],[x+s,60],[x+s/2,60-h]]);a.push([[x,60],[x+s,60],[x+s/2,60+h]]);a.push([[x+s/2,60+h],[x+s,60],[x+s*1.5,60+h]]);a.push([[x+s/2,60+h],[x+s*1.5,60+h],[x+s,60+2*h]])}return a})(),
+  tabs:[[[20,60],[40,25.36]],[[220,60],[240,94.64]]],vb:'5 10 260 130'}];
+const NC=$('nets'),pick=NETS.map(()=>null);
+NETS.forEach((n,i)=>{const d=document.createElement('div');d.className='net';d.id='n'+i;
+ d.innerHTML=`<h3>${n.name}</h3><svg viewBox="${n.vb}" aria-label="${n.name}: Körpernetz aus Dreiecken"></svg><div class="ab" role="group" aria-label="Welcher Schmuck?">${['a','b','c','d'].map(x=>`<button type="button" data-n="${i}" data-a="${x}" aria-pressed="false">${x})</button>`).join('')}</div>`;
+ NC.appendChild(d);const s=d.querySelector('svg');
+ const tab=([p,q])=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy),nx=dy/l*9,ny=-dx/l*9;
+  // Lasche nach außen: Richtung weg vom Mittelpunkt des Netzes
+  const cx=n.tri.flat().reduce((a,b)=>a+b[0],0)/(n.tri.length*3),cy=n.tri.flat().reduce((a,b)=>a+b[1],0)/(n.tri.length*3);
+  const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,sg=((mx-cx)*nx+(my-cy)*ny)>0?1:-1;
+  el('polygon',{points:[p,[p[0]+dx*.15+nx*sg,p[1]+dy*.15+ny*sg],[q[0]-dx*.15+nx*sg,q[1]-dy*.15+ny*sg],q].map(a=>a.join(',')).join(' '),fill:'#e2e2e6',stroke:'#9aa3ad','stroke-width':1},s)};
+ n.tabs.forEach(tab);
+ n.tri.forEach(t=>el('polygon',{points:t.map(a=>a.join(',')).join(' '),fill:'#e53b30',stroke:'#7a1712','stroke-width':1.2,'stroke-linejoin':'round'},s))});
+NC.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.n;pick[i]=b.dataset.a;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('n'+i).classList.remove('ok','bad')});
+$('ncheck').onclick=()=>{let r=0,f=0;NETS.forEach((n,i)=>{const d=$('n'+i);d.classList.remove('ok','bad');if(!pick[i])return;f++;const ok=pick[i]===n.ans;d.classList.add(ok?'ok':'bad');if(ok)r++});
+ const o=$('nres'),k=$('k2');
+ if(r===3){o.textContent='Super! Netz 1 wird zum Oktaeder, Netz 2 zum Tetraeder und Netz 3 zum Ikosaeder. Für den Stern d) braucht man mehrere Teile.';o.className='good';k.textContent='gelöst ✓';k.classList.add('done')}
+ else{o.textContent=!f?'Wähle für jedes Netz einen Schmuck.':`${r} von 3 richtig.`+(f<3?` ${3-f} Netz${3-f>1?'e sind':' ist'} noch offen.`:'')+' Tipp: Zähle die Dreiecke im Netz und die Flächen am Körper.';o.className='warn';k.textContent='offen';k.classList.remove('done')}};
+}
+</script>
+</body>
+</html>

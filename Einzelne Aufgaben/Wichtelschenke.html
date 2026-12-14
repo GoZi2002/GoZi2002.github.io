@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wichtelschenke</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zum logischen Denken: An der Wichtelschenke auf dem Weihnachtsmarkt sitzen Fips, Lotta, Bruno, Mia und Kalle am runden Tisch. Wer hat welches Getränk getrunken und wie viele Becher? Mit Sitzplan-Skizze, Hinweisen und einer Logiktabelle zum Abhaken. Logikrätsel, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffaf0,#1c2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+.intro{padding-top:30px;padding-bottom:6px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p{font-size:18px;margin:0 0 10px;max-width:78ch}
+.intro ul{margin:0 0 10px;padding-left:1.2em;max-width:78ch}.intro li{margin:3px 0}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;max-width:78ch}
+section.part{padding:22px 0;border-top:1px solid var(--line)}
+section.part h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+section.part>p{margin:0 0 12px;max-width:78ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 240px}.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:right;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.6em;text-align:center}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.pre{font:700 22px Caveat,cursive;color:light-dark(#2a5a9a,#9cc4ff)}
+details{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0;max-width:900px}
+summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:6px 0 4px}
+details.sol{margin:10px 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Wichtelschenke</h1>
+    <p>Auf dem Weihnachtsmarkt dampfen die Becher – und am runden Tisch wird gerätselt.</p>
+  </div>
+</header>
+<style>
+.snow{animation:snow 10s linear infinite;pointer-events:none}
+@keyframes snow{from{transform:translateY(-600px)}to{transform:translateY(0)}}
+.steam{animation:st 2.4s ease-in-out infinite alternate;opacity:.7}
+@keyframes st{from{transform:translateY(0);opacity:.3}to{transform:translateY(-8px);opacity:.8}}
+.wave{transform-box:fill-box;transform-origin:20% 100%;animation:wv .7s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.clues{margin:0;padding-left:1.4em}.clues li{margin:6px 0;padding-left:4px}
+#sketch{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.grid{overflow-x:auto;background:var(--paper);border-radius:12px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.grid table{border-collapse:collapse;min-width:640px;width:100%}
+.grid th{font-size:14px;font-weight:800;padding:8px 4px;text-align:center}
+.grid th:first-child{text-align:left}
+.grid td{border:1px solid var(--line);text-align:center;padding:3px}
+.grid td:first-child{font-weight:800;text-align:left;padding:6px 10px;border-left:0}
+.cell{width:100%;min-width:54px;min-height:48px;background:var(--bg);color:var(--ink);border:0;border-radius:8px;font-size:26px;padding:0}
+.cell.y{background:light-dark(#e3f4ea,#163b29);color:#1d8a4c}
+.cell.n{color:var(--warn)}
+.grid select{font:800 18px Nunito,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.grid tr.ok td{background:light-dark(#eef9f2,#12301f)}
+.grid tr.bad td:first-child{color:var(--warn)}
+.opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}
+.opt input{width:22px;height:22px;accent-color:#1d8a4c}
+</style>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="Weihnachtsmarkt bei Nacht: Links steht die Bude Wichtelschenke mit einem Wichtel, der winkt, einem großen Getränketopf und einer Getränketafel. Rechts sitzen fünf Wichtel an einem runden Tisch, im Uhrzeigersinn Mia, Lotta, Kalle, Bruno und Fips. Vor Fips steht ein Becher mit braunem Schokofleck, vor Mia stehen fünf Becher und in der Mitte stehen neun leere Becher durcheinander.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1838"/><stop offset="1" stop-color="#2a3f7a"/></linearGradient>
+  <radialGradient id="warm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="intro">
+  <h2>Wer trinkt was? <span class="chip" id="kAll">offen</span></h2>
+  <p>Fünf Wichtel-Freunde – <strong>Fips, Lotta, Bruno, Mia und Kalle</strong> – haben sich auf dem Weihnachtsmarkt an einem runden Tisch getroffen. Jeder Wichtel hat genau eine Getränkesorte getrunken, aber jeder eine unterschiedliche Anzahl an Bechern (1, 2, 3, 4 oder 5 Becher).</p>
+  <p>Die 5 Getränke: Weihnachtspunsch, Orangensaft, Glühwein (mit Alkohol), Apfelsaft und heiße Schokolade.</p>
+  <p class="q">Finde heraus, wer welches Getränk getrunken hat und wie viele Becher es waren!</p>
+</section>
+<section class="part">
+  <div class="two">
+    <div>
+      <h2>Die Hinweise</h2>
+      <ol class="clues">
+        <li>Bruno ist der Einzige am Tisch, der Alkohol trinkt.</li>
+        <li>Kalle hat genau 2 Becher Weihnachtspunsch getrunken.</li>
+        <li>Der Wichtel mit dem Orangensaft sitzt am Tisch direkt neben Mia und Kalle.</li>
+        <li>Bruno hat insgesamt mehr Becher getrunken als Lotta.</li>
+        <li>Lotta hat weniger Becher getrunken als der Wichtel mit dem Apfelsaft.</li>
+      </ol>
+      <p style="margin-top:12px">Schau dir auch das Bild genau an: Was steht vor Fips und vor Mia? Und wie viele Becher stehen in der Mitte?</p>
+    </div>
+    <div>
+      <h2>Skizze des runden Tisches</h2>
+      <svg id="sketch" viewBox="0 0 440 360" role="img" aria-label="Skizze: runder Tisch von oben. Im Uhrzeigersinn sitzen Mia, Lotta, Kalle, Bruno und Fips. Vor Fips steht ein Becher mit Schokofleck, vor Mia fünf Becher, in der Mitte neun leere Becher."></svg>
+    </div>
+  </div>
+</section>
+<section class="part">
+  <h2>Die Logiktabelle</h2>
+  <p>Tipp ein Feld an: einmal für <strong>✓</strong> (stimmt), noch einmal für <strong>✗</strong> (geht nicht), ein drittes Mal zum Löschen. Wähle rechts die Anzahl der Becher.</p>
+  <div class="grid">
+    <table id="tbl"></table>
+    <label class="opt"><input type="checkbox" id="auto" checked> Bei ✓ automatisch den Rest der Zeile und Spalte mit ✗ füllen</label>
+    <div class="row"><button type="button" id="chk">Tabelle prüfen</button><button type="button" class="sec" id="clr">Alles löschen</button><p class="out" id="out" aria-live="polite"></p></div>
+  </div>
+  <details><summary>Tipp 1</summary><p>Fang mit dem Bild an: Der Becher vor Fips hat einen <strong>braunen Schokofleck</strong>. Und vor Mia stehen 5 Becher. Zusammen gibt es 1 + 2 + 3 + 4 + 5 = 15 Becher – passen die 9 Becher in der Mitte dazu?</p></details>
+  <details><summary>Tipp 2</summary><p>Schau in die Skizze: Wer sitzt direkt zwischen Mia und Kalle? Das ist der Wichtel mit dem Orangensaft.</p></details>
+  <details><summary>Tipp 3</summary><p>Für Lotta und Bruno bleiben nur noch 3 und 4 Becher übrig. Hinweis 4 sagt dir, wer mehr hatte.</p></details>
+</section>
+<details class="sol"><summary>Lösung für Lehrkräfte</summary>
+  <p>Bild: Fips hat 1 Becher mit Schokofleck → <strong>Fips: heiße Schokolade, 1 Becher</strong>. Vor Mia stehen 5 Becher → Mia hat 5 Becher. (1 + 5 + 9 = 15 = 1 + 2 + 3 + 4 + 5 – die 9 Becher in der Mitte gehören Lotta, Kalle und Bruno.)</p>
+  <p>Hinweis 1: <strong>Bruno: Glühwein</strong>. Hinweis 2: <strong>Kalle: Punsch, 2 Becher</strong>. Hinweis 3: Zwischen Mia und Kalle sitzt Lotta → <strong>Lotta: Orangensaft</strong>. Damit bleibt für Mia der <strong>Apfelsaft</strong>.</p>
+  <p>Übrig sind 3 und 4 Becher für Lotta und Bruno. Hinweis 4: Bruno mehr als Lotta → <strong>Bruno 4, Lotta 3</strong>. Hinweis 5 passt: Lotta (3) hat weniger als Mia mit Apfelsaft (5).</p>
+  <p><strong>Fips – heiße Schokolade – 1 · Lotta – Orangensaft – 3 · Bruno – Glühwein – 4 · Mia – Apfelsaft – 5 · Kalle – Punsch – 2</strong></p>
+</details>
+</main>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,style,fill,anchor='middle')=>{const t=el('text',{x,y,'text-anchor':anchor,style,fill},p);t.textContent=s;return t};
+const star=(cx,cy,R,r,n=5)=>{let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.s?` scale(${o.s})`:''}${o.flip?' scale(-1,1)':''}`},p);
+ if(!o.noLegs){el('rect',{x:-12,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g)}
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ if(o.apron){el('rect',{x:-15,y:-60,width:30,height:32,rx:4,fill:o.apron},g)}
+ else{el('path',{d:'M-24,-34 H24',stroke:'#00000033','stroke-width':4},g)}
+ if(o.back){ // Rückenansicht
+  el('circle',{cx:0,cy:-86,r:17,fill:o.hair||'#8a5a2b'},g);
+  for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ }else{
+  el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+  for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+  if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+  if(o.braids)for(const s of [-1,1]){el('path',{d:`M${s*16},-86 q${s*8},20 ${s*4},38`,stroke:o.braids,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:s*20,cy:-48,r:4,fill:'#d42c3c'},g)}
+  el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+  el('ellipse',{cx:-10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);el('ellipse',{cx:10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);
+  el('path',{d:o.open?'M-6,-80 q6,8 12,0Z':'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:o.open?'#8a3b2b':'none'},g);
+ }
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ if(!o.noArms){arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36)}
+ if(o.name){const ny=o.ny??8;el('rect',{x:-32,y:ny,width:64,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},g);el('text',{x:0,y:ny+16,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+const clean=v=>(v||'').replace(/[\s.']/g,'').replace(',','.');
+function chipSet(id,ok,on,off){const c=$(id);c.textContent=ok?on:off;c.classList.toggle('done',!!ok)}
+
+const W=['Fips','Lotta','Bruno','Mia','Kalle'],D=['Punsch','O-Saft','Glühwein','Apfelsaft','Heiße Schokolade'];
+const SOL={Fips:[4,1],Lotta:[1,3],Bruno:[2,4],Mia:[3,5],Kalle:[0,2]};
+const mug=(p,x,y,s,col,o={})=>{const g=el('g',{transform:`translate(${x},${y}) scale(${s})`},p);
+ el('path',{d:'M12,-6 q10,0 10,8 q0,8 -10,8',stroke:col,'stroke-width':4,fill:'none'},g);
+ el('path',{d:'M-12,-14 H12 V12 Q12,16 8,16 H-8 Q-12,16 -12,12Z',fill:col,stroke:'#00000050','stroke-width':1.2},g);
+ el('ellipse',{cx:0,cy:-14,rx:12,ry:3.5,fill:o.full||'#3a2420',stroke:'#00000050'},g);
+ el('path',{d:'M-4,8 L0,-2 L4,8Z',fill:'#fff',opacity:.85},g);
+ if(o.stain)el('path',{d:'M-12,-12 q4,2 3,10 q-1,6 -3,4 Z M2,-14 q5,4 2,9 q-3,2 -4,-2z',fill:'#5a3216'},g);
+ if(o.steam)for(const dx of [-4,4])el('path',{d:`M${dx},-20 q-4,-6 0,-12 q4,-6 0,-12`,stroke:'#fff','stroke-width':2,fill:'none',class:'steam'},g);
+ return g};
+(()=>{const S=$('s');
+ for(let i=0;i<50;i++)el('circle',{cx:(i*151)%1200,cy:(i*47)%200,r:1.4,fill:'#fff',opacity:.7},S);
+ // Hintergrund-Buden
+ for(const [x,w,c] of [[430,140,'#3a2a4a'],[560,120,'#2f2440'],[1060,150,'#3a2a4a']]){el('rect',{x,y:230,width:w,height:140,fill:c},S);el('path',{d:`M${x-10},234 L${x+w/2},190 L${x+w+10},234Z`,fill:'#26203a'},S);el('path',{d:`M${x-10},234 L${x+w/2},190 L${x+w+10},234`,stroke:'#fff','stroke-width':5,fill:'none'},S);el('rect',{x:x+14,y:260,width:w-28,height:50,fill:'#ffd76a',opacity:.35},S)}
+ // Weihnachtsbaum
+ el('rect',{x:1134,y:330,width:14,height:40,fill:'#5a3a22'},S);
+ for(const [y,w] of [[340,90],[290,70],[240,50]])el('path',{d:`M${1141-w/2},${y} L1141,${y-70} L${1141+w/2},${y}Z`,fill:'#1f5a3a'},S);
+ el('path',{d:star(1141,166,12,5),fill:'#ffd23f'},S);for(let i=0;i<12;i++)el('circle',{cx:1110+(i*23)%62,cy:200+(i*37)%130,r:3.5,fill:['#ffd23f','#ff5d6c','#7ee081'][i%3]},S);
+ // Boden
+ el('rect',{x:0,y:370,width:1200,height:230,fill:'#e9eef5'},S);
+ for(let i=0;i<20;i++)el('ellipse',{cx:(i*137)%1200,cy:400+(i*53)%190,rx:40,ry:6,fill:'#d3dce8'},S);
+ // Lichterkette
+ el('path',{d:'M0,40 Q300,90 600,40 Q900,90 1200,40',stroke:'#14223a','stroke-width':2,fill:'none'},S);
+ for(let i=0;i<28;i++){const x=20+i*42,ph=(x%600)/600,y=40+50*4*ph*(1-ph)*.9;el('circle',{cx:x,cy:y+6,r:5,fill:['#ffd23f','#ff5d6c','#7ee081','#7fc4ff'][i%4]},S)}
+ // ---- Bude ----
+ el('ellipse',{cx:210,cy:280,rx:230,ry:150,fill:'url(#warm)'},S);
+ el('rect',{x:40,y:150,width:340,height:270,fill:'#a86b3c',stroke:'#5a3a22','stroke-width':3},S);
+ for(let y=170;y<420;y+=22)el('path',{d:`M40,${y} H380`,stroke:'#8a5230','stroke-width':2},S);
+ el('rect',{x:66,y:200,width:288,height:130,fill:'#fff6dc'},S);
+ // Wichtel in der Bude (winkt)
+ elf(S,150,372,'#d42c3c','#2a5a9a',{s:1.15,open:true,noLegs:true,lh:[-26,-40],rh:[44,-112]});
+ // Topf
+ el('rect',{x:262,y:240,width:64,height:84,rx:8,fill:'#f4f0e6',stroke:'#c0303a','stroke-width':3},S);el('rect',{x:256,y:232,width:76,height:12,rx:5,fill:'#c0303a'},S);
+ el('rect',{x:262,y:300,width:64,height:24,fill:'#c0303a'},S);el('path',{d:'M294,300 v-8 h10 v6',stroke:'#3b3550','stroke-width':4,fill:'none'},S);
+ for(const dx of [-10,8])el('path',{d:`M${294+dx},228 q-6,-10 0,-20 q6,-10 0,-20`,stroke:'#fff','stroke-width':3,fill:'none',class:'steam'},S);
+ // Tresen
+ el('rect',{x:40,y:330,width:340,height:20,fill:'#7a4a28'},S);
+ for(let i=0;i<9;i++)el('path',{d:`M${50+i*36},350 l18,22 l18,-22`,fill:['#d42c3c','#fff','#2e7d4f'][i%3]},S);
+ for(const [x,c] of [[80,'#d42c3c'],[110,'#2e7d4f'],[350,'#d42c3c']])mug(S,x,318,.8,c,{full:'#8a3b2b',steam:true});
+ // Dach
+ el('path',{d:'M20,160 L210,70 L400,160 L380,170 L210,92 L40,170Z',fill:'#2e7d4f',stroke:'#1c5a26','stroke-width':3},S);
+ el('path',{d:'M20,160 L210,70 L400,160',stroke:'#fff','stroke-width':10,fill:'none','stroke-linecap':'round'},S);
+ for(let i=0;i<12;i++){const t=i/11,x=50+t*320,y=166-Math.sin(t*Math.PI)*14;el('circle',{cx:x,cy:y,r:4.5,fill:'#ffe27a'},S)}
+ el('rect',{x:120,y:110,width:180,height:40,rx:8,fill:'#7a4a28',stroke:'#fff','stroke-width':2.5},S);tx(S,210,137,'Wichtelschenke',"font:800 22px 'Baloo 2',sans-serif",'#fff');
+ // Getränketafel
+ el('rect',{x:384,y:210,width:90,height:128,rx:6,fill:'#22302a',stroke:'#7a4a28','stroke-width':5},S);el('path',{d:'M400,338 l-8,34 M458,338 l8,34',stroke:'#7a4a28','stroke-width':5},S);
+ D.forEach((d,i)=>tx(S,429,236+i*21,d==='Heiße Schokolade'?'Kakao':d,"font:700 15px Caveat,cursive",'#fff'));
+ // ---- runder Tisch ----
+ const TX=830,TY=448,RX=200,RY=66,ANG={Mia:-90,Lotta:-18,Kalle:54,Bruno:126,Fips:198};
+ const HAT={Mia:'#e36a8f',Lotta:'#7a5cc4',Kalle:'#2e7d4f',Bruno:'#d42c3c',Fips:'#e8b33a'},SW={Mia:'#2a9d8f',Lotta:'#e8b33a',Kalle:'#d42c3c',Bruno:'#2a5a9a',Fips:'#3c9a3c'};
+ const pos=(n,k=1)=>{const a=ANG[n]*Math.PI/180;return[TX+(RX+40)*k*Math.cos(a),TY+(RY+34)*k*Math.sin(a)]};
+ // hintere Wichtel
+ for(const n of ['Mia','Lotta','Fips']){const [x,y]=pos(n);el('rect',{x:x-18,y:y+6,width:36,height:12,rx:4,fill:'#7a4a28'},S);el('path',{d:`M${x-14},${y+18} v40 M${x+14},${y+18} v40`,stroke:'#5a3a22','stroke-width':5},S);
+  elf(S,x,y+30,HAT[n],SW[n],{noLegs:true,braids:n==='Mia'||n==='Lotta'?['#f4d35e','#8a4a2a'][+(n==='Lotta')]:null,hair:n==='Fips'?'#8a5a2b':null,lh:[-20,-44],rh:[20,-44],open:n==='Mia'})}
+ // Tischplatte
+ el('path',{d:`M${TX-16},${TY+40} V${TY+120} M${TX+16},${TY+40} V${TY+120}`,stroke:'#5a3a22','stroke-width':8},S);el('ellipse',{cx:TX,cy:TY+122,rx:60,ry:10,fill:'#5a3a22'},S);
+ el('ellipse',{cx:TX,cy:TY+12,rx:RX,ry:RY,fill:'#7a4a28'},S);
+ el('ellipse',{cx:TX,cy:TY,rx:RX,ry:RY,fill:'#c9934f',stroke:'#7a4a28','stroke-width':3},S);
+ el('ellipse',{cx:TX,cy:TY,rx:RX-24,ry:RY-14,fill:'none',stroke:'#b07a40','stroke-width':2},S);
+ // Becher: Mia 5, Fips 1 mit Schokofleck, Mitte 9 leer
+ for(let i=0;i<5;i++)mug(S,TX-48+i*24,TY-38+(i%2)*4,.72,'#d42c3c');
+ mug(S,TX-170,TY-16,.9,'#e8b33a',{stain:true});
+ const MID=[[-60,6],[-34,-6],[-10,10],[16,-4],[40,8],[62,-8],[-46,26],[2,28],[50,26]];
+ MID.forEach(([dx,dy],i)=>{const g=mug(S,TX+dx,TY+dy,.62,['#2a5a9a','#2e7d4f','#7a5cc4'][i%3]);g.setAttribute('transform',g.getAttribute('transform')+` rotate(${(i*37)%30-15})`)});
+ // vordere Wichtel (Rückenansicht)
+ for(const n of ['Kalle','Bruno']){const [x,y]=pos(n,1.02);el('rect',{x:x-20,y:y+18,width:40,height:12,rx:4,fill:'#7a4a28'},S);el('path',{d:`M${x-16},${y+30} v34 M${x+16},${y+30} v34`,stroke:'#5a3a22','stroke-width':5},S);
+  elf(S,x,y+40,HAT[n],SW[n],{noLegs:true,back:true,hair:n==='Kalle'?'#3b2416':'#c2410c',lh:[-20,-46],rh:[20,-46]})}
+ // Namensschilder
+ for(const n of W){const [x,y]=pos(n,n==='Kalle'||n==='Bruno'?1.02:1),yy=n==='Kalle'||n==='Bruno'?y+46:y-150*(n==='Mia'?1:1)+ (n==='Mia'?0:0);
+  const ty=n==='Kalle'||n==='Bruno'?y+48:y-118;el('rect',{x:x-32,y:ty,width:64,height:22,rx:7,fill:'#fff',stroke:'#14223a55'},S);tx(S,x,ty+16,n,'font:800 15px Nunito,sans-serif','#14223a')}
+ // Schnee
+ const SN=el('g',{class:'snow'},S);for(let i=0;i<110;i++)el('circle',{cx:(i*97)%1200,cy:(i*131)%1200,r:i%3?1.5:2.4,fill:'#fff',opacity:.85},SN);
+})();
+/* ---------- Skizze ---------- */
+(()=>{const K=$('sketch'),cx=220,cy=180,r=96,ANG={Mia:-90,Lotta:-18,Kalle:54,Bruno:126,Fips:198},ink='currentColor';
+ K.style.color=getComputedStyle(document.body).color;
+ el('circle',{cx,cy,r,fill:'#e2b47c',stroke:'#7a4a28','stroke-width':4},K);
+ el('path',{d:'M262,44 A150,150 0 0 1 334,92',stroke:'#d42c3c','stroke-width':3,fill:'none'},K);
+ el('path',{d:'M334,92 l-14,-2 l8,-11z',fill:'#d42c3c'},K);
+ tx(K,372,46,'im Uhr-','font:800 12px Nunito,sans-serif','#d42c3c');tx(K,372,60,'zeigersinn','font:800 12px Nunito,sans-serif','#d42c3c');
+ for(const n of Object.keys(ANG)){const a=ANG[n]*Math.PI/180,x=cx+(r+34)*Math.cos(a),y=cy+(r+30)*Math.sin(a);
+  el('circle',{cx:x,cy:y,r:26,fill:'#fffaf0',stroke:'#14223a','stroke-width':2},K);tx(K,x,y+5,n,'font:800 14px Nunito,sans-serif','#14223a')}
+ const cup=(x,y,c,st)=>{el('rect',{x:x-6,y:y-6,width:12,height:12,rx:2,fill:c,stroke:'#00000060'},K);if(st)el('circle',{cx:x+1,cy:y,r:3.5,fill:'#5a3216'},K)};
+ // Fips 1 mit Fleck
+ {const a=198*Math.PI/180;cup(cx+(r-22)*Math.cos(a),cy+(r-22)*Math.sin(a),'#e8b33a',1)}
+ // Mia 5
+ for(let i=0;i<5;i++)cup(cx-28+i*14,cy-r+22,'#d42c3c');
+ // Mitte 9
+ [[-24,-14],[-6,-20],[14,-12],[-30,4],[-10,0],[10,6],[28,-2],[-14,20],[8,24]].forEach(([dx,dy])=>cup(cx+dx,cy+dy+6,'#9aa3ad'));
+ tx(K,cx,cy+56,'9 leere Becher','font:800 12px Nunito,sans-serif','#3d2412');
+ tx(K,cx-r+10,cy+2,'1 Becher','font:800 10px Nunito,sans-serif','#3d2412','start');tx(K,cx-r+10,cy+13,'mit Fleck','font:800 10px Nunito,sans-serif','#3d2412','start');
+ tx(K,cx,cy-r+44,'5 Becher','font:800 12px Nunito,sans-serif','#3d2412');
+})();
+/* ---------- Logiktabelle ---------- */
+const st={};W.forEach(w=>st[w]=Array(5).fill(0));const cups={};
+const tbl=$('tbl');{const h=document.createElement('tr');h.innerHTML='<th>Wichtel</th>'+D.map(d=>`<th>${d}</th>`).join('')+'<th>Anzahl Becher</th>';tbl.append(h)}
+const btn={};
+W.forEach(w=>{const tr=document.createElement('tr');tr.dataset.w=w;const td0=document.createElement('td');td0.textContent=w;tr.append(td0);btn[w]=[];
+ D.forEach((d,j)=>{const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.className='cell';b.setAttribute('aria-label',`${w} – ${d}: leer`);
+  b.onclick=()=>{const v=(st[w][j]+1)%3;setCell(w,j,v);if(v===1&&$('auto').checked){D.forEach((_,k)=>{if(k!==j&&st[w][k]===0)setCell(w,k,2)});W.forEach(o=>{if(o!==w&&st[o][j]===0)setCell(o,j,2)})}clearMarks()};
+  btn[w].push(b);td.append(b);tr.append(td)});
+ const td=document.createElement('td'),s=document.createElement('select');s.setAttribute('aria-label',`${w}: Anzahl Becher`);s.innerHTML='<option value="">–</option>'+[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('');
+ s.onchange=()=>{cups[w]=s.value?+s.value:null;clearMarks()};td.append(s);tr.append(td);tbl.append(tr)});
+function setCell(w,j,v){st[w][j]=v;const b=btn[w][j];b.textContent=v===1?'✓':v===2?'✗':'';b.className='cell'+(v===1?' y':v===2?' n':'');b.setAttribute('aria-label',`${w} – ${D[j]}: ${v===1?'stimmt':v===2?'geht nicht':'leer'}`)}
+const clearMarks=()=>tbl.querySelectorAll('tr').forEach(t=>t.classList.remove('ok','bad'));
+$('clr').onclick=()=>{W.forEach(w=>{D.forEach((_,j)=>setCell(w,j,0));cups[w]=null});tbl.querySelectorAll('select').forEach(s=>s.value='');clearMarks();$('out').textContent=''};
+$('chk').onclick=()=>{let ok=0,open=0;W.forEach(w=>{const tr=tbl.querySelector(`tr[data-w="${w}"]`),y=st[w].map((v,i)=>v===1?i:-1).filter(i=>i>=0);
+  if(y.length!==1||!cups[w]){open++;tr.classList.remove('ok','bad');return}
+  const good=y[0]===SOL[w][0]&&cups[w]===SOL[w][1];tr.classList.toggle('ok',good);tr.classList.toggle('bad',!good);if(good)ok++});
+ const o=$('out');
+ if(ok===5){o.className='out good';o.textContent='Prost, Wichtel! Fips trinkt heiße Schokolade (1), Lotta Orangensaft (3), Bruno Glühwein (4), Mia Apfelsaft (5) und Kalle Punsch (2).';chipSet('kAll',1,'gelöst ✓')}
+ else{o.className='out warn';o.textContent=`${ok} von 5 Wichteln stimmen`+(open?` – bei ${open} fehlt noch genau ein ✓ oder die Becherzahl.`:'.')}};
+}
+</script>
+
+</body>
+</html>
