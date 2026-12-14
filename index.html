@@ -34,11 +34,22 @@
     }
 
     header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
       margin-bottom: 2rem;
     }
 
+    .logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
     h1 {
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.35rem;
       font-size: clamp(1.6rem, 3vw, 2.2rem);
     }
 
@@ -93,8 +104,16 @@
 <body>
   <div class="container">
     <header>
-      <h1>Einzelne Aufgaben</h1>
-      <p>Übersicht aller HTML-Seiten im Ordner <code>Einzelne Aufgaben/</code>.</p>
+      <img
+        src="./logo.png"
+        alt="Logo"
+        class="logo"
+        onerror="this.style.display='none'"
+      />
+      <div>
+        <h1>Einzelne Aufgaben</h1>
+        <p>Übersicht aller HTML-Seiten im Ordner <code>Einzelne Aufgaben/</code>.</p>
+      </div>
     </header>
 
     <main class="grid">
