@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poststation</title>
+<meta name="claude:search" content="Interaktives Zahlenrätsel für die Unterstufe: In der Poststation sammeln Störche als Briefträger die Post ein, Päckchen und Briefe fahren über riesige Förderbänder, ein Wichtel wiegt Briefe auf der Briefwaage. Die Briefwichtel Iffi und Ollo tragen Briefsäckchen zur gelben Postkutsche: Gibt Iffi einen Sack ab, trägt Ollo doppelt so viele; gibt Ollo einen ab, tragen beide gleich viele. Mit Säckchen zum Probieren, Probiertabelle und Briefmarken zum Aufkleben. Gleichungen durch Probieren, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Poststation</h1>
+    <p>Iffi und Ollo tragen Briefsäckchen zur Postkutsche.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="Eine große Sortierhalle der Poststation: Über Förderbänder fahren Päckchen und Briefe, Störche mit Postmützen sammeln Briefe ein und fliegen damit davon. Links wiegt ein Wichtel einen Brief auf einer alten Briefwaage, daneben werden Weihnachtsbriefmarken geklebt. Rechts steht die gelbe Postkutsche mit zwei kräftigen Schimmeln, zu der die Wichtel Iffi und Ollo ihre Briefsäckchen tragen.">
+<defs>
+  <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2638"/><stop offset="1" stop-color="#3a4558"/></linearGradient>
+  <linearGradient id="gate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#hall)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-top:34px;padding-bottom:10px;align-items:start}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.quote{background:var(--card);border-radius:18px;padding:18px 20px;position:relative}
+.quote p{font:700 clamp(24px,2.6vw,30px)/1.25 Caveat,cursive;margin:0 0 10px}
+.quote .who{font:800 15px Nunito,sans-serif;color:var(--mut);margin:0}
+.quote .iffi{margin-top:14px;font-size:30px}
+.task{background:var(--night);color:#fff;border-radius:18px;padding:16px 20px;margin-top:14px}
+.task h3{font-size:22px}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="wrap intro">
+  <div>
+    <h2>Iffi und Ollo</h2>
+    <p>Alle Briefwichtel sind dabei, die Briefe in die Postkutsche zu verladen. So auch die Wichtel Iffi und Ollo. Die beiden Wichtel sind gerade auf dem Weg zum Schlitten, als Ollo zu Iffi etwas sagt.</p>
+    <div class="task"><h3>Wie viele Briefsäckchen trägt Iffi, wie viele trägt Ollo?</h3></div>
+  </div>
+  <div class="quote">
+    <p>„Wenn du mir jetzt ein Briefsäckchen von dir gibst, trage ich doppelt so viele Briefe wie du. Gebe ich dir eins von meinen Briefsäckchen ab, tragen wir beide gleich viele Briefe.“</p>
+    <p class="who">– Ollo</p>
+    <p class="iffi">„Stimmt!“</p>
+    <p class="who">– Iffi lächelt Ollo an</p>
+  </div>
+</section>
+
+<style>
+.work{background:light-dark(#eaf2f9,#10203a);padding:26px 0 30px}
+.work h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.work .lead{margin:0 0 14px;color:var(--mut);max-width:80ch}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.who2{background:var(--bg);border-radius:18px;padding:14px 16px}
+.who2 h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.who2 h3 i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.step{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.step button{min-width:52px;padding:0 10px;background:var(--card);color:var(--ink);border:2px solid var(--line);font-size:22px}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{font:800 40px/1 'Baloo 2',sans-serif;min-width:1.6em;text-align:center}
+.step span{font-weight:700;color:var(--mut)}
+.sacks{display:flex;flex-wrap:wrap;gap:4px;min-height:58px}
+.sacks svg{width:46px;height:54px}
+.sacks .gone{opacity:.25}
+.sacks .new{animation:pop .5s ease-out}
+@keyframes pop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.tests{grid-template-columns:minmax(0,1fr)}}
+.test{background:var(--bg);border-radius:18px;padding:14px 16px}
+.test h3{font-size:20px;margin-bottom:6px}
+.test button{background:var(--night)}
+.res{margin:10px 0 0;font-weight:800;min-height:3em}
+.res .y{color:var(--ok)}.res .n{color:var(--warn)}
+.chk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+#res{margin:0;font-weight:800;flex:1 1 280px}#res.good{color:var(--ok)}#res.warn{color:var(--warn)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+.log{margin-top:16px;background:var(--bg);border-radius:18px;padding:12px 16px}
+.log h3{font-size:20px;margin-bottom:6px}
+.log table{width:100%;border-collapse:collapse;font-size:16px}
+.log th,.log td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}
+.log th{font-size:14px;color:var(--mut)}
+.log td.y{color:var(--ok);font-weight:900}.log td.n{color:var(--warn);font-weight:900}
+.log .none{color:var(--mut);font-weight:700;margin:0}
+</style>
+<section class="work">
+  <div class="wrap">
+    <h2>Probier es aus! <span class="chip" id="k">offen</span></h2>
+    <p class="lead">Stelle ein, wie viele Briefsäckchen Iffi und Ollo tragen. Dann teste Ollos zwei Sätze: Was passiert, wenn einer dem anderen ein Säckchen gibt?</p>
+    <div class="duo">
+      <div class="who2"><h3><i style="background:#2f7d4f"></i>Iffi</h3>
+        <div class="step"><button type="button" data-t="i" data-d="-1" aria-label="Iffi ein Säckchen weniger">−</button><output id="ni" aria-live="polite">1</output><button type="button" data-t="i" data-d="1" aria-label="Iffi ein Säckchen mehr">+</button><span>Säckchen</span></div>
+        <div class="sacks" id="si"></div></div>
+      <div class="who2"><h3><i style="background:#d42c3c"></i>Ollo</h3>
+        <div class="step"><button type="button" data-t="o" data-d="-1" aria-label="Ollo ein Säckchen weniger">−</button><output id="no" aria-live="polite">1</output><button type="button" data-t="o" data-d="1" aria-label="Ollo ein Säckchen mehr">+</button><span>Säckchen</span></div>
+        <div class="sacks" id="so"></div></div>
+    </div>
+    <div class="tests">
+      <div class="test"><h3>Satz 1: Iffi gibt Ollo ein Säckchen</h3><p style="margin:0;color:var(--mut)">Trägt Ollo dann doppelt so viele wie Iffi?</p><button type="button" id="t1" style="margin-top:8px">Ausprobieren</button><p class="res" id="r1" aria-live="polite"></p></div>
+      <div class="test"><h3>Satz 2: Ollo gibt Iffi ein Säckchen</h3><p style="margin:0;color:var(--mut)">Tragen dann beide gleich viele?</p><button type="button" id="t2" style="margin-top:8px">Ausprobieren</button><p class="res" id="r2" aria-live="polite"></p></div>
+    </div>
+    <div class="chk"><button type="button" id="check">Antwort prüfen</button><p id="res" aria-live="polite"></p></div>
+    <div class="log"><h3>Probiertabelle</h3><div id="log"><p class="none">Hier erscheinen deine Versuche.</p></div></div>
+  </div>
+</section>
+
+<style>
+.tips{padding-top:22px;padding-bottom:10px}
+.tips h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px;max-width:75ch}
+</style>
+<section class="wrap tips">
+  <h2>Tipps</h2>
+  <div class="tg">
+    <details><summary>Tipp 1</summary><p>Fang mit dem zweiten Satz an: Wenn Ollo ein Säckchen abgibt und dann beide gleich viele haben – um wie viele Säckchen hat Ollo vorher mehr als Iffi?</p></details>
+    <details><summary>Tipp 2</summary><p>Ollo hat 2 Säckchen mehr als Iffi. Probiere jetzt Paare aus: Iffi 1 und Ollo 3, Iffi 2 und Ollo 4, … Prüfe jedes Mal den ersten Satz.</p></details>
+    <details><summary>Tipp 3</summary><p>Beim ersten Satz bekommt Ollo ein Säckchen dazu und Iffi hat eins weniger. Dann muss Ollos Zahl genau doppelt so groß sein wie Iffis.</p></details>
+  </div>
+  <details><summary>Lösung für Lehrkräfte</summary>
+    <p><strong>Iffi trägt 5 Briefsäckchen, Ollo trägt 7.</strong></p>
+    <p>Satz 2: Gibt Ollo eins ab, haben beide gleich viele – also hat Ollo 2 mehr als Iffi. Satz 1: Gibt Iffi eins ab, hat Ollo 8 und Iffi 4, und 8 ist doppelt so viel wie 4. Satz 2: Gibt Ollo eins ab, haben beide 6.</p>
+    <p>Mit Gleichungen: o + 1 = 2 · (i − 1) und o − 1 = i + 1 ergibt i = 5 und o = 7.</p>
+  </details>
+</section>
+
+<style>
+.stamps{background:light-dark(#fff8ec,#2a1d14);padding:26px 0 40px;margin-top:20px}
+.stamps h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.stamps .lead{margin:0 0 14px;color:var(--mut);max-width:80ch}
+.sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:820px){.sg{grid-template-columns:minmax(0,1fr)}}
+#env{display:block;width:100%;height:auto;cursor:pointer}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:var(--bg);border-radius:18px;padding:14px}
+.sheet button{padding:0;min-height:0;background:transparent;border-radius:6px}
+.sheet button svg{display:block;width:100%;height:auto}
+.sheet button:disabled{opacity:.3}
+#sh{margin:10px 0 0;font-weight:700;color:var(--mut)}
+</style>
+<section class="stamps">
+  <div class="wrap">
+    <h2>Briefmarken kleben</h2>
+    <p class="lead">Bevor die Briefe in den Schlitten kommen, brauchen sie Briefmarken. Tippe eine Marke an – sie wird auf den Brief geklebt. Tippe auf eine geklebte Marke, um sie wieder abzulösen.</p>
+    <div class="sg">
+      <svg id="env" viewBox="0 0 520 320" role="group" aria-label="Briefumschlag"></svg>
+      <div><div class="sheet" id="sheet" aria-label="Briefmarkenbogen"></div><p id="sh" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const SK='#f3cfae';
+
+/* ---------- Bausteine ---------- */
+function posthorn(p,x,y,s,col,bg){const g=el('g',{transform:`translate(${x},${y}) scale(${s})`},p);
+ el('path',{d:'M-14,-4 C-14,-16 -4,-22 6,-20 C16,-18 22,-8 20,2 C18,14 6,20 -4,17 C-12,14 -16,6 -14,-4Z',fill:'none',stroke:col,'stroke-width':6},g);
+ el('path',{d:'M18,-6 C22,-14 30,-20 40,-22 Q42,-8 38,6 C30,4 24,2 18,4Z',fill:col},g);
+ el('path',{d:'M-14,-4 C-20,-10 -26,-12 -32,-12',stroke:col,'stroke-width':5,fill:'none','stroke-linecap':'round'},g);
+ el('circle',{cx:-33,cy:-12,r:3.2,fill:col},g);
+ return g}
+function sack(p,x,y,s,col){const g=el('g',{transform:`translate(${x},${y}) scale(${s})`},p);
+ el('path',{d:'M-18,-4 Q-26,28 -14,40 Q0,46 14,40 Q26,28 18,-4Z',fill:col||'#b98a52',stroke:'#7a5434','stroke-width':2},g);
+ el('path',{d:'M-14,-4 Q0,4 14,-4 L10,-14 Q0,-10 -10,-14Z',fill:col||'#b98a52',stroke:'#7a5434','stroke-width':2},g);
+ el('path',{d:'M-12,-6 Q0,0 12,-6',stroke:'#d42c3c','stroke-width':3,fill:'none'},g);
+ el('rect',{x:-10,y:-24,width:16,height:11,fill:'#fff',stroke:'#9fb1c6',transform:'rotate(-12)'},g);el('rect',{x:-2,y:-26,width:15,height:11,fill:'#fdf3d0',stroke:'#c9b28a',transform:'rotate(10)'},g);
+ el('path',{d:'M-9,14 h18 v12 h-18Z M-9,14 l9,7 l9,-7',fill:'#fff',stroke:'#7a5434','stroke-width':1.4},g);
+ return g}
+function stork(p,x,y,s,o={}){const g=el('g',{transform:`translate(${x},${y}) scale(${o.flip?-s:s},${s})`},p);
+ if(o.fly){
+  el('path',{d:'M-10,-6 Q-40,-50 -86,-40 Q-60,-24 -40,-10Z',fill:'#fff',stroke:'#c9d6e3'},g);el('path',{d:'M-86,-40 Q-70,-30 -60,-26 L-66,-42Z',fill:'#1b1b22'},g);
+  el('path',{d:'M10,-6 Q40,-56 84,-50 Q60,-28 40,-10Z',fill:'#f4f6f8',stroke:'#c9d6e3'},g);el('path',{d:'M84,-50 Q70,-36 60,-30 L66,-48Z',fill:'#1b1b22'},g);
+  el('ellipse',{cx:0,cy:0,rx:34,ry:12,fill:'#fff',stroke:'#c9d6e3'},g);
+  el('path',{d:'M-30,0 Q-46,-4 -52,-10',stroke:'#fff','stroke-width':8,'stroke-linecap':'round',fill:'none'},g);
+  el('circle',{cx:-54,cy:-12,r:8,fill:'#fff'},g);el('path',{d:'M-60,-12 L-86,-6 L-60,-8Z',fill:'#e8642c'},g);el('circle',{cx:-56,cy:-14,r:1.6,fill:'#1b1b22'},g);
+  el('path',{d:'M30,2 L64,10 M30,0 L64,4',stroke:'#e8642c','stroke-width':3},g);
+  if(o.letter){el('rect',{x:-96,y:-16,width:22,height:15,fill:'#fff',stroke:'#9fb1c6',transform:'rotate(-8 -85 -8)'},g);el('path',{d:'M-96,-16 l11,8 l11,-8',stroke:'#9fb1c6',fill:'none',transform:'rotate(-8 -85 -8)'},g)}
+  el('path',{d:'M-56,-20 h12 l-2,-6 h-8Z',fill:'#2a5a9a'},g);
+ }else{
+  el('path',{d:'M-4,0 V40 M6,0 V40',stroke:'#e8642c','stroke-width':3},g);el('path',{d:'M-10,40 h10 M0,40 h12',stroke:'#e8642c','stroke-width':3},g);
+  el('ellipse',{cx:0,cy:-10,rx:22,ry:15,fill:'#fff',stroke:'#c9d6e3'},g);
+  el('path',{d:'M6,-20 Q26,-18 30,0 Q20,-2 6,-4Z',fill:'#1b1b22'},g);
+  el('path',{d:'M-14,-18 Q-22,-42 -14,-58',stroke:'#fff','stroke-width':7,'stroke-linecap':'round',fill:'none'},g);
+  el('circle',{cx:-14,cy:-60,r:8,fill:'#fff'},g);el('path',{d:'M-20,-60 L-46,-52 L-20,-56Z',fill:'#e8642c'},g);el('circle',{cx:-16,cy:-62,r:1.6,fill:'#1b1b22'},g);
+  el('path',{d:'M-20,-66 h12 l-1,-7 h-10Z',fill:'#2a5a9a'},g);el('rect',{x:-22,y:-67,width:16,height:3,fill:'#f2c230'},g);
+  el('path',{d:'M-18,-14 Q0,10 18,-6',stroke:'#7a5434','stroke-width':2,fill:'none'},g);el('rect',{x:8,y:-12,width:14,height:12,rx:2,fill:'#b98a52',stroke:'#7a5434'},g);
+  if(o.letter){el('rect',{x:-58,y:-58,width:20,height:13,fill:'#fff',stroke:'#9fb1c6'},g);el('path',{d:'M-58,-58 l10,7 l10,-7',stroke:'#9fb1c6',fill:'none'},g)}
+ }
+ return g}
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.flip?' scale(-1,1)':''}`},p);
+ el('rect',{x:-12,y:-30,width:10,height:30,fill:'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);el('rect',{x:-22,y:-40,width:44,height:5,fill:'#3a2a1a'},g);
+ el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+ for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+ el('path',{d:'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:'none'},g);
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ if(o.name){el('rect',{x:-26,y:6,width:52,height:20,rx:6,fill:'#fff'},g);el('text',{x:0,y:21,'text-anchor':'middle',style:'font:800 14px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+const STAMPS=[
+ {bg:'#d42c3c',fr:'#f2c230',draw:(g)=>{el('path',{d:'M30,12 L44,40 H16Z M30,24 L48,54 H12Z',fill:'#2f7d4f'},g);el('rect',{x:27,y:54,width:6,height:6,fill:'#7a5434'},g);el('circle',{cx:30,cy:11,r:3,fill:'#f2c230'},g)}},
+ {bg:'#2f7d4f',fr:'#d42c3c',draw:(g)=>{el('path',{d:'M24,58 V24 Q24,12 34,12 Q44,12 44,22',stroke:'#fff','stroke-width':8,fill:'none','stroke-linecap':'round'},g);el('path',{d:'M24,58 V24 Q24,12 34,12 Q44,12 44,22',stroke:'#d42c3c','stroke-width':8,fill:'none','stroke-dasharray':'5 6','stroke-linecap':'butt'},g)}},
+ {bg:'#f2c230',fr:'#2f7d4f',draw:(g)=>{let d='';for(let k=0;k<10;k++){const r=k%2?8:20,a=k*Math.PI/5-Math.PI/2;d+=(k?'L':'M')+(30+r*Math.cos(a)).toFixed(1)+','+(36+r*Math.sin(a)).toFixed(1)}el('path',{d:d+'Z',fill:'#fff',stroke:'#d42c3c','stroke-width':2},g)}},
+ {bg:'#3c7fc4',fr:'#fff',draw:(g)=>{for(let k=0;k<6;k++){const a=k*Math.PI/3;el('path',{d:`M30,36 L${30+18*Math.cos(a)},${36+18*Math.sin(a)}`,stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},g)}el('circle',{cx:30,cy:36,r:4,fill:'#fff'},g)}},
+ {bg:'#fff3c4',fr:'#d42c3c',draw:(g)=>{el('rect',{x:14,y:30,width:32,height:26,fill:'#2f7d4f'},g);el('rect',{x:12,y:24,width:36,height:8,fill:'#3b9d5f'},g);el('path',{d:'M30,24 V56',stroke:'#d42c3c','stroke-width':5},g);el('path',{d:'M30,24 q-12,-14 -14,-2 q8,4 14,2 q12,-14 14,-2 q-8,4 -14,2',fill:'#d42c3c'},g)}},
+ {bg:'#2f7d4f',fr:'#f2c230',draw:(g)=>{el('path',{d:'M30,14 Q44,16 44,40 L48,48 H12 L16,40 Q16,16 30,14Z',fill:'#f2c230',stroke:'#a87d00','stroke-width':1.5},g);el('circle',{cx:30,cy:52,r:4,fill:'#a87d00'},g);el('path',{d:'M22,16 q8,-10 16,0',stroke:'#d42c3c','stroke-width':4,fill:'none'},g)}},
+ {bg:'#d42c3c',fr:'#fff',draw:(g)=>{[20,30,40].forEach((x,i)=>{el('rect',{x:x-3,y:30-i%2*6,width:6,height:24+i%2*6,fill:'#fff'},g);el('path',{d:`M${x},${24-i%2*6} q-4,-6 0,-10 q4,4 0,10`,fill:'#f2c230'},g)});el('rect',{x:12,y:52,width:36,height:6,fill:'#2f7d4f'},g)}},
+ {bg:'#f4ead6',fr:'#3c7fc4',draw:(g)=>{el('rect',{x:16,y:32,width:28,height:22,fill:'#d42c3c'},g);el('path',{d:'M12,34 L30,18 L48,34Z',fill:'#5a3a22'},g);el('path',{d:'M12,34 L30,18 L48,34',stroke:'#fff','stroke-width':3,fill:'none'},g);el('rect',{x:26,y:42,width:8,height:12,fill:'#ffe3a3'},g)}}];
+function stampSvg(p,x,y,w,i,rot){const s=STAMPS[i],g=el('g',{transform:`translate(${x},${y}) rotate(${rot||0} ${w/2} ${w*1.2/2}) scale(${w/60})`},p);
+ let d='M0,0';const n=6,m=7;for(let k=0;k<=n;k++)d+=` L${k*10},0`;
+ el('rect',{x:0,y:0,width:60,height:72,fill:s.fr},g);
+ for(let k=0;k<=6;k++){el('circle',{cx:k*10,cy:0,r:2.6,fill:'#fff'},g);el('circle',{cx:k*10,cy:72,r:2.6,fill:'#fff'},g)}
+ for(let k=0;k<=7;k++){el('circle',{cx:0,cy:k*10.3,r:2.6,fill:'#fff'},g);el('circle',{cx:60,cy:k*10.3,r:2.6,fill:'#fff'},g)}
+ el('rect',{x:6,y:6,width:48,height:60,fill:s.bg},g);
+ const ig=el('g',{transform:'translate(0,0)'},g);s.draw(ig);
+ return g}
+
+/* ---------- Szene ---------- */
+(()=>{const S=$('s');
+ // Dach und Träger
+ for(let x=0;x<=1200;x+=100)el('path',{d:`M${x},0 L${x+50},50 L${x+100},0`,stroke:'#4b5568','stroke-width':5,fill:'none'},S);
+ el('path',{d:'M0,50H1200',stroke:'#4b5568','stroke-width':6},S);
+ for(let x=60;x<1200;x+=220){el('rect',{x:x-30,y:50,width:60,height:10,fill:'#6f7b8a'},S);el('path',{d:`M${x-40},60 L${x-120},330 L${x+120},330 L${x+40},60Z`,fill:'#fff6c2',opacity:.05},S)}
+ // Wand mit Fenstern und Tor
+ el('rect',{x:0,y:60,width:1200,height:230,fill:'#2c3648'},S);
+ for(let x=20;x<900;x+=110){el('rect',{x,y:84,width:84,height:56,rx:4,fill:'#4a6f9e',opacity:.6},S);el('path',{d:`M${x+42},84V140`,stroke:'#2c3648','stroke-width':3},S)}
+ el('rect',{x:960,y:70,width:220,height:220,fill:'url(#gate)'},S);
+ for(let i=0;i<30;i++)el('circle',{cx:965+Math.random()*210,cy:75+Math.random()*200,r:1.5+Math.random()*1.5,fill:'#fff'},S);
+ el('path',{d:'M960,70 h220 v14 h-220Z',fill:'#5a6478'},S);
+ el('rect',{x:380,y:150,width:280,height:52,rx:10,fill:'#f2c230',stroke:'#fff','stroke-width':3},S);
+ el('text',{x:540,y:187,'text-anchor':'middle',style:"font:800 32px 'Baloo 2',sans-serif",fill:'#1b2a41'},S).textContent='Poststation';
+ posthorn(S,408,174,.95,'#1b2a41','#f2c230');
+ // Boden
+ el('path',{d:'M0,290 H1200 V600 H0Z',fill:'#4b5568'},S);
+ for(let i=0;i<6;i++)el('path',{d:`M${i*240-200},600 L${i*240+80},290`,stroke:'#5d6779','stroke-width':3},S);
+ el('path',{d:'M0,420 H1200',stroke:'#5d6779','stroke-width':3},S);
+ // Förderbänder
+ const belt=(x1,y1,x2,y2,w)=>{el('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:'#22272f','stroke-width':w+10,'stroke-linecap':'round'},S);el('path',{d:`M${x1},${y1} L${x2},${y2}`,stroke:'#3a404b','stroke-width':w,'stroke-linecap':'round'},S);
+  const L=Math.hypot(x2-x1,y2-y1);for(let t=0;t<L;t+=26){const x=x1+(x2-x1)*t/L,y=y1+(y2-y1)*t/L;el('circle',{cx:x,cy:y+w/2+3,r:3,fill:'#8a93a3'},S)}
+  for(let t=0;t<L;t+=70){el('path',{d:`M${x1+(x2-x1)*t/L},${y1+(y2-y1)*t/L+w/2+8} v40`,stroke:'#6f7b8a','stroke-width':4},S)}};
+ belt(20,250,940,250,22);belt(120,330,860,300,22);
+ // Päckchen und Briefe auf Bändern
+ const box=(x,y,w,h,c)=>{el('rect',{x,y:y-h,width:w,height:h,fill:c||'#c58b52',stroke:'#7a5434','stroke-width':1.5},S);el('path',{d:`M${x+w/2},${y-h}v${h}M${x},${y-h/2}h${w}`,stroke:'#e8d5b0','stroke-width':3},S)};
+ const letter=(x,y,r)=>{const g=el('g',{transform:`translate(${x},${y}) rotate(${r})`},S);el('rect',{x:-12,y:-8,width:24,height:16,fill:'#fff',stroke:'#9fb1c6'},g);el('path',{d:'M-12,-8 l12,8 l12,-8',stroke:'#9fb1c6',fill:'none'},g);el('rect',{x:5,y:-6,width:5,height:6,fill:'#d42c3c'},g)};
+ [[60,239,36,26],[180,239,28,22,'#d9a06a'],[300,239,44,30],[470,239,30,24,'#e8b33a'],[620,239,40,28],[780,239,32,22,'#d9a06a'],[880,239,26,20]].forEach(b=>box(...b));
+ [[240,318,-6],[330,315,4],[420,312,-3],[520,309,8],[600,306,-5],[700,304,3],[790,302,-8]].forEach(l=>letter(...l));
+ // Päckchenstapel
+ for(const [x,y] of [[40,470]]){box(x,y,60,40);box(x+60,y,50,34,'#d9a06a');box(x+20,y-40,50,36,'#e8b33a');box(x+70,y-34,40,30)}
+ // Störche
+ stork(S,120,140,.9,{fly:1,letter:1});stork(S,700,110,.75,{fly:1,letter:1,flip:1});stork(S,880,170,.6,{fly:1});
+ [[360,430,.9,1],[420,446,.9],[470,428,.85,1],[520,450,.9],[580,432,.85],[640,452,.9,0,1]].forEach(([x,y,s,l,f])=>stork(S,x,y,s,{letter:l,flip:f}));
+ el('rect',{x:330,y:470,width:340,height:12,fill:'#f2c230',opacity:.5},S);
+ // Briefwaage-Tisch links
+ el('rect',{x:20,y:500,width:280,height:14,rx:3,fill:'#a8743f'},S);el('rect',{x:34,y:514,width:10,height:86,fill:'#7a5434'},S);el('rect',{x:276,y:514,width:10,height:86,fill:'#7a5434'},S);
+ const W=el('g',{transform:'translate(110,500)'},S);
+ el('path',{d:'M-46,0 L-30,-10 L40,-10 L52,0',fill:'none',stroke:'#6f7b8a','stroke-width':6},W);
+ el('path',{d:'M-40,-10 L-10,-90',stroke:'#6f7b8a','stroke-width':8},W);
+ el('path',{d:'M-66,-64 A62,62 0 0 1 -10,-120 L-10,-104 A46,46 0 0 0 -54,-62Z',fill:'#e8dcc0',stroke:'#6f7b8a','stroke-width':3},W);
+ for(let k=0;k<9;k++){const a=(200+k*9)*Math.PI/180;el('path',{d:`M${-10+56*Math.cos(a)},${-62+56*Math.sin(a)} l${6*Math.cos(a)},${6*Math.sin(a)}`,stroke:'#5a4a2a','stroke-width':2},W)}
+ el('circle',{cx:-10,cy:-90,r:12,fill:'#9a6a40',stroke:'#5a3a22','stroke-width':2},W);
+ el('path',{d:'M-10,-90 L-50,-74',stroke:'#3a2a1a','stroke-width':3},W);
+ el('path',{d:'M-10,-90 L24,-110 V-140',stroke:'#8a5a36','stroke-width':5,fill:'none'},W);
+ el('rect',{x:-6,y:-146,width:60,height:8,rx:2,fill:'#9a6a40'},W);
+ el('rect',{x:4,y:-160,width:34,height:14,fill:'#fff',stroke:'#9fb1c6'},W);el('path',{d:'M4,-160 l17,8 l17,-8',stroke:'#9fb1c6',fill:'none'},W);
+ elf(S,272,600,'#3c7fc4','#e8b33a');
+ // Briefmarken auf dem Tisch
+ for(let i=0;i<3;i++)stampSvg(S,172+i*24,478+(i%2)*3,20,i*2,i*8-8);
+ // Postkutsche (ganz in Gelb) mit zwei Schimmeln
+ const C=el('g',{},S),Y='#f5c518',Y2='#e3ac0c',Y3='#b8860b',YL='#ffe27a';
+ // Schimmel zuerst? Nein: Pferde stehen vor der Kutsche (rechts), Kutsche links davon.
+ const wheel=(x,y,r)=>{el('circle',{cx:x,cy:y,r,fill:'none',stroke:Y3,'stroke-width':9},C);el('circle',{cx:x,cy:y,r,fill:'none',stroke:Y2,'stroke-width':5},C);
+  el('circle',{cx:x,cy:y,r:r-8,fill:'none',stroke:Y3,'stroke-width':2},C);
+  for(let k=0;k<14;k++){const a=k*Math.PI/7;el('path',{d:`M${x+r*.2*Math.cos(a)},${y+r*.2*Math.sin(a)} L${x+(r-7)*Math.cos(a)},${y+(r-7)*Math.sin(a)}`,stroke:Y2,'stroke-width':4.5,'stroke-linecap':'round'},C);
+   el('path',{d:`M${x+r*.2*Math.cos(a)},${y+r*.2*Math.sin(a)} L${x+(r-7)*Math.cos(a)},${y+(r-7)*Math.sin(a)}`,stroke:YL,'stroke-width':1.4,opacity:.7},C)}
+  el('circle',{cx:x,cy:y,r:r*.24,fill:Y,stroke:Y3,'stroke-width':3},C);el('circle',{cx:x,cy:y,r:r*.1,fill:Y3},C)};
+ // Fahrgestell
+ el('path',{d:'M736,540 Q820,530 900,548',fill:'none',stroke:Y3,'stroke-width':7,'stroke-linecap':'round'},C);
+ el('path',{d:'M736,540 L760,522 M900,548 L880,528',stroke:Y3,'stroke-width':5},C);
+ wheel(736,536,54);
+ // hinterer Gepäckkasten
+ el('path',{d:'M704,430 Q672,432 664,452 Q658,488 672,508 Q688,516 706,512Z',fill:Y2,stroke:Y3,'stroke-width':3},C);
+ el('path',{d:'M668,470 Q686,474 704,470',stroke:Y3,'stroke-width':3,fill:'none'},C);
+ // Kasten
+ const BODY='M712,410 H888 Q898,410 898,420 L902,468 Q906,514 872,528 H732 Q696,514 700,468 L704,420 Q704,410 712,410Z';
+ el('path',{d:BODY,fill:Y,stroke:Y3,'stroke-width':3.5},C);
+ el('path',{d:'M704,478 Q706,510 734,520 H870 Q896,510 900,478',fill:'none',stroke:Y2,'stroke-width':5},C);
+ el('path',{d:'M712,416 H890',stroke:YL,'stroke-width':3,opacity:.8},C);
+ const win=(x,y,w,h)=>{el('rect',{x,y,width:w,height:h,rx:5,fill:'#fff7dc',stroke:Y3,'stroke-width':3},C);
+  el('path',{d:`M${x+3},${y+3} q6,${h*.5} 2,${h-6} h7 q-4,-${h*.4} 0,-${h-6}Z M${x+w-3},${y+3} q-6,${h*.5} -2,${h-6} h-7 q4,-${h*.4} 0,-${h-6}Z`,fill:'#d42c3c'},C);
+  el('path',{d:`M${x+3},${y+4} H${x+w-3}`,stroke:'#d42c3c','stroke-width':5},C)};
+ win(714,424,48,44);win(840,424,48,44);
+ // Tür
+ el('rect',{x:774,y:420,width:54,height:100,rx:6,fill:Y,stroke:Y3,'stroke-width':3},C);
+ win(780,426,42,36);
+ el('rect',{x:780,y:470,width:42,height:42,rx:4,fill:'none',stroke:Y2,'stroke-width':3},C);
+ el('rect',{x:822,y:466,width:8,height:4,rx:2,fill:Y3},C);
+ el('path',{d:'M784,532 h34 M788,540 h26',stroke:Y3,'stroke-width':4,'stroke-linecap':'round'},C);
+ posthorn(C,795,490,.62,'#5a3a10',Y);
+ el('rect',{x:714,y:484,width:52,height:14,rx:3,fill:Y2},C);
+ el('text',{x:740,y:495,'text-anchor':'middle',style:'font:900 9px Nunito,sans-serif',fill:'#5a3a10'},C).textContent='WICHTELPOST';
+ // Dach mit Gitter und Säcken
+ el('path',{d:'M702,412 Q704,398 720,398 H880 Q896,398 900,412Z',fill:Y2,stroke:Y3,'stroke-width':2.5},C);
+ el('path',{d:'M716,398 V382 H886 V398',stroke:Y3,'stroke-width':3,fill:'none'},C);
+ for(let x=736;x<886;x+=25)el('path',{d:`M${x},382 V398`,stroke:Y3,'stroke-width':2.5},C);
+ sack(C,746,354,.9);sack(C,792,348,1,'#a67650');sack(C,840,356,.9,'#c79b62');
+ // vorderer Kasten und Kutschbock
+ el('path',{d:'M898,428 Q930,428 944,452 Q950,480 940,500 L902,506Z',fill:Y2,stroke:Y3,'stroke-width':3},C);
+ el('path',{d:'M904,466 Q926,466 946,470',stroke:Y3,'stroke-width':3,fill:'none'},C);
+ el('path',{d:'M898,414 L940,408 L944,420 L898,428Z',fill:Y,stroke:Y3,'stroke-width':2.5},C);
+ el('path',{d:'M940,408 V392 M904,412 V396 M904,396 H940',stroke:Y3,'stroke-width':3,fill:'none'},C);
+ // Laterne
+ el('rect',{x:900,y:432,width:12,height:20,rx:3,fill:'#fff2a8',stroke:Y3,'stroke-width':2},C);el('path',{d:'M898,432 h16 M906,428 v4',stroke:Y3,'stroke-width':2.5},C);
+ wheel(902,550,40);
+ // Kutscher
+ const k=el('g',{transform:'translate(922,410)'},C);
+ el('path',{d:'M-16,0 Q0,-6 16,0 L14,-40 Q0,-46 -14,-40Z',fill:'#2a5a9a'},k);
+ el('path',{d:'M-14,-34 H14',stroke:Y,'stroke-width':3},k);
+ el('path',{d:'M-8,0 L-4,24 M8,0 L18,22',stroke:'#2a5a9a','stroke-width':8,'stroke-linecap':'round'},k);
+ el('ellipse',{cx:-2,cy:26,rx:7,ry:4,fill:'#3a2a1a'},k);el('ellipse',{cx:20,cy:24,rx:7,ry:4,fill:'#3a2a1a'},k);
+ el('circle',{cx:0,cy:-54,r:13,fill:SK},k);el('circle',{cx:4,cy:-55,r:1.8,fill:'#1b2a41'},k);
+ el('path',{d:'M-2,-48 q5,4 10,0',stroke:'#8a3b2b','stroke-width':1.6,fill:'none'},k);
+ el('path',{d:'M-14,-64 Q-6,-86 18,-96 Q10,-78 14,-62Z',fill:'#1f2a44'},k);el('rect',{x:-15,y:-66,width:30,height:6,rx:3,fill:Y},k);el('circle',{cx:19,cy:-97,r:4,fill:Y},k);
+ el('path',{d:'M8,-30 L30,-44',stroke:'#2a5a9a','stroke-width':8,'stroke-linecap':'round'},k);
+ el('path',{d:'M30,-50 q10,-4 20,-14 l6,8 q-12,4 -22,12Z',fill:Y,stroke:Y3},k);el('circle',{cx:28,cy:-46,r:5,fill:SK},k);
+ el('path',{d:'M58,-66 l8,-6 M60,-58 l10,-2 M56,-74 l4,-8',stroke:'#fff','stroke-width':2.5,'stroke-linecap':'round'},k);
+ el('path',{d:'M-6,-20 L14,-14',stroke:'#2a5a9a','stroke-width':8,'stroke-linecap':'round'},k);el('circle',{cx:16,cy:-14,r:5,fill:SK},k);
+ // Deichsel
+ el('path',{d:'M940,500 L1060,516',stroke:Y3,'stroke-width':6},C);
+ // Schimmel im Trab
+ let hid=0;
+ const horse=(x,y,sc,far)=>{const g=el('g',{transform:`translate(${x},${y}) scale(${sc})`},C),id='hz'+(hid++);
+  const W1=far?'#eef1f5':'#ffffff',W2=far?'#c3cbd5':'#d5dbe3',L=far?'#8e98a6':'#9aa4b1',MA=far?'#c9d0d9':'#dfe4ea',MS='#aab3bf';
+  const gr=el('linearGradient',{id:id+'g',x1:0,y1:0,x2:0,y2:1},g);el('stop',{offset:0,'stop-color':W1},gr);el('stop',{offset:.75,'stop-color':W2},gr);
+  const lg=(pts,w)=>{const d='M'+pts.map(q=>q.join(',')).join(' L');el('path',{d,stroke:L,'stroke-width':w+3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);el('path',{d,stroke:`url(#${id}g)`,'stroke-width':w,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g)};
+  const legFull=(top,knee,fet,hoof,far2)=>{lg([top,knee],far2?22:26);lg([knee,fet],13);
+   el('path',{d:`M${fet[0]-8},${fet[1]-2} q8,-8 16,0 q2,8 -4,12 h-10 q-5,-4 -2,-12Z`,fill:W1,stroke:L,'stroke-width':1.4},g);
+   el('path',{d:`M${hoof[0]-9},${hoof[1]-9} L${hoof[0]+9},${hoof[1]-9} L${hoof[0]+11},${hoof[1]} L${hoof[0]-10},${hoof[1]}Z`,fill:'#4b4f57',transform:`rotate(${hoof[2]||0} ${hoof[0]} ${hoof[1]})`},g)};
+  // Schweif
+  el('path',{d:'M-86,-160 C-128,-150 -138,-96 -126,-40 C-120,-70 -114,-84 -110,-92 C-118,-64 -112,-40 -100,-24 C-102,-60 -100,-88 -94,-104 C-96,-78 -92,-60 -84,-46 C-84,-90 -80,-130 -74,-150Z',fill:MA,stroke:L,'stroke-width':1.5},g);
+  for(const d of ['M-96,-140 q-18,40 -16,90','M-88,-136 q-10,40 -4,84','M-104,-120 q-16,30 -14,64'])el('path',{d,stroke:MS,'stroke-width':2,fill:'none'},g);
+  // hintere Beine (fern)
+  legFull([-78,-118],[-94,-58],[-86,-16],[-86,0],1);
+  legFull([60,-104],[88,-70],[74,-40],[68,-30,-55],1);
+  // vordere Beine (nah), Oberteil verdeckt der Rumpf
+  legFull([-52,-112],[-64,-58],[-58,-16],[-58,0]);
+  legFull([48,-104],[50,-54],[52,-16],[52,0]);
+  // Rumpf, Hals, Kopf
+  const B='M-70,-172 C-30,-180 20,-174 50,-170 C70,-192 86,-216 98,-234 C108,-240 118,-232 122,-218 L140,-172 C144,-160 138,-152 128,-152 C118,-154 110,-160 106,-176 C100,-184 94,-180 88,-170 C84,-150 84,-128 78,-110 C72,-96 64,-88 56,-84 C20,-80 -30,-82 -58,-92 C-76,-98 -94,-114 -100,-132 C-102,-152 -90,-170 -70,-172Z';
+  el('path',{d:B,fill:`url(#${id}g)`,stroke:L,'stroke-width':2.2},g);
+  for(const d of ['M58,-160 C66,-140 66,-116 56,-98','M-60,-162 C-46,-140 -50,-112 -66,-100','M-30,-90 C0,-84 30,-86 50,-92','M74,-200 C80,-182 82,-168 86,-160'])el('path',{d,stroke:MS,'stroke-width':2,fill:'none',opacity:.8},g);
+  for(const [a,b,r] of [[-60,-140,7],[-40,-128,6],[-20,-146,6],[0,-132,5],[20,-150,5],[-50,-110,5],[30,-118,4]])el('circle',{cx:a,cy:b,r,fill:'none',stroke:far?'#dde2e9':'#e6eaef','stroke-width':3},g);
+  // Mähne
+  el('path',{d:'M100,-234 C84,-226 74,-204 60,-186 C54,-176 46,-170 38,-166 C50,-170 56,-164 54,-152 C62,-166 66,-176 72,-182 C70,-168 72,-156 78,-150 C78,-170 82,-186 88,-196 C88,-184 92,-176 96,-172 C96,-196 98,-214 104,-228Z',fill:MA,stroke:L,'stroke-width':1.4},g);
+  for(const d of ['M96,-226 q-12,16 -18,40','M86,-220 q-14,18 -24,38','M76,-206 q-12,14 -22,30'])el('path',{d,stroke:MS,'stroke-width':2,fill:'none'},g);
+  // Ohren und Schopf
+  el('path',{d:'M100,-236 Q96,-258 104,-262 Q110,-248 110,-238Z',fill:W1,stroke:L,'stroke-width':1.5},g);
+  el('path',{d:'M110,-236 Q110,-256 118,-258 Q120,-244 118,-232Z',fill:W1,stroke:L,'stroke-width':1.5},g);
+  el('path',{d:'M106,-236 q14,0 14,18 q-6,-8 -16,-8Z',fill:MA,stroke:L,'stroke-width':1},g);
+  // Gesicht
+  el('path',{d:'M112,-208 q7,-6 13,0 q-6,5 -13,0Z',fill:'#2a2a32'},g);el('circle',{cx:120,cy:-209,r:1.4,fill:'#fff'},g);
+  el('path',{d:'M110,-212 q8,-6 16,-1',stroke:L,'stroke-width':1.3,fill:'none'},g);
+  el('path',{d:'M110,-190 C112,-178 112,-170 108,-164',stroke:MS,'stroke-width':1.8,fill:'none'},g);
+  el('path',{d:'M126,-160 C130,-150 142,-150 142,-164 C138,-172 130,-172 126,-160Z',fill:'#ecdade'},g);
+  el('ellipse',{cx:136,cy:-164,rx:3.4,ry:2.2,fill:'#6a5a60',transform:'rotate(40 136 -164)'},g);
+  el('path',{d:'M132,-153 q-5,2 -10,-1',stroke:'#6a5a60','stroke-width':1.5,fill:'none'},g);
+  // Geschirr
+  el('path',{d:'M58,-182 C44,-156 52,-118 74,-108 C86,-122 90,-150 86,-172 C80,-188 66,-192 58,-182Z',fill:'none',stroke:'#4a2f1c','stroke-width':10},g);
+  el('path',{d:'M54,-188 C42,-160 50,-112 76,-102',fill:'none',stroke:'#e8c547','stroke-width':3},g);
+  for(const [a,b] of [[50,-170],[56,-136],[70,-110]])el('circle',{cx:a,cy:b,r:3.5,fill:'#e8c547',stroke:'#8a6a10'},g);
+  el('path',{d:'M-8,-176 C-10,-140 -8,-104 -4,-84',stroke:'#4a2f1c','stroke-width':9,fill:'none'},g);
+  el('rect',{x:-26,y:-184,width:42,height:14,rx:5,fill:'#4a2f1c'},g);el('circle',{cx:-5,cy:-177,r:3,fill:'#e8c547'},g);
+  el('path',{d:'M-4,-138 C-34,-140 -70,-140 -96,-132',stroke:'#4a2f1c','stroke-width':5,fill:'none'},g);
+  el('path',{d:'M104,-232 L110,-182 L136,-160 M108,-200 q8,-8 16,-8',stroke:'#4a2f1c','stroke-width':2.6,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g);
+  el('circle',{cx:110,cy:-182,r:2.6,fill:'#e8c547'},g)};
+ horse(1040,586,.66,1);
+ horse(1066,598,.72);
+ // Zügel
+ el('path',{d:'M948,370 Q1030,340 1148,452 M950,372 Q1030,356 1130,446',stroke:'#3a2a1a','stroke-width':1.8,fill:'none'},C);
+ // Iffi und Ollo mit Säcken (nicht abzählbar: in Körben)
+ const carry=(x,gy,hat,sw,name,flip)=>{elf(S,x,gy,hat,sw,{name,flip});
+  const c=el('g',{transform:`translate(${x+(flip?-30:30)},${gy-60})`},S);
+  el('path',{d:'M-30,0 L30,0 L24,30 H-24Z',fill:'#a8743f',stroke:'#7a5434','stroke-width':2},c);
+  for(let k=0;k<5;k++)el('path',{d:`M${-28+k*14},4 V30`,stroke:'#7a5434','stroke-width':1.5},c);
+  sack(c,-14,-26,.7);sack(c,12,-30,.75,'#a67650');sack(c,0,-48,.65,'#c79b62');
+  el('path',{d:'M-24,-50 h48',stroke:'none'},c);
+  el('circle',{cx:flip?24:-24,cy:6,r:7,fill:SK},c);el('circle',{cx:flip?-24:24,cy:6,r:7,fill:SK},c)};
+ carry(520,566,'#2f7d4f','#7fb069','Iffi',0);
+ carry(636,572,'#d42c3c','#e36a8f','Ollo',0);
+ // Sprechblase Ollo
+ el('rect',{x:560,y:300,width:200,height:50,rx:14,fill:'#fff',stroke:'#1b2a41','stroke-width':2},S);
+ el('path',{d:'M630,349 L636,384 L654,349',fill:'#fff',stroke:'#1b2a41','stroke-width':2},S);el('path',{d:'M631,347 H653',stroke:'#fff','stroke-width':4},S);
+ el('text',{x:660,y:321,'text-anchor':'middle',style:'font:800 14px Nunito,sans-serif',fill:'#1b2a41'},S).textContent='Wenn du mir jetzt';
+ el('text',{x:660,y:339,'text-anchor':'middle',style:'font:800 14px Nunito,sans-serif',fill:'#1b2a41'},S).textContent='ein Säckchen gibst …';
+})();
+
+/* ---------- Probieren ---------- */
+const st={i:1,o:1},MAX=15;
+const SACK=(()=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-28 -30 56 76');s.setAttribute('aria-hidden','true');sack(s,0,0,1);return s.innerHTML})();
+const sackRow=(n,cls)=>[...Array(n)].map((_,k)=>`<svg viewBox="-28 -30 56 76" aria-hidden="true" class="${cls&&cls(k)||''}">${SACK}</svg>`).join('');
+function render(newT){$('ni').textContent=st.i;$('no').textContent=st.o;
+ $('si').innerHTML=sackRow(st.i,k=>newT==='i'&&k===st.i-1?'new':'');$('so').innerHTML=sackRow(st.o,k=>newT==='o'&&k===st.o-1?'new':'');
+ document.querySelectorAll('.step button').forEach(b=>{const v=st[b.dataset.t]+(+b.dataset.d);b.disabled=v<0||v>MAX});
+ $('r1').innerHTML='';$('r2').innerHTML='';$('res').textContent='';$('res').className=''}
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const t=b.dataset.t,d=+b.dataset.d;st[t]=Math.max(0,Math.min(MAX,st[t]+d));render(d>0?t:null)});
+const s1=(i,o)=>i>=1&&(o+1)===2*(i-1),s2=(i,o)=>o>=1&&(o-1)===(i+1);
+$('t1').onclick=()=>{const {i,o}=st;if(i<1){$('r1').innerHTML='<span class="n">Iffi hat kein Säckchen, das sie abgeben könnte.</span>';return}
+ const ok=s1(i,o);$('r1').innerHTML=`Iffi hätte <b>${i-1}</b>, Ollo hätte <b>${o+1}</b>. Doppelt so viel wie ${i-1} wären ${2*(i-1)}.<br><span class="${ok?'y':'n'}">${ok?'Stimmt – Ollo hätte doppelt so viele! ✓':'Stimmt nicht ✗'}</span>`;addLog()};
+$('t2').onclick=()=>{const {i,o}=st;if(o<1){$('r2').innerHTML='<span class="n">Ollo hat kein Säckchen, das er abgeben könnte.</span>';return}
+ const ok=s2(i,o);$('r2').innerHTML=`Iffi hätte <b>${i+1}</b>, Ollo hätte <b>${o-1}</b>.<br><span class="${ok?'y':'n'}">${ok?'Stimmt – beide gleich viele! ✓':'Stimmt nicht ✗'}</span>`;addLog()};
+const log=[];
+function addLog(){const {i,o}=st;if(log.some(r=>r.i===i&&r.o===o))return drawLog();log.push({i,o});drawLog()}
+function drawLog(){if(!log.length){$('log').innerHTML='<p class="none">Hier erscheinen deine Versuche.</p>';return}
+ $('log').innerHTML=`<table><thead><tr><th>Iffi</th><th>Ollo</th><th>Satz 1: doppelt?</th><th>Satz 2: gleich?</th></tr></thead><tbody>${log.map(r=>{const a=s1(r.i,r.o),b=s2(r.i,r.o);return `<tr><td>${r.i}</td><td>${r.o}</td><td class="${a?'y':'n'}">${a?'✓':'✗'}</td><td class="${b?'y':'n'}">${b?'✓':'✗'}</td></tr>`}).join('')}</tbody></table>`}
+$('check').onclick=()=>{const {i,o}=st,a=s1(i,o),b=s2(i,o),r=$('res'),k=$('k');addLog();
+ if(a&&b){r.textContent='Richtig! Iffi trägt 5 Briefsäckchen und Ollo 7. Gibt Iffi eins ab: 8 ist doppelt so viel wie 4. Gibt Ollo eins ab: beide haben 6.';r.className='good';k.textContent='gelöst ✓';k.classList.add('done');$('sh').textContent='Geschafft! Jetzt noch Briefmarken auf den Brief kleben.'}
+ else{r.textContent=a?'Satz 1 stimmt, aber Satz 2 noch nicht.':b?'Satz 2 stimmt, aber Satz 1 noch nicht.':'Beide Sätze stimmen noch nicht. Probiere weiter!';r.className='warn';k.textContent='offen';k.classList.remove('done')}};
+render();
+
+/* ---------- Briefmarken ---------- */
+const E=$('env'),stuck=[];
+function drawEnv(){E.textContent='';
+ el('rect',{x:10,y:10,width:500,height:300,rx:10,fill:'#fdf6e3',stroke:'#c9b28a','stroke-width':3},E);
+ el('path',{d:'M10,10 L260,170 L510,10',fill:'none',stroke:'#e3d3ab','stroke-width':3},E);
+ el('text',{x:60,y:220,style:'font:700 30px Caveat,cursive',fill:'#1b2a41'},E).textContent='An den Weihnachtsmann';
+ el('text',{x:60,y:256,style:'font:700 26px Caveat,cursive',fill:'#1b2a41'},E).textContent='Nordpol 1';
+ el('rect',{x:300,y:24,width:196,height:110,fill:'none',stroke:'#c9b28a','stroke-width':2,'stroke-dasharray':'6 6'},E);
+ if(!stuck.length)el('text',{x:398,y:84,'text-anchor':'middle',style:'font:800 14px Nunito,sans-serif',fill:'#b8a27a'},E).textContent='Platz für Briefmarken';
+ stuck.forEach((s,j)=>{const g=stampSvg(E,306+(j%3)*62,28+Math.floor(j/3)*0,58,s.i,s.r);g.setAttribute('data-j',j);g.style.cursor='pointer';
+  g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label','Geklebte Briefmarke ablösen')});
+ if(stuck.length)el('path',{d:'M290,60 q-30,10 -60,0 M290,80 q-30,10 -60,0 M290,100 q-30,10 -60,0',stroke:'#6f7b8a','stroke-width':3,fill:'none'},E);
+ document.querySelectorAll('#sheet button').forEach(b=>b.disabled=stuck.length>=3||stuck.some(s=>s.i===+b.dataset.i))}
+$('sheet').innerHTML=STAMPS.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Briefmarke ${i+1} aufkleben"><svg viewBox="-4 -4 68 80"></svg></button>`).join('');
+document.querySelectorAll('#sheet button').forEach(b=>stampSvg(b.querySelector('svg'),0,0,60,+b.dataset.i,0));
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;stuck.push({i:+b.dataset.i,r:Math.round(Math.random()*12-6)});drawEnv();
+ $('sh').textContent=stuck.length>=3?'Der Brief ist voll beklebt – ab in die Postkutsche!':'Marke geklebt!'});
+E.addEventListener('click',e=>{const g=e.target.closest('[data-j]');if(!g)return;stuck.splice(+g.dataset.j,1);drawEnv();$('sh').textContent='Marke abgelöst.'});
+E.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('[data-j]');if(!g)return;e.preventDefault();stuck.splice(+g.dataset.j,1);drawEnv()});
+drawEnv();
+}
+</script>
+</body>
+</html>
