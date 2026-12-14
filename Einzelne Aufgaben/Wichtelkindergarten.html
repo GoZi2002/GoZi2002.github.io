@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wichtelkindergarten</title>
-<meta name="claude:search" content="Interaktive Raumvorstellungs-Station für die Unterstufe: Im Wichtelkindergarten machen Oswald, Ragna und Hubertine ein Selfie mit dem Smartphone eines Betreuers; man sieht sie von hinten. Welches von vier Selfies nimmt die Kamera wirklich auf? Mit Rückmeldung zu jeder Antwort, Tipps und einer Draufsicht, in der man ein Auge um die Gruppe schiebt. Perspektive, Spiegelbild, links und rechts, Adventsrätsel, Exitgame-Station.">
+<meta name="claude:search" content="Interaktive Raumvorstellungs-Station für die Unterstufe: Im Wichtelkindergarten machen Oswald, Ragna und Hubertine ein Selfie mit dem Smartphone eines Betreuers; man sieht sie von hinten. Mit Hinweis auf die Kameraeinstellungen (Vorschau gespiegelt, gespeichertes Foto nicht): Welches von vier Selfies speichert die Kamera wirklich? Mit Rückmeldung zu jeder Antwort, Tipps und einer Draufsicht, in der man ein Auge um die Gruppe schiebt. Perspektive, Spiegelbild, links und rechts, Adventsrätsel, Exitgame-Station.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -106,16 +106,37 @@ header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
 .chip.done{background:#1d8a4c}
 </style>
 <main class="wrap">
+<style>
+.set{background:var(--card);border-radius:22px;padding:18px 20px}
+.set h3{font-size:22px;margin-bottom:6px}
+.set ul{list-style:none;margin:0 0 12px;padding:0}
+.set li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:800}
+.sw{flex:none;display:inline-flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif}
+.sw i{width:52px;height:30px;border-radius:99px;background:#b8c4d2;position:relative}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw.on i{background:#1d8a4c}.sw.on i::after{left:25px}
+.set p{margin:0;font-size:16px}
+.q{margin-top:22px}
+.q p{font-size:17px}
+</style>
 <section class="intro">
   <div>
-    <h2>Das Selfie</h2>
-    <p>Im Wichtelkindergarten war heute der Fotograf. Oswald, Ragna und Hubertine wollten sich zu dritt fotografieren lassen – aber sie kamen zu spät.</p>
-    <p>Damit sie nicht so enttäuscht sind, dürfen sie mit dem Smartphone eines Betreuers ein Foto machen. Oswald hält das Handy hoch, und alle lächeln in die Kamera.</p>
+    <h2>Das Selfie – ein kleiner Kamera-Hinweis</h2>
+    <p>Im Wichtelkindergarten war heute der Fotograf. Oswald, Ragna und Hubertine wollten sich zu dritt fotografieren lassen – aber sie kamen zu spät. Damit sie nicht so enttäuscht sind, dürfen sie mit dem Smartphone eines Betreuers ein Foto machen.</p>
+    <p>Oswald hält das Smartphone mit der rechten Hand hoch. Bevor die drei Wichtel ihr Selfie machen, schaut Oswald kurz in die Kameraeinstellungen.</p>
   </div>
-  <div class="q">
-    <h3>Welches der vier Selfies nimmt Oswalds Smartphone-Kamera in dieser Situation wirklich auf? <span class="chip" id="k">offen</span></h3>
-    <p>Tippe auf ein Foto.</p>
+  <div class="set" role="group" aria-label="So ist Oswalds Smartphone eingestellt">
+    <h3>So ist sein Smartphone eingestellt</h3>
+    <ul>
+      <li>Spiegelbild in der Vorschau <span class="sw on"><i></i>EIN</span></li>
+      <li>Gespeichertes Foto spiegeln <span class="sw"><i></i>AUS</span></li>
+    </ul>
+    <p><strong>Das bedeutet:</strong> Auf dem Bildschirm sehen die Wichtel zunächst ein Spiegelbild. Das fertige Foto wird aber so gespeichert, wie die Kamera die drei tatsächlich sieht.</p>
   </div>
+</section>
+<section class="q">
+  <h3>Deine Aufgabe: Welches der vier Selfies zeigt das Foto, das Oswalds Smartphone tatsächlich aufnimmt und speichert? <span class="chip" id="k">offen</span></h3>
+  <p>Achte auf die Reihenfolge der Wichtel und darauf, auf welcher Seite Oswalds rechter Arm mit dem Smartphone zu sehen ist! Tippe dann auf ein Foto.</p>
 </section>
 <section>
   <div class="pick" id="pick"></div>
@@ -141,7 +162,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
   <h2>Tipps</h2>
   <details><summary>Tipp 1</summary><p>Wer „sieht“ die drei beim Fotografieren? Die Kamera ist vorne am Handy und schaut die drei von vorne an – so wie jemand, der ihnen gegenübersteht. Wir sehen die drei im Bild aber von hinten.</p></details>
   <details><summary>Tipp 2</summary><p>Mit welcher Hand hält Oswald das Handy? Wenn dir jemand gegenübersteht und die rechte Hand hebt – auf welcher Seite siehst du diese Hand? Probiert es zu zweit aus!</p></details>
-  <details><summary>Tipp 3: Auf dem Handybildschirm</summary><p>Auf dem Bildschirm sieht man beim Selfie meistens ein Spiegelbild – so wie in einem Spiegel. Die Kamera selbst nimmt aber auf, was sie wirklich vor sich sieht.</p></details>
+  <details><summary>Tipp 3: Auf dem Handybildschirm</summary><p>Schau in die Kameraeinstellungen: Die Vorschau auf dem Bildschirm ist gespiegelt – wie in einem Spiegel. Das gespeicherte Foto wird aber nicht gespiegelt. Es zeigt, was die Kamera wirklich vor sich sieht.</p></details>
   <details><summary>Tipp 4: Perspektive ausprobieren</summary>
     <p>Von oben gesehen: Schieb das Auge um die drei herum bis nach vorne zur Handykamera. Darunter siehst du, in welcher Reihenfolge das Auge die drei sieht.</p>
     <div class="lab">
@@ -155,7 +176,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
   </details>
   <details><summary>Lösung für Lehrkräfte</summary>
     <p><strong>Richtig ist C.</strong> Die Kamera schaut die drei von vorne an. Dadurch sind links und rechts gegenüber unserer Ansicht von hinten vertauscht: Hubertine (dunkelrote Mütze) ist links, Ragna (grüne Mütze mit rotem Band) rechts. Oswald hält das Handy mit der rechten Hand – von vorne gesehen ragt dieser Arm auf der linken Bildseite ins Foto.</p>
-    <p>A ist das Spiegelbild, wie es die Vorschau auf dem Bildschirm zeigt. Bei B stimmt nur der Arm, bei D nur die Reihenfolge.</p>
+    <p>A ist das Spiegelbild, wie es die Vorschau auf dem Bildschirm zeigt (Spiegelbild in der Vorschau: EIN). Weil „Gespeichertes Foto spiegeln“ AUS ist, wird dieses Spiegelbild nicht gespeichert. Bei B stimmt nur der Arm, bei D nur die Reihenfolge.</p>
   </details>
 </section>
 </main>
@@ -280,7 +301,7 @@ function selfie(left,arm){
  el('rect',{x:-10,y:168,width:26,height:66,fill:'#c58a22'},a);
  return s}
 const OPTS=[
- {k:'A',left:'R',arm:'R',fb:'Das ist ein Spiegelbild – so wie man es auf dem Handybildschirm oder in einem Spiegel sieht. Die Kamera schaut die drei aber von vorne an.'},
+ {k:'A',left:'R',arm:'R',fb:'Das ist das Spiegelbild aus der Vorschau. „Gespeichertes Foto spiegeln“ ist aber AUS – gespeichert wird, was die Kamera von vorne wirklich sieht.'},
  {k:'B',left:'R',arm:'L',fb:'Der Arm ist richtig – aber Ragna steht hier links. Von hinten gesehen ist sie links. Wo ist sie, wenn man die drei von vorne anschaut?'},
  {k:'C',left:'H',arm:'L',ok:1,fb:'Richtig! Die Kamera sieht die drei von vorne. Dadurch sind links und rechts vertauscht: Hubertine ist links, Ragna rechts – und Oswalds rechter Arm mit dem Handy ragt links ins Bild.'},
  {k:'D',left:'H',arm:'R',fb:'Die Reihenfolge stimmt! Aber schau auf den Arm: Oswald hält das Handy mit der rechten Hand. Von vorne gesehen ist seine rechte Hand auf der linken Bildseite.'}];
