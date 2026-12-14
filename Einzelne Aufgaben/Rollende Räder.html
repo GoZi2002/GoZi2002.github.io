@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollende Räder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: Unterrichtsmaterial, klar und ruhig, für Beamer und Handy
+   IDEA die Seite aus dem Arbeitsblatt: vier Räder a–d auf grauen Feldern, nur dass sie wirklich rollen
+   PICTURE vier Rollbahnen, Wagenrad in Dunkelrot mit Lachs-Nabe, Punkte zeichnen ihre Bahnkurven live
+   COLOUR weißer Grund, Feldgrau #eee, Wagenrot #990000 führt, Lachs als Stütze, die vier Punktfarben
+   TYPE Barlow Semi Condensed (Beschriftung a) b) …) + Barlow
+   LAYOUT Titel oben, schmale Steuerleiste klebt oben, darunter 2×2 Bahnen; unter 1060px eine Spalte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#1d1616,#f3efef);--muted:light-dark(#655b5b,#b5adad);--line:light-dark(#ddd6d6,#36353b);--red:light-dark(#990000,#d8322b);--wheel:light-dark(#990000,#c11c17);--hub:#dd7e6a;--track:light-dark(#eeeeee,#1f1f24);--ground:light-dark(#555555,#8f8f97);--k1:light-dark(#d9ad00,#ffe14d);--k2:light-dark(#00a9c8,#3fe3ff);--k3:light-dark(#00a300,#45df45);--k4:light-dark(#d000d0,#ff5cff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:clamp(20px,3vw,36px);padding-bottom:10px}
+h1{font:700 clamp(34px,5vw,48px)/1.05 "Barlow Semi Condensed",Barlow,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0;max-width:62ch;color:var(--muted);font-size:17px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Rollende Räder</h1>
+  <p class="lead">Alle vier Räder aus dem Arbeitsblatt rollen gleichzeitig ab. Jeder farbige Punkt zeichnet dabei seine Bahnkurve.</p>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.play svg{width:22px;height:22px;fill:currentColor}
+.play .i-pause,.play[aria-pressed=true] .i-play{display:none}
+.play[aria-pressed=true] .i-pause{display:block}
+.btn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--red)}
+.scrub{flex:1;display:grid;gap:2px}
+.scrub label{font-size:14px;color:var(--muted)}
+.scrub output{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--red)}
+.opts{padding-top:12px;padding-bottom:4px}
+.opts .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.grp>span{font-size:14px;color:var(--muted);margin-right:2px}
+.seg{min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.seg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px 0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500;font-size:15px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%;border:1.5px solid #000;background:var(--c)}
+.chip[aria-pressed=false]{color:var(--muted)}
+.chip[aria-pressed=false] i{background:transparent;border-color:var(--muted)}
+.chip.ck i{border-radius:4px;border-color:var(--ink);background:transparent;position:relative}
+.chip.ck[aria-pressed=true] i{background:var(--red);border-color:var(--red)}
+.chip.ck[aria-pressed=true] i::after{content:"";position:absolute;left:3.5px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (max-width:600px){.bar .wrap{gap:8px}.btn{padding:0 12px}.opts .wrap{gap:8px 10px}.grp>span,.chip .nm{display:none}.chip:not(.ck){width:42px;padding:0;justify-content:center}.chip i{width:16px;height:16px}.lead{font-size:16px}}
+</style>
+<div class="bar band" id="bar"><div class="wrap">
+  <button class="play" id="play" aria-pressed="false" aria-label="Abrollen starten oder anhalten">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+  </button>
+  <button class="btn" id="reset">Zurück</button>
+  <div class="scrub">
+    <label for="u">Abgerollt: <output id="uout">0,62</output> Umdrehungen</label>
+    <input type="range" id="u" min="0" max="2" step="0.001" value="0.62">
+  </div>
+</div></div>
+
+<div class="opts band"><div class="wrap">
+  <div class="grp" role="group" aria-label="Tempo"><span>Tempo</span>
+    <button class="seg" data-speed="0.5" aria-pressed="false">½×</button>
+    <button class="seg" data-speed="1" aria-pressed="true">1×</button>
+    <button class="seg" data-speed="2" aria-pressed="false">2×</button>
+  </div>
+  <div class="grp">
+    <button class="chip ck" id="trace" aria-pressed="true"><i></i>Bahnen mitzeichnen</button>
+    <button class="chip ck" id="full" aria-pressed="false"><i></i>ganze Bahnen zeigen</button>
+  </div>
+  <div class="grp" id="colors" role="group" aria-label="Bahnkurven einzelner Farben"></div>
+</div></div>
+
+<style>
+.tracks{padding-top:14px;padding-bottom:clamp(20px,3vw,36px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:18px 24px}
+.card.big{grid-column:1/-1}
+.ch{display:flex;align-items:center;justify-content:space-between;min-height:30px;margin-bottom:4px}
+.ch h2{font:700 27px/1 "Barlow Semi Condensed",Barlow,system-ui,sans-serif;margin:0;color:var(--red)}
+.zoom{width:44px;height:44px;border-radius:50%;border:1.5px solid transparent;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.zoom:hover{border-color:var(--line);color:var(--ink)}
+.zoom svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:1100px){.zoom{display:none}}
+.fig{position:relative;height:150px;border-radius:6px;overflow:hidden;background:var(--track)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+<main class="tracks band"><div class="wrap grid" id="grid"></div></main>
+
+<style>
+.vals{border-top:1px solid var(--line);padding-top:18px;padding-bottom:40px}
+.vals summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:flex;align-items:center}
+.vals p{color:var(--muted);max-width:68ch;margin:4px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;font-size:15px}
+th i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #000;margin-right:6px;vertical-align:-1px}
+td:first-child{font:700 22px/1 "Barlow Semi Condensed",Barlow,sans-serif;color:var(--red)}
+td input{width:5.5em;font:16px Barlow,system-ui,sans-serif;padding:8px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+#restore{margin-top:14px}
+@media (max-width:600px){th,td{padding:6px 5px}td input{width:4.6em}}
+</style>
+<section class="band"><div class="wrap vals">
+  <details>
+    <summary>Abstände der Punkte anpassen</summary>
+    <p>Abstand vom Radmittelpunkt als Anteil des Radius: 0 ist die Achse, 0,83 die Innenkante der Felge, 1 die Lauffläche. Die Startwerte sind aus dem Arbeitsblatt gemessen. Mit 1 zeichnet ein Punkt eine echte Zykloide mit Spitze am Boden.</p>
+    <div class="scroll"><table id="tab"></table></div>
+    <button class="btn" id="restore">Werte aus dem Arbeitsblatt</button>
+  </details>
+</div></section>
+<i id="probe" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></i>
+
+<script>
+{
+const TAU = Math.PI * 2, U_MAX = 2, SEC_FOR_ALL = 14;
+const X0 = -1.25, X1 = 4 * Math.PI + 1.3, XW = X1 - X0;
+const KEYS = ['a', 'b', 'c', 'd'];
+const NAMES = ['gelb', 'cyan', 'grün', 'magenta'];
+const DOT = ['#ffff00', '#00ffff', '#00e600', '#ff00ff'];
+// Abstand vom Mittelpunkt (Anteil am Radius) und Speichenwinkel, Reihenfolge gelb, cyan, grün, magenta
+const ORIG = {a: [0.54, 0, 0.43, 0.83], b: [0.91, 0.76, 0.71, 0.48], c: [0.72, 0.54, 0.90, 0.50], d: [0.92, 0.28, 0.73, 0.49]};
+const ANG = {a: [60, 150, -30, -120], b: [60, 150, -30, -120], c: [60, -30, 150, -120], d: [60, 150, -30, -120]};
+let R = JSON.parse(JSON.stringify(ORIG));
+const st = {u: 0.62, playing: false, speed: 1, trace: true, full: false, on: [true, true, true, true]};
+
+const $ = id => document.getElementById(id);
+const fmt = v => v.toFixed(2).replace('.', ',');
+
+/* ---------- Karten und Farbchips ---------- */
+const zoomIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg>';
+$('grid').innerHTML = KEYS.map(k =>
+  `<article class="card" data-k="${k}"><div class="ch"><h2>${k})</h2>` +
+  `<button class="zoom" aria-label="Rad ${k} groß anzeigen" aria-pressed="false">${zoomIcon}</button></div>` +
+  `<div class="fig"><canvas role="img" aria-label="Rad ${k} rollt ab und zeichnet die Bahnkurven seiner vier Punkte"></canvas></div></article>`).join('');
+$('colors').innerHTML = '<span>Farben</span>' + NAMES.map((n, i) =>
+  `<button class="chip" data-i="${i}" aria-pressed="true" aria-label="Bahn ${n}" style="--c:${DOT[i]}"><i></i><span class="nm">${n}</span></button>`).join('');
+
+/* ---------- Farben aus dem Theme ---------- */
+const probe = $('probe');
+const col = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+let C = {};
+function readColors() {
+  C = {track: col('--track'), ground: col('--ground'), muted: col('--muted'), wheel: col('--wheel'), hub: col('--hub'),
+       cur: ['--k1', '--k2', '--k3', '--k4'].map(col)};
+}
+
+/* ---------- Zeichnen ---------- */
+const tracks = [...document.querySelectorAll('.card')].map(card => {
+  const fig = card.querySelector('.fig'), cv = fig.querySelector('canvas');
+  return {k: card.dataset.k, card, fig, cv, ctx: cv.getContext('2d'), W: 0, H: 0, dpr: 1};
+});
+
+function curve(ctx, X, Y, r, deg, T) {
+  const a0 = deg * Math.PI / 180, n = Math.max(2, Math.ceil(T / 0.02));
+  ctx.beginPath();
+  for (let j = 0; j <= n; j++) {
+    const p = T * j / n, x = X(p + r * Math.cos(a0 - p)), y = Y(1 + r * Math.sin(a0 - p));
+    if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+}
+
+function draw(tr) {
+  const {ctx, W, H, dpr} = tr;
+  if (!W) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const s = W / XW, gy = H - 28, X = x => (x - X0) * s, Y = y => gy - y * s;
+  const t = st.u * TAU, rr = R[tr.k], aa = ANG[tr.k];
+  const disc = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
+  ctx.fillStyle = C.track; ctx.fillRect(0, 0, W, H);
+
+  // Boden mit Marken
+  ctx.strokeStyle = C.ground; ctx.lineCap = 'butt'; ctx.lineWidth = Math.max(2, s * 0.05);
+  ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+  ctx.lineWidth = 2; ctx.font = '500 13px Barlow, system-ui, sans-serif'; ctx.fillStyle = C.muted;
+  ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+  const labs = W < 520 ? ['Start', '1 Umdr.', '2 Umdr.'] : ['Start', '1 Umdrehung', '2 Umdrehungen'];
+  labs.forEach((lb, i) => {
+    const x = X(i * TAU), w = ctx.measureText(lb).width;
+    ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + 7); ctx.stroke();
+    ctx.fillText(lb, Math.min(W - w / 2 - 4, Math.max(w / 2 + 4, x)), gy + 10);
+  });
+
+  const lw = Math.max(2, Math.min(4.5, s * 0.055));
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (st.full) {
+    ctx.setLineDash([6, 5]); ctx.lineWidth = Math.max(1.5, lw * 0.6);
+    for (let i = 0; i < 4; i++) if (st.on[i]) { ctx.strokeStyle = C.cur[i]; curve(ctx, X, Y, rr[i], aa[i], 2 * TAU); }
+    ctx.setLineDash([]);
+  }
+
+  // Rad: Felge, 12 Speichen, Nabe
+  const cx = X(t), cy = Y(1);
+  ctx.fillStyle = C.wheel;
+  ctx.beginPath(); ctx.arc(cx, cy, s, 0, TAU); ctx.arc(cx, cy, 0.83 * s, 0, TAU, true); ctx.fill();
+  for (let k = 0; k < 6; k++) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-(k * Math.PI / 6 - t));
+    ctx.fillRect(-0.86 * s, -0.042 * s, 1.72 * s, 0.084 * s); ctx.restore();
+  }
+  ctx.fillStyle = '#000'; disc(cx, cy, 0.2 * s);
+  ctx.fillStyle = C.hub; disc(cx, cy, 0.16 * s);
+
+  // Bahnkurven bis jetzt, dann die Punkte
+  if (st.trace && t > 0) {
+    ctx.lineWidth = lw;
+    for (let i = 0; i < 4; i++) if (st.on[i]) { ctx.strokeStyle = C.cur[i]; curve(ctx, X, Y, rr[i], aa[i], t); }
+  }
+  const dr = Math.max(4.5, 0.105 * s);
+  ctx.lineWidth = Math.max(1.2, s * 0.016); ctx.strokeStyle = '#000';
+  for (let i = 0; i < 4; i++) {
+    const a = aa[i] * Math.PI / 180 - t;
+    ctx.fillStyle = DOT[i];
+    ctx.beginPath(); ctx.arc(X(t + rr[i] * Math.cos(a)), Y(1 + rr[i] * Math.sin(a)), dr, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+}
+const drawAll = () => tracks.forEach(draw);
+
+function layout(tr) {
+  const W = Math.round(tr.fig.clientWidth);
+  if (!W) return;
+  const H = Math.round(W / XW * 2.3 + 28), dpr = Math.min(3, window.devicePixelRatio || 1);
+  if (tr.fig.style.height !== H + 'px') tr.fig.style.height = H + 'px';
+  if (tr.W !== W || tr.H !== H || tr.dpr !== dpr) {
+    tr.cv.width = Math.round(W * dpr); tr.cv.height = Math.round(H * dpr);
+    tr.W = W; tr.H = H; tr.dpr = dpr;
+  }
+  draw(tr);
+}
+const figObserver = new ResizeObserver(entries => {
+  for (const e of entries) { const tr = tracks.find(x => x.fig === e.target); if (tr) layout(tr); }
+});
+
+/* ---------- Bedienung ---------- */
+const range = $('u'), out = $('uout'), playBtn = $('play');
+function sync() {
+  range.value = st.u;
+  range.style.setProperty('--p', (st.u / U_MAX * 100) + '%');
+  out.textContent = fmt(st.u);
+  playBtn.setAttribute('aria-pressed', st.playing);
+}
+let last = 0;
+function tick(ts) {
+  if (!st.playing) return;
+  const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
+  last = ts;
+  st.u = Math.min(U_MAX, st.u + dt * st.speed * U_MAX / SEC_FOR_ALL);
+  if (st.u >= U_MAX) st.playing = false;
+  sync(); drawAll();
+  if (st.playing) requestAnimationFrame(tick);
+}
+function play() { if (st.u >= U_MAX) st.u = 0; st.playing = true; last = 0; sync(); requestAnimationFrame(tick); }
+function pause() { st.playing = false; sync(); }
+playBtn.addEventListener('click', () => st.playing ? pause() : play());
+$('reset').addEventListener('click', () => { st.playing = false; st.u = 0; sync(); drawAll(); });
+range.addEventListener('input', () => { st.playing = false; st.u = parseFloat(range.value); sync(); drawAll(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== ' ' || /INPUT|BUTTON|SUMMARY|TEXTAREA/.test(e.target.tagName)) return;
+  e.preventDefault(); st.playing ? pause() : play();
+});
+document.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => {
+  st.speed = parseFloat(b.dataset.speed);
+  document.querySelectorAll('.seg').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+const toggle = (btn, key) => btn.addEventListener('click', () => {
+  st[key] = !st[key]; btn.setAttribute('aria-pressed', st[key]); drawAll();
+});
+toggle($('trace'), 'trace');
+toggle($('full'), 'full');
+document.querySelectorAll('#colors .chip').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.i; st.on[i] = !st.on[i]; b.setAttribute('aria-pressed', st.on[i]); drawAll();
+}));
+document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {
+  const card = b.closest('.card'), big = !card.classList.contains('big');
+  card.classList.toggle('big', big); b.setAttribute('aria-pressed', big);
+  b.setAttribute('aria-label', `Rad ${card.dataset.k} ${big ? 'wieder klein' : 'groß'} anzeigen`);
+}));
+
+/* ---------- Wertetabelle ---------- */
+function buildTable() {
+  $('tab').innerHTML = '<thead><tr><th>Rad</th>' + NAMES.map((n, i) => `<th><i style="background:${DOT[i]}"></i>${n}</th>`).join('') + '</tr></thead><tbody>' +
+    KEYS.map(k => `<tr><td>${k})</td>` + R[k].map((v, i) =>
+      `<td><input id="r-${k}-${i}" type="number" inputmode="decimal" min="0" max="1.3" step="0.01" value="${v}" aria-label="Rad ${k}, ${NAMES[i]}"></td>`).join('') + '</tr>').join('') + '</tbody>';
+}
+buildTable();
+$('tab').addEventListener('input', e => {
+  const m = e.target.id.match(/^r-([a-d])-(\d)$/);
+  if (!m) return;
+  const v = parseFloat(String(e.target.value).replace(',', '.'));
+  if (!isNaN(v)) { R[m[1]][+m[2]] = Math.max(0, Math.min(1.3, v)); drawAll(); }
+});
+$('restore').addEventListener('click', () => { R = JSON.parse(JSON.stringify(ORIG)); buildTable(); drawAll(); });
+
+/* ---------- Start ---------- */
+readColors();
+tracks.forEach(tr => figObserver.observe(tr.fig));
+sync();
+const themeObserver = new MutationObserver(() => { readColors(); drawAll(); });
+themeObserver.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); drawAll(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+}
+</script>
+</body>
+</html>

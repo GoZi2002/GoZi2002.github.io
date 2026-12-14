@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsbaumverkauf</title>
+<meta name="claude:search" content="Interaktive Mathe-Station für die Unterstufe: Ein winterlicher Weihnachtsbaumverkauf mit sieben Bäumen, Waage und Einpackstation. Die Lernenden ziehen heruntergewehte Maßschilder (cm, dm, m) und Gewichtsanhänger (mg, g, kg) unter die passenden Bäume, bestimmen den mittleren Baum und helfen dem Wichtel Emil, eine mittelgroße Blaufichte auszuwählen. Größen und Gewichte umrechnen, Drag-and-drop-Aufgabe, Adventsrätsel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:18px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto;user-select:none;-webkit-user-select:none}
+.bt{font:700 13px Nunito,sans-serif;fill:#fff;pointer-events:none}
+.slot{cursor:pointer}
+.slot rect{fill:rgba(255,255,255,.6);stroke:#8ca3be;stroke-width:2;stroke-dasharray:6 4}
+.slot text{font:700 13px Nunito,sans-serif;fill:#93a7be;pointer-events:none}
+#scene[data-sel=size] .slot[data-t=size] rect,#scene[data-sel=weight] .slot[data-t=weight] rect{stroke:#d42c3c;stroke-width:3;fill:#fff}
+.sign{cursor:grab;touch-action:none;outline:none}
+.sign .in{transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.sign.sel .in,.sign.drag .in{transform:scale(1.12)}
+.sign.sel,.sign.drag,.sign:focus-visible{filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.sign.drag{cursor:grabbing}
+.st{font-family:Nunito,sans-serif;font-weight:800;fill:#1b2a41;pointer-events:none}
+.badge{display:none}.ok .badge,.bad .badge{display:inline}
+.ok .badge circle{fill:#1d8a4c}.bad .badge circle{fill:#d42c3c}
+.badge text{font:800 13px Nunito,sans-serif;fill:#fff}
+.ok .bd{stroke:#1d8a4c!important;stroke-width:4!important}.bad .bd{stroke:#d42c3c!important;stroke-width:4!important}
+.tree{cursor:pointer;outline:none}.tree:focus-visible{filter:drop-shadow(0 0 5px #fff)}
+.slot:focus{outline:none}.slot:focus-visible rect{stroke:#7fc4ff;stroke-width:3}
+.pick{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 16px #bfe3ff)}
+.netov{opacity:0;animation:fade .8s 1s forwards}
+@keyframes fade{to{opacity:.9}}
+#needle{transform-box:view-box;transform-origin:1000px 352px;transform:rotate(-130deg);transition:transform 1.4s cubic-bezier(.3,1.35,.5,1)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px;color:#dce7f5}
+.tools button{background:transparent;border:2px solid rgba(255,255,255,.55)}
+#hint{flex:1 1 300px;margin:0;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Weihnachtsbaumverkauf</h1>
+    <p>Emil sucht eine mittelgroße Blaufichte für seine Oma.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 700" role="application" aria-label="Weihnachtsbaumverkauf mit sieben Bäumen, Maßschildern und Gewichtsschildern im Schnee, einer Waage, einer Einpackstation und dem Wichtel Emil">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a36"/><stop offset="1" stop-color="#2c4d7c"/></linearGradient>
+  <pattern id="net" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="none"/><path d="M0 0H9M0 0V9" stroke="#e8f1fb" stroke-width="1.6"/></pattern>
+</defs>
+<rect width="1200" height="480" fill="url(#sky)"/>
+<circle cx="1110" cy="58" r="34" fill="#f4f1e4" opacity=".12"/><circle cx="1110" cy="58" r="22" fill="#f4f1e4"/>
+<g id="fl"></g>
+<g id="fo"></g>
+<path d="M0,405 Q150,368 330,398 T700,392 T1050,396 T1200,386 V480 H0Z" fill="#cfdeee"/>
+<rect x="14" y="60" width="10" height="410" rx="2" fill="#6e4f33"/><rect x="1176" y="60" width="10" height="250" rx="2" fill="#6e4f33"/>
+<path d="M430 0V18M770 0V18" stroke="#d9e3ef" stroke-width="2"/>
+<rect x="400" y="16" width="400" height="52" rx="10" fill="#b3202f" stroke="#fff6e0" stroke-width="3"/>
+<path d="M402,22 q40,-12 90,-4 q60,8 120,-2 q70,-10 120,0 q40,6 66,-2 v-4 h-396z" fill="#fff"/>
+<text x="600" y="53" text-anchor="middle" fill="#fff" style="font:800 30px 'Baloo 2',sans-serif">Weihnachtsbaumverkauf</text>
+<path d="M20,72 Q600,160 1180,72" fill="none" stroke="#1a2a40" stroke-width="2"/>
+<g id="lights"></g>
+<g id="fe"></g>
+<path d="M0,468 Q300,458 600,468 T1200,466 V700 H0Z" fill="#eef4fa"/>
+<ellipse cx="300" cy="700" rx="320" ry="26" fill="#e1eaf4"/>
+<!-- Einpackstation -->
+<g>
+  <rect x="1132" y="318" width="6" height="80" fill="#6e4f33"/>
+  <rect x="1076" y="296" width="118" height="28" rx="5" fill="#7a5434"/>
+  <text x="1135" y="315" text-anchor="middle" class="bt" style="font-size:14px">Einpackstation</text>
+  <rect x="1086" y="400" width="7" height="70" fill="#6e4f33"/><rect x="1177" y="400" width="7" height="70" fill="#6e4f33"/>
+  <rect x="1078" y="394" width="114" height="9" rx="2" fill="#8a6038"/>
+  <path d="M1094,346 L1150,370 L1150,388 L1094,412Z" fill="#9aa8b8" stroke="#66768a" stroke-width="2"/>
+  <ellipse cx="1094" cy="379" rx="9" ry="33" fill="#c9d3de" stroke="#66768a" stroke-width="3"/>
+  <rect x="1150" y="370" width="38" height="18" fill="#c42a3a"/><rect x="1150" y="370" width="38" height="18" fill="url(#net)"/>
+  <path d="M1082,452 Q1136,438 1186,452 Q1136,470 1082,452Z" fill="#2b6a45"/><path d="M1082,452 Q1136,438 1186,452 Q1136,470 1082,452Z" fill="url(#net)" opacity=".8"/>
+  <rect x="1186" y="449" width="12" height="5" fill="#6b4426"/>
+</g>
+<!-- Waage -->
+<g>
+  <rect x="994" y="390" width="12" height="56" fill="#6d7a8b"/>
+  <circle cx="1000" cy="352" r="44" fill="#f7f9fc" stroke="#c42a3a" stroke-width="6"/>
+  <g id="tk"></g>
+  <text id="wd" x="1000" y="386" text-anchor="middle" style="font:800 12px Nunito,sans-serif" fill="#1b2a41">0 kg</text>
+  <g id="needle"><line x1="1000" y1="352" x2="1000" y2="316" stroke="#c42a3a" stroke-width="3" stroke-linecap="round"/></g>
+  <circle cx="1000" cy="352" r="4" fill="#1b2a41"/>
+  <rect x="940" y="442" width="120" height="7" rx="2" fill="#aeb9c7"/>
+  <rect x="946" y="449" width="108" height="17" rx="4" fill="#7d8a9c"/>
+  <rect x="950" y="465" width="12" height="5" fill="#4c5767"/><rect x="1038" y="465" width="12" height="5" fill="#4c5767"/>
+</g>
+<g id="lt"></g>
+<g id="ls"></g>
+<g id="dc"></g>
+<!-- Sprechblase -->
+<g>
+  <rect x="928" y="474" width="186" height="50" rx="14" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+  <path d="M1040,523 L1052,552 L1060,523" fill="#fff" stroke="#1b2a41" stroke-width="2"/><path d="M1041,521 H1059" stroke="#fff" stroke-width="4"/>
+  <text x="1021" y="494" text-anchor="middle" style="font:800 14px Nunito,sans-serif" fill="#1b2a41"><tspan id="b1">Ich bin Emil!</tspan><tspan id="b2" x="1021" dy="18">Was heißt „mittelgroß“?</tspan></text>
+</g>
+<!-- Emil -->
+<g>
+  <ellipse cx="1070" cy="694" rx="42" ry="6" fill="#c9d8e8"/>
+  <rect x="1050" y="660" width="12" height="24" fill="#2a4a6a"/><rect x="1078" y="660" width="12" height="24" fill="#2a4a6a"/>
+  <ellipse cx="1054" cy="686" rx="14" ry="8" fill="#5a3a22"/><ellipse cx="1088" cy="686" rx="14" ry="8" fill="#5a3a22"/>
+  <path d="M1044,626 Q1070,614 1096,626 L1105,670 Q1070,679 1035,670Z" fill="#2f7d4f"/>
+  <rect x="1050" y="618" width="40" height="9" rx="4" fill="#c42a3a"/>
+  <circle cx="1048" cy="602" r="5" fill="#f0c4a0"/><circle cx="1092" cy="602" r="5" fill="#f0c4a0"/>
+  <circle cx="1070" cy="600" r="22" fill="#f3cfae"/>
+  <circle cx="1062" cy="598" r="2.5" fill="#1b2a41"/><circle cx="1078" cy="598" r="2.5" fill="#1b2a41"/>
+  <circle cx="1056" cy="607" r="4" fill="#f39a9a" opacity=".7"/><circle cx="1084" cy="607" r="4" fill="#f39a9a" opacity=".7"/>
+  <circle cx="1070" cy="604" r="3.5" fill="#e6a283"/>
+  <path d="M1063,612 Q1070,618 1077,612" fill="none" stroke="#8a3b2b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M1046,582 Q1062,536 1112,516 Q1098,548 1094,582Z" fill="#d42c3c"/>
+  <circle cx="1114" cy="514" r="8" fill="#fff"/>
+  <rect x="1044" y="578" width="52" height="10" rx="5" fill="#fff"/>
+  <g transform="rotate(-5 1070 644)">
+    <rect x="1028" y="616" width="84" height="58" rx="3" fill="#fffdf4" stroke="#cfc4aa"/>
+    <path d="M1048,621 L1058,636 L1038,636Z M1048,629 L1061,646 L1035,646Z M1048,638 L1063,657 L1033,657Z" fill="#6f9fae"/>
+    <rect x="1046" y="657" width="4" height="6" fill="#6b4426"/>
+    <text x="1088" y="648" text-anchor="middle" style="font:700 24px Caveat,cursive" fill="#1b2a41">× 1</text>
+    <text x="1070" y="670" text-anchor="middle" style="font:700 12px Caveat,cursive" fill="#c42a3a">bitte mittelgroß</text>
+  </g>
+  <circle cx="1030" cy="648" r="6.5" fill="#f3cfae"/><circle cx="1110" cy="644" r="6.5" fill="#f3cfae"/>
+</g>
+<g id="lg"></g>
+</svg>
+    </div>
+    <div class="tools">
+      <p id="hint" aria-live="polite">Ziehe ein Schild unter einen Baum – oder tippe erst das Schild und dann ein freies Feld an.</p>
+      <button id="mix" type="button">Schilder neu mischen</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding:34px 0 10px;align-items:center}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.note{background:var(--card);border-radius:18px;padding:16px}
+.note svg{display:block;width:100%;height:auto}
+.note figcaption{font-size:15px;color:var(--mut);text-align:center;margin-top:4px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h2>Was bedeutet „mittelgroß“?</h2>
+    <p>Emil soll für seine Oma eine mittelgroße Blaufichte kaufen. Doch was bedeutet eigentlich „mittelgroß“? Die Schilder mit den Größenangaben sind vom Wind heruntergeweht worden und liegen nun im Schnee.</p>
+    <p>Hilf Emil, die Maßschilder den richtigen Bäumen zuzuordnen. Wie groß ist der mittlerste Baum? Ordne außerdem den Bäumen die passenden Gewichte zu, damit Emil den richtigen Baum für seine Oma auswählen kann.</p>
+  </div>
+  <figure class="note" style="margin:0">
+    <svg viewBox="0 0 320 210" role="img" aria-label="Emils Zettel: eine gemalte Blaufichte, daneben mal 1, darunter bitte mittelgroß">
+      <g transform="rotate(-3 160 105)">
+        <rect x="14" y="14" width="292" height="184" rx="6" fill="#fffdf4" stroke="#d8ccb0" stroke-width="2"/>
+        <path d="M30 62H290M30 102H290M30 142H290M30 182H290" stroke="#dbe6f2" stroke-width="2"/>
+        <rect x="128" y="4" width="64" height="20" rx="3" fill="#d42c3c" opacity=".35"/>
+        <path d="M86,30 L112,72 L60,72Z M86,52 L120,98 L52,98Z M86,78 L128,128 L44,128Z" fill="#6f9fae"/>
+        <path d="M86,30 L112,72 L90,72Z M86,52 L120,98 L92,98Z M86,78 L128,128 L94,128Z" fill="#4a7585" opacity=".55"/>
+        <rect x="81" y="128" width="10" height="14" fill="#6b4426"/>
+        <text x="216" y="104" text-anchor="middle" style="font:700 66px Caveat,cursive" fill="#1b2a41">× 1</text>
+        <text x="160" y="182" text-anchor="middle" style="font:700 40px Caveat,cursive" fill="#c42a3a">bitte mittelgroß</text>
+      </g>
+    </svg>
+    <figcaption>Emils Einkaufszettel</figcaption>
+  </figure>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:18px 0}
+.step{background:var(--card);border-radius:18px;padding:18px 20px}
+.step h3{font-size:23px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step p{margin:0 0 12px;font-size:16px;color:var(--mut)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input{font:700 17px Nunito,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:9em}
+.step .out{min-height:1.4em;margin:12px 0 0;font-weight:800;color:var(--ink)}
+.step .out.good{color:var(--ok)}.step .out.warn{color:var(--warn)}
+.prog{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:6px 0 8px}
+.prog strong{font:800 26px 'Baloo 2',sans-serif}
+#fin{margin:0;font-weight:800;color:var(--ok);font-size:18px}
+</style>
+<section class="steps">
+  <div class="step">
+    <h3>Maßschilder zuordnen <span class="chip" id="k1">offen</span></h3>
+    <p>Lege jedes Maßschild in ein Feld „Größe“ unter den passenden Baum.</p>
+    <button type="button" id="c1">Größen prüfen</button>
+    <p class="out" id="o1" aria-live="polite"></p>
+  </div>
+  <div class="step">
+    <h3>Der mittlerste Baum <span class="chip" id="k2">offen</span></h3>
+    <p>Wie groß ist der mittlerste Baum? Gib die Größe mit Einheit an.</p>
+    <div class="row"><input id="mid" inputmode="decimal" autocomplete="off" placeholder="z. B. 75 cm" aria-label="Größe des mittlersten Baums"><button type="button" id="c2">Prüfen</button></div>
+    <p class="out" id="o2" aria-live="polite"></p>
+  </div>
+  <div class="step">
+    <h3>Gewichte zuordnen <span class="chip" id="k3">offen</span></h3>
+    <p>Lege jeden Gewichtsanhänger in ein Feld „Gewicht“. Je größer der Baum, desto schwerer.</p>
+    <button type="button" id="c3">Gewichte prüfen</button>
+    <p class="out" id="o3" aria-live="polite"></p>
+  </div>
+  <div class="step">
+    <h3>Emils Baum <span class="chip" id="k4">offen</span></h3>
+    <p>Welchen Baum kauft Emil für seine Oma? Tippe ihn im Bild an.</p>
+    <p class="out" id="o4" aria-live="polite"></p>
+  </div>
+</section>
+<div class="prog"><strong id="pg">0 von 4 gelöst</strong><p id="fin" hidden>Geschafft! Emils Blaufichte ist eingepackt und fährt zu Oma.</p></div>
+
+<style>
+details{background:var(--card);border-radius:16px;padding:14px 20px;margin:12px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details ul{margin:10px 0 4px;padding-left:1.2em}
+details li{margin:4px 0}
+.sr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,11em);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar{position:relative;height:28px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:#6f9fae;border-radius:7px}
+.em .bar i{background:var(--red)}
+.bar b{position:relative;padding-left:9px;line-height:28px;font-size:14px;white-space:nowrap}
+.em .sn{font-weight:800}
+@media(max-width:600px){.sr{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<details>
+  <summary>Tipps</summary>
+  <ul>
+    <li>Rechne alle Größen in dieselbe Einheit um: 1 m = 10 dm = 100 cm.</li>
+    <li>„Mittelgroß“ heißt: Ordne alle Bäume der Größe nach. Bei 7 Bäumen steht der 4. genau in der Mitte – 3 sind kleiner, 3 sind größer.</li>
+    <li>Gewichte vergleichen: 1 kg = 1 000 g und 1 g = 1 000 mg. Ein großer Baum ist schwerer als ein kleiner.</li>
+  </ul>
+</details>
+<details>
+  <summary>Lösung für Lehrkräfte</summary>
+  <div id="sol"></div>
+</details>
+<footer>Bei „Schilder neu mischen“ werden die Gewichte zufällig in mg, g oder kg angegeben.</footer>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',S=1.45,G=470,SY={size:514,weight:553};
+const $=id=>document.getElementById(id);
+const svg=$('scene');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const TREES=[
+ {sp:'Nordmanntanne',cm:240,g:21000},
+ {sp:'Rotfichte',cm:40,g:1200,pot:1},
+ {sp:'Kiefer',cm:100,g:4000},
+ {sp:'Rotfichte',cm:200,g:14000},
+ {sp:'Blaufichte',cm:120,g:6500,emil:1},
+ {sp:'Blaufichte',cm:60,g:2500,pot:1},
+ {sp:'Nordmanntanne',cm:150,g:9500}];
+const SIZE={40:'40 cm',60:'6 dm',100:'1 m',120:'1,20 m',150:'1,50 m',200:'2 m',240:'2,40 m'};
+const STY={Nordmanntanne:{c:'#1f5a3a',d:'#0f3520',w:.66,dr:7},Blaufichte:{c:'#7aa6b5',d:'#4a7585',w:.6,dr:-1},Rotfichte:{c:'#3f7d3a',d:'#24541f',w:.58,dr:11},Kiefer:{c:'#5e8f4b',d:'#3c6630',w:.74}};
+const X=i=>85+i*130;
+
+/* Kulisse */
+const fl=$('fl');for(let i=0;i<70;i++)el('circle',{cx:(Math.random()*1200).toFixed(0),cy:(Math.random()*390).toFixed(0),r:(1+Math.random()*1.8).toFixed(1),fill:'#fff',opacity:(.35+Math.random()*.5).toFixed(2)},fl);
+const fo=$('fo');for(let x=-10;x<1210;x+=19){const h=18+Math.random()*24,b=412;el('path',{d:`M${x},${b-h}L${x+11},${b}L${x-11},${b}Z`,fill:'#1d365c'},fo)}
+const lt=$('lights'),cols=['#ff5a5a','#fff3c4','#6fd18f','#7fc4ff'];
+for(let k=0,t=.03;t<.98;t+=.04,k++){const u=1-t,x=u*u*20+2*u*t*600+t*t*1180,y=u*u*72+2*u*t*160+t*t*72+7,c=cols[k%4];
+ el('circle',{cx:x,cy:y,r:11,fill:c,opacity:.22},lt);el('ellipse',{cx:x,cy:y,rx:4.5,ry:6,fill:c},lt)}
+const fe=$('fe');el('rect',{x:0,y:416,width:930,height:6,fill:'#6e4f33'},fe);el('rect',{x:0,y:440,width:930,height:6,fill:'#6e4f33'},fe);
+for(let x=10;x<930;x+=70)el('rect',{x,y:404,width:8,height:66,rx:2,fill:'#5f432b'},fe);
+const tk=$('tk');for(let v=0;v<=25;v+=5){const a=(-130+v/25*260-90)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ el('line',{x1:1000+c*33,y1:352+s*33,x2:1000+c*40,y2:352+s*40,stroke:'#1b2a41','stroke-width':2},tk);
+ const t=el('text',{x:1000+c*25,y:352+s*25+3,'text-anchor':'middle',style:'font:700 8px Nunito,sans-serif',fill:'#4a5b75'},tk);t.textContent=v}
+
+/* Bäume */
+function tree(t,cx,gy,p){
+ const H=t.cm*S,top=gy-H,g=el('g',{},p);
+ el('ellipse',{cx,cy:gy+1,rx:Math.max(18,H*.24),ry:5,fill:'#c4d4e6'},g);
+ let base,ph=0;
+ if(t.pot){ph=Math.max(16,H*.28);base=gy-ph-3}
+ else{base=gy-Math.max(10,H*.07);el('rect',{x:cx-H*.12,y:gy-6,width:H*.24,height:6,rx:2,fill:'#8a6038'},g)}
+ const st=STY[t.sp],c=base-top,W=c*st.w;
+ if(t.sp==='Kiefer'){
+  el('rect',{x:cx-4,y:top+c*.2,width:8,height:gy-ph-top-c*.2,fill:'#a65a2c'},g);
+  const n=Math.max(4,Math.min(7,Math.round(c/22)));
+  for(let k=0;k<n;k++){const y=top+c*(k+.5)/n,w=W*(k+1)/n,m=Math.min(3,Math.ceil((k+1)/2)),ry=c/n*.5;
+   for(let j=0;j<m;j++){const x=cx-w/2+w*(j+.5)/m+(rnd()-.5)*5,rx=w/(2*m)+4;
+    el('ellipse',{cx:x,cy:y,rx,ry,fill:st.d},g);
+    el('ellipse',{cx:x-rx*.15,cy:y-ry*.25,rx:rx*.75,ry:ry*.6,fill:st.c},g);
+    el('path',{d:`M${x-rx*.5},${y-ry*.2}l-6,-5M${x+rx*.4},${y-ry*.1}l6,-5`,stroke:'#86b56a','stroke-width':1.5},g);
+    if(rnd()<.55)el('ellipse',{cx:x+rx*.15,cy:y-ry*.72,rx:rx*.38,ry:2.6,fill:'#fff'},g)}}
+ } else {
+  el('rect',{x:cx-3.5,y:base-6,width:7,height:gy-ph-base+6,fill:'#6b4426'},g);
+  const n=Math.max(3,Math.min(8,Math.round(c/30)));
+  for(let k=n-1;k>=0;k--){
+   const yb=top+c*(k+1)/n,yt=Math.max(top,top+c*(k-.9)/n),w=W*(k+1.3)/(n+.3),m=Math.max(2,Math.round(w/18));
+   let d=`M${cx},${yt}L${cx+w/2},${yb}`;
+   for(let j=1;j<=m;j++){const x2=cx+w/2-w*j/m,xm=x2+w/(2*m);d+=st.dr<0?`L${xm},${yb+5}L${x2},${yb}`:`Q${xm},${yb+st.dr} ${x2},${yb}`}
+   el('path',{d:d+'Z',fill:st.c},g);
+   el('path',{d:`M${cx},${yt}L${cx+w/2},${yb}L${cx+w*.08},${yb}Z`,fill:st.d,opacity:.5},g);
+   el('ellipse',{cx:cx-w*(.12+rnd()*.16),cy:yb-3,rx:w*.12,ry:2.6,fill:'#fff',opacity:.9},g);
+   if(k%2)el('ellipse',{cx:cx+w*(.12+rnd()*.14),cy:yb-4,rx:w*.09,ry:2.2,fill:'#fff',opacity:.85},g)}
+  el('path',{d:`M${cx},${top-7}L${cx+3},${top+4}L${cx-3},${top+4}Z`,fill:st.d},g);
+ }
+ if(t.pot){const tw=Math.max(26,H*.5),bw=tw*.72;
+  el('path',{d:`M${cx-tw/2},${gy-ph}L${cx+tw/2},${gy-ph}L${cx+bw/2},${gy}L${cx-bw/2},${gy}Z`,fill:'#b5552f'},g);
+  el('rect',{x:cx-tw/2-3,y:gy-ph-3,width:tw+6,height:7,rx:2,fill:'#cf6c3f'},g)}
+ return {g,top,base,W};
+}
+const LT=$('lt'),LS=$('ls'),LG=$('lg');
+TREES.forEach((t,i)=>{const cx=X(i),r=tree(t,cx,G,LT);
+ r.g.setAttribute('class','tree');r.g.setAttribute('data-i',i);r.g.setAttribute('tabindex',0);r.g.setAttribute('role','button');r.g.setAttribute('aria-label',t.sp+' Nummer '+(i+1)+' für Emil auswählen');
+ t.r=r;t.cx=cx;
+ el('rect',{x:cx-60,y:474,width:120,height:20,rx:4,fill:'#7a5434'},LS);
+ el('text',{x:cx,y:488.5,'text-anchor':'middle',class:'bt'},LS).textContent=t.sp;
+ for(const ty of ['size','weight']){const s=el('g',{class:'slot','data-t':ty,'data-i':i,tabindex:0,role:'button','aria-label':(ty==='size'?'Feld Größe':'Feld Gewicht')+' unter '+t.sp+' Nummer '+(i+1)},LS);
+  el('rect',{x:cx-63,y:SY[ty]-17,width:126,height:34,rx:7},s);
+  el('text',{x:cx,y:SY[ty]+5,'text-anchor':'middle'},s).textContent=ty==='size'?'Größe':'Gewicht'}
+});
+const DC=$('dc');tree({sp:'Blaufichte',cm:36,pot:1},1142,694,DC);tree({sp:'Nordmanntanne',cm:50,pot:1},1178,694,DC);
+
+/* Schilder */
+const cw=ch=>/\d/.test(ch)?.58:ch===' '?.2:(ch===' '||ch===',')?.27:ch==='m'?.92:.58;
+const tw=(s,fs)=>[...s].reduce((a,c)=>a+cw(c),0)*fs;
+const grp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const fmt=(g,u)=>u==='kg'?String(g/1000).replace('.',',')+' kg':u==='g'?grp(g)+' g':grp(g*1000)+' mg';
+const DEF={40:'mg',60:'g',100:'kg',120:'g',150:'mg',200:'kg',240:'g'};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let signs=[],occ,sel=null,drag=null;
+const done={1:0,2:0,3:0,4:0};
+
+function draw(s){
+ const fs=s.type==='size'?18:15.5,w=Math.max(78,tw(s.label,fs)+(s.type==='size'?26:30));
+ const g=el('g',{class:'sign '+s.type,tabindex:0,role:'button','data-k':s.k,'aria-label':(s.type==='size'?'Maßschild ':'Gewichtsschild ')+s.label.replace(/ /g,' ')},LG);
+ const inn=el('g',{class:'in'},g);
+ if(s.type==='size'){el('rect',{class:'bd',x:-w/2,y:-18,width:w,height:36,rx:5,fill:'#fff',stroke:'#c8283a','stroke-width':3},inn);
+  for(const x of [-w/2+7,w/2-7])el('circle',{cx:x,cy:-11,r:2,fill:'#8a96a6'},inn)}
+ else{el('path',{class:'bd',d:`M${-w/2+14},-17H${w/2-4}Q${w/2},-17 ${w/2},-13V13Q${w/2},17 ${w/2-4},17H${-w/2+14}L${-w/2},0Z`,fill:'#f2e0b8',stroke:'#a8844a','stroke-width':2},inn);
+  el('circle',{cx:-w/2+11,cy:0,r:3.2,fill:'#eef4fa',stroke:'#a8844a'},inn);
+  el('path',{d:`M${-w/2+9},0q-10,-4 -14,-12`,fill:'none',stroke:'#c42a3a','stroke-width':1.6},inn)}
+ el('text',{x:s.type==='size'?0:7,y:(fs*.36).toFixed(1),'text-anchor':'middle',class:'st','font-size':fs},inn).textContent=s.label;
+ const b=el('g',{class:'badge'},inn);el('circle',{cx:w/2-4,cy:-17,r:10},b);s.bt=el('text',{x:w/2-4,y:-12.5,'text-anchor':'middle'},b);
+ s.g=g;
+}
+const put=(s,p)=>s.g.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${(p.r||0).toFixed(1)})`);
+const slotPos=(s,i)=>({x:X(i),y:SY[s.type],r:0});
+const unmark=s=>s.g.classList.remove('ok','bad');
+const free=s=>{if(s.slot>=0)occ[s.type][s.slot]=null};
+function place(s,i){
+ const prev=s.slot,o=occ[s.type][i];
+ if(o===s){put(s,slotPos(s,i));return}
+ free(s);
+ if(o){if(prev>=0){occ[o.type][prev]=o;o.slot=prev;put(o,slotPos(o,prev))}else{o.slot=-1;put(o,o.home)}unmark(o)}
+ occ[s.type][i]=s;s.slot=i;put(s,slotPos(s,i));unmark(s);LG.appendChild(s.g);
+}
+function drop(s,p){free(s);s.slot=-1;s.home={x:Math.min(1180,Math.max(40,p.x)),y:Math.min(682,Math.max(596,p.y)),r:(Math.random()-.5)*14};put(s,s.home);unmark(s)}
+const restore=s=>put(s,s.slot>=0?slotPos(s,s.slot):s.home);
+const hint=t=>{$('hint').textContent=t};
+function select(s){if(sel)sel.g.classList.remove('sel');sel=s;
+ if(s){s.g.classList.add('sel');svg.dataset.sel=s.type;hint(`Jetzt ein Feld „${s.type==='size'?'Größe':'Gewicht'}“ unter einem Baum antippen.`)}
+ else delete svg.dataset.sel}
+function tap(s){
+ if(sel&&sel!==s&&s.slot>=0&&sel.type===s.type){place(sel,s.slot);select(null);return}
+ select(sel===s?null:s)}
+function slotTap(sl){const i=+sl.dataset.i,t=sl.dataset.t;
+ if(sel&&sel.type===t){place(sel,i);select(null);hint('Weiter so! Nächstes Schild aussuchen.')}
+ else if(sel)hint(sel.type==='size'?'Ein Maßschild gehört in ein Feld „Größe“.':'Ein Gewichtsanhänger gehört in ein Feld „Gewicht“.');
+ else hint('Tippe zuerst ein Schild im Schnee an.')}
+
+function build(rand){
+ LG.textContent='';signs=[];sel=null;delete svg.dataset.sel;occ={size:Array(7).fill(null),weight:Array(7).fill(null)};
+ const us=rand?shuffle(['mg','mg','g','g','g','kg','kg']):null;
+ [...TREES].sort((a,b)=>a.cm-b.cm).forEach((t,k)=>{signs.push({type:'size',label:SIZE[t.cm],val:t.cm});signs.push({type:'weight',label:fmt(t.g,rand?us[k]:DEF[t.cm]),val:t.g})});
+ const cells=shuffle([...Array(14).keys()]);
+ signs.forEach((s,k)=>{const c=cells[k],col=c%7,row=c/7|0;
+  s.k=k;s.slot=-1;s.home={x:X(col)+(Math.random()-.5)*14,y:(row?664:612)+(Math.random()-.5)*8,r:(Math.random()-.5)*18};
+  draw(s);put(s,s.home)});
+}
+
+/* Ziehen und Tippen */
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.sign');if(!g)return;
+ const s=signs[+g.dataset.k];drag={s,p0:pt(e),moved:false};
+ try{g.setPointerCapture(e.pointerId)}catch(_){}
+ LG.appendChild(g);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);
+ if(!drag.moved&&Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>6){drag.moved=true;drag.s.g.classList.add('drag');select(null)}
+ if(drag.moved)put(drag.s,{x:p.x,y:p.y,r:0})});
+svg.addEventListener('pointerup',e=>{if(!drag)return;const {s,moved}=drag;drag=null;s.g.classList.remove('drag');
+ if(!moved){tap(s);return}
+ const p=pt(e);let hit=-1;for(let i=0;i<7;i++)if(Math.abs(p.x-X(i))<66&&Math.abs(p.y-SY[s.type])<30)hit=i;
+ if(hit>=0)place(s,hit);else if(p.y>580)drop(s,p);else restore(s)});
+svg.addEventListener('pointercancel',()=>{if(drag){drag.s.g.classList.remove('drag');restore(drag.s);drag=null}});
+svg.addEventListener('click',e=>{
+ if(e.target.closest('.sign'))return;
+ const sl=e.target.closest('.slot');if(sl){slotTap(sl);return}
+ const tr=e.target.closest('.tree');if(tr){pick(+tr.dataset.i);return}
+ if(sel&&sel.slot>=0&&pt(e).y>580)drop(sel,pt(e));
+ select(null)});
+svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target,c=g.classList;
+ if(c.contains('sign')){e.preventDefault();tap(signs[+g.dataset.k])}
+ else if(c.contains('slot')){e.preventDefault();slotTap(g)}
+ else if(c.contains('tree')){e.preventDefault();pick(+g.dataset.i)}});
+
+/* Prüfen */
+function prog(){const n=Object.values(done).filter(Boolean).length;$('pg').textContent=n+' von 4 gelöst';$('fin').hidden=n<4}
+function chip(n,ok){const c=$('k'+n);c.textContent=ok?'gelöst ✓':'offen';c.classList.toggle('done',!!ok);done[n]=ok?1:0;prog()}
+function out(n,txt,cls){const o=$('o'+n);o.textContent=txt;o.className='out'+(cls?' '+cls:'')}
+function check(type,n){
+ let r=0,f=0;
+ TREES.forEach((t,i)=>{const s=occ[type][i];if(!s)return;f++;const ok=s.val===(type==='size'?t.cm:t.g);unmark(s);s.g.classList.add(ok?'ok':'bad');s.bt.textContent=ok?'✓':'✗';if(ok)r++});
+ if(!f){out(n,'Lege zuerst Schilder unter die Bäume.','warn');return}
+ if(r===7)out(n,type==='size'?'Super! Alle 7 Maßschilder liegen beim richtigen Baum.':'Klasse! Jeder Baum hat sein Gewicht.','good');
+ else out(n,`${r} von 7 richtig`+(f<7?` (${7-f} ${7-f>1?'Felder':'Feld'} noch leer)`:'')+'. '+(type==='size'?'Tipp: Rechne alle Größen in cm um.':'Tipp: Rechne alle Gewichte in g um.'),'warn');
+ chip(n,r===7)}
+$('c1').onclick=()=>check('size',1);
+$('c3').onclick=()=>check('weight',3);
+function q2(){
+ const v=$('mid').value.trim().replace(/\s/g,'').replace(',','.').toLowerCase(),m=v.match(/^(\d+(?:\.\d+)?)(mm|cm|dm|m)?$/);
+ if(!m){out(2,'Schreib eine Zahl mit Einheit, z. B. 75 cm.','warn');return}
+ if(!m[2]){out(2,'Vergiss die Einheit nicht: m, dm oder cm.','warn');return}
+ const cm=parseFloat(m[1])*{mm:.1,cm:1,dm:10,m:100}[m[2]];
+ if(Math.abs(cm-120)<.01){out(2,'Richtig! Der mittlerste Baum ist 1,20 m = 12 dm = 120 cm groß. 3 Bäume sind kleiner, 3 sind größer.','good');chip(2,1)}
+ else{out(2,'Noch nicht. Ordne alle 7 Größen der Reihe nach – bei 7 Bäumen steht der 4. genau in der Mitte.','warn');chip(2,0)}}
+$('c2').onclick=q2;$('mid').addEventListener('keydown',e=>{if(e.key==='Enter')q2()});
+function pick(i){const t=TREES[i];
+ if(t.emil){
+  TREES.forEach(x=>x.r.g.classList.remove('pick'));t.r.g.classList.add('pick');
+  if(!t.net){const {top,base,W}=t.r;t.net=el('path',{class:'netov',d:`M${t.cx},${top-4}L${t.cx+W*.62},${base+3}L${t.cx-W*.62},${base+3}Z`,fill:'url(#net)'},t.r.g)}
+  $('needle').style.transform=`rotate(${-130+6.5/25*260}deg)`;$('wd').textContent='6,5 kg';
+  $('b1').textContent='Danke! Die nehme ich.';$('b2').textContent='Die ist perfekt für Oma!';
+  out(4,'Genau! Emil nimmt die Blaufichte mit 1,20 m. Sie wiegt 6,5 kg = 6 500 g = 6 500 000 mg.','good');chip(4,1)}
+ else if(t.sp==='Blaufichte')out(4,'Das ist zwar eine Blaufichte – aber ist sie auch mittelgroß?','warn');
+ else out(4,`Das ist eine ${t.sp}. Auf Emils Zettel ist aber eine Blaufichte gemalt.`,'warn')}
+$('mix').onclick=()=>{build(true);out(1,'');out(3,'');chip(1,0);chip(3,0);hint('Neue Schilder liegen im Schnee. Die Gewichte haben jetzt andere Einheiten.')};
+
+/* Lösung */
+$('sol').innerHTML=[...TREES].sort((a,b)=>a.cm-b.cm).map(t=>`<div class="sr${t.emil?' em':''}"><span class="sn">${t.sp}${t.pot?' im Topf':''}${t.emil?' – Emils Baum':''}</span><span class="bar"><i style="width:${(t.cm/2.4).toFixed(1)}%"></i><b>${SIZE[t.cm]} = ${t.cm} cm</b></span><span>${fmt(t.g,'kg')} = ${grp(t.g).replace(/ /g,' ')} g</span></div>`).join('');
+
+build(false);
+}
+</script>
+</body>
+</html>

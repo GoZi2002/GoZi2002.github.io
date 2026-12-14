@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wichtelkindergarten</title>
+<meta name="claude:search" content="Interaktive Raumvorstellungs-Station für die Unterstufe: Im Wichtelkindergarten machen Oswald, Ragna und Hubertine ein Selfie mit dem Smartphone eines Betreuers; man sieht sie von hinten. Welches von vier Selfies nimmt die Kamera wirklich auf? Mit Rückmeldung zu jeder Antwort, Tipps und einer Draufsicht, in der man ein Auge um die Gruppe schiebt. Perspektive, Spiegelbild, links und rechts, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:820px;height:auto}
+.tg{font:800 20px Nunito,sans-serif;fill:#1b2a41}
+.sb{font:800 15px Nunito,sans-serif;fill:#1b2a41}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Wichtelkindergarten</h1>
+    <p>Oswald, Ragna und Hubertine machen ein Selfie.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="Kindergartenraum von hinten gesehen: Ragna links, Oswald in der Mitte und Hubertine rechts. Oswald hält mit der rechten Hand ein Smartphone hoch. Links steht ein Betreuer, rechts verlässt der Fotograf mit Kamera und Stativ den Raum.">
+<defs>
+  <clipPath id="scr"><rect x="-27" y="-52" width="54" height="98" rx="5"/></clipPath>
+</defs>
+<rect width="1200" height="600" fill="#fbefc0"/>
+<rect y="500" width="1200" height="100" fill="#8cc0de"/>
+<path d="M0,500H1200" stroke="#6fa6c7" stroke-width="6"/>
+<!-- Girlande -->
+<path d="M0,40 Q300,96 600,46 T1200,52" fill="none" stroke="#a0805a" stroke-width="2"/>
+<g id="gar"></g>
+<!-- Fenster -->
+<rect x="40" y="120" width="200" height="200" rx="6" fill="#fff"/>
+<rect x="52" y="132" width="176" height="176" fill="#a9c6e3"/>
+<path d="M52,268 Q110,246 170,262 T228,256 V308 H52Z" fill="#fff"/>
+<g id="wf"></g>
+<path d="M140,132V308M52,220H228" stroke="#fff" stroke-width="8"/>
+<!-- Kinderbilder -->
+<g transform="rotate(-4 300 200)"><rect x="262" y="150" width="84" height="66" fill="#fff" stroke="#e0d3a8"/><circle cx="286" cy="172" r="10" fill="#f6c343"/><path d="M272,206 l20,-22 l14,14 l12,-10 l18,18Z" fill="#6aa84f"/></g>
+<g transform="rotate(5 300 300)"><rect x="266" y="250" width="70" height="84" fill="#fff" stroke="#e0d3a8"/><path d="M301,262 l20,44 h-40Z" fill="#2f7d4f"/><rect x="297" y="306" width="8" height="12" fill="#8a5a36"/><circle cx="301" cy="260" r="5" fill="#f6c343"/></g>
+<circle cx="304" cy="148" r="4" fill="#d42c3c"/><circle cx="300" cy="248" r="4" fill="#3c7fc4"/>
+<!-- Tür mit Fotograf -->
+<rect x="1000" y="110" width="170" height="392" fill="#e9dcae"/>
+<path d="M1000,110 L1060,128 L1060,522 L1000,502Z" fill="#c98a4a" stroke="#8a5a36" stroke-width="3"/>
+<circle cx="1048" cy="330" r="6" fill="#f6c343"/>
+<rect x="1010" y="150" width="40" height="64" rx="3" fill="#fff" transform="skewY(17) translate(0,-306)"/>
+<text x="1030" y="178" text-anchor="middle" transform="skewY(17) translate(0,-306)" style="font:800 11px Nunito,sans-serif" fill="#d42c3c">Foto-</text>
+<text x="1030" y="194" text-anchor="middle" transform="skewY(17) translate(0,-306)" style="font:800 11px Nunito,sans-serif" fill="#d42c3c">tag!</text>
+<g id="pho"></g>
+<!-- Betreuer -->
+<g id="bet"></g>
+<g id="kids"></g>
+<!-- Sprechblasen -->
+<g>
+  <rect x="890" y="70" width="198" height="52" rx="14" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+  <path d="M1056,121 L1080,150 L1074,121" fill="#fff" stroke="#1b2a41" stroke-width="2"/><path d="M1057,119 H1073" stroke="#fff" stroke-width="4"/>
+  <text x="989" y="92" text-anchor="middle" class="sb">Tschüss! Leider ist</text><text x="989" y="111" text-anchor="middle" class="sb">die Fotozeit vorbei.</text>
+  <rect x="18" y="262" width="212" height="52" rx="14" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+  <path d="M150,313 L160,338 L172,313" fill="#fff" stroke="#1b2a41" stroke-width="2"/><path d="M151,311 H171" stroke="#fff" stroke-width="4"/>
+  <text x="124" y="284" text-anchor="middle" class="sb">Hier, nehmt mein</text><text x="124" y="303" text-anchor="middle" class="sb">Handy für ein Selfie!</text>
+</g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:34px 0 8px;align-items:center}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.q{background:var(--night);color:#fff;border-radius:18px;padding:20px 22px}
+.q h3{font-size:clamp(22px,2.6vw,28px)}
+.q p{margin:10px 0 0;color:#c9d8ec;font-size:16px}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:20px 0 6px}
+.sel{position:relative;display:block;width:100%;padding:10px;border-radius:24px;background:#1b2a41;border:4px solid transparent;min-height:0;text-align:left}
+.sel svg{display:block;width:100%;height:auto;border-radius:14px}
+.sel .bd{position:absolute;top:2px;left:2px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font:800 24px/44px 'Baloo 2',sans-serif;text-align:center}
+.sel[aria-pressed=true]{border-color:#7fc4ff}
+.sel.ok{border-color:#2fbf6b}.sel.no{border-color:var(--red);opacity:.75}
+.fb{min-height:1.5em;font-weight:800;font-size:18px;margin:10px 0 0}
+.fb.good{color:var(--ok)}.fb.warn{color:var(--warn)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;vertical-align:middle;margin-left:6px}
+.chip.done{background:#1d8a4c}
+</style>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h2>Das Selfie</h2>
+    <p>Im Wichtelkindergarten war heute der Fotograf. Oswald, Ragna und Hubertine wollten sich zu dritt fotografieren lassen – aber sie kamen zu spät.</p>
+    <p>Damit sie nicht so enttäuscht sind, dürfen sie mit dem Smartphone eines Betreuers ein Foto machen. Oswald hält das Handy hoch, und alle lächeln in die Kamera.</p>
+  </div>
+  <div class="q">
+    <h3>Welches der vier Selfies nimmt Oswalds Smartphone-Kamera in dieser Situation wirklich auf? <span class="chip" id="k">offen</span></h3>
+    <p>Tippe auf ein Foto.</p>
+  </div>
+</section>
+<section>
+  <div class="pick" id="pick"></div>
+  <p class="fb" id="fb" aria-live="polite"></p>
+</section>
+
+<style>
+.tips{padding:18px 0 40px}
+.tips h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px;max-width:75ch}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+.lab svg{display:block;width:100%;height:auto;touch-action:none}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.ends{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--mut)}
+.seen{background:var(--bg);border-radius:14px;padding:12px;margin-top:10px}
+.seen b{display:block;font-size:15px;color:var(--mut);margin-bottom:6px}
+#strip{display:block;width:100%;height:auto}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tips">
+  <h2>Tipps</h2>
+  <details><summary>Tipp 1</summary><p>Wer „sieht“ die drei beim Fotografieren? Die Kamera ist vorne am Handy und schaut die drei von vorne an – so wie jemand, der ihnen gegenübersteht. Wir sehen die drei im Bild aber von hinten.</p></details>
+  <details><summary>Tipp 2</summary><p>Mit welcher Hand hält Oswald das Handy? Wenn dir jemand gegenübersteht und die rechte Hand hebt – auf welcher Seite siehst du diese Hand? Probiert es zu zweit aus!</p></details>
+  <details><summary>Tipp 3: Auf dem Handybildschirm</summary><p>Auf dem Bildschirm sieht man beim Selfie meistens ein Spiegelbild – so wie in einem Spiegel. Die Kamera selbst nimmt aber auf, was sie wirklich vor sich sieht.</p></details>
+  <details><summary>Tipp 4: Perspektive ausprobieren</summary>
+    <p>Von oben gesehen: Schieb das Auge um die drei herum bis nach vorne zur Handykamera. Darunter siehst du, in welcher Reihenfolge das Auge die drei sieht.</p>
+    <div class="lab">
+      <svg id="top" viewBox="0 0 360 300" aria-label="Draufsicht auf die drei Wichtel mit verschiebbarem Auge"></svg>
+      <div>
+        <input type="range" id="ang" min="0" max="180" value="0" step="1" aria-label="Blickrichtung: von hinten bis von vorne">
+        <div class="ends"><span>von hinten</span><span>von vorne (Kamera)</span></div>
+        <div class="seen"><b id="sl">Das Auge sieht von links nach rechts:</b><svg id="strip" viewBox="0 0 360 110"></svg></div>
+      </div>
+    </div>
+  </details>
+  <details><summary>Lösung für Lehrkräfte</summary>
+    <p><strong>Richtig ist C.</strong> Die Kamera schaut die drei von vorne an. Dadurch sind links und rechts gegenüber unserer Ansicht von hinten vertauscht: Hubertine (dunkelrote Mütze) ist links, Ragna (grüne Mütze mit rotem Band) rechts. Oswald hält das Handy mit der rechten Hand – von vorne gesehen ragt dieser Arm auf der linken Bildseite ins Foto.</p>
+    <p>A ist das Spiegelbild, wie es die Vorschau auf dem Bildschirm zeigt. Bei B stimmt nur der Arm, bei D nur die Reihenfolge.</p>
+  </details>
+</section>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const SK='#f3cfae',SK2='#e8b893';
+const K={
+ R:{name:'Ragna',hat:'#3f8a3a',band:'#c0392b',top:'#6aa84f',hair:'#7a4a2a',long:1},
+ O:{name:'Oswald',hat:'#d9483b',top:'#e3a93b',vest:'#3e5a3a',hair:'#6b3f22'},
+ H:{name:'Hubertine',hat:'#8e2b3a',top:'#cfdc8f',hair:'#8a5530',curl:1}};
+
+/* ---------- Szene ---------- */
+const gar=$('gar'),SC=['#d42c3c','#f6c343','#3c7fc4','#6aa84f','#e36a8f'];
+for(let i=0;i<16;i++){const t=(i+.5)/16,x=t*1200,y=40+56*Math.sin(Math.PI*t)*(t<.5?1:.2)+ (t<.5?0:6);
+ const yy=i<8?40+Math.sin(Math.PI*t*2)*28+t*10:48+Math.sin(Math.PI*(t-.5)*2)*-8;
+ const s=el('g',{transform:`translate(${x},${yy+16}) rotate(${(i%3-1)*10})`},gar);
+ let d='';for(let k=0;k<10;k++){const r=k%2?7:16,a=k*Math.PI/5-Math.PI/2;d+=(k?'L':'M')+(r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1)}
+ el('path',{d:d+'Z',fill:SC[i%5]},s)}
+const wf=$('wf');for(let i=0;i<22;i++)el('circle',{cx:56+Math.random()*168,cy:136+Math.random()*120,r:1.5+Math.random()*1.6,fill:'#fff'},wf);
+
+/* Betreuer */
+(()=>{const g=$('bet'),x=170;
+ el('rect',{x:x-26,y:520,width:18,height:80,fill:'#3b3550'},g);el('rect',{x:x+8,y:520,width:18,height:80,fill:'#3b3550'},g);
+ el('path',{d:`M${x-46},${470} Q${x},${452} ${x+46},${470} L${x+56},560 H${x-56}Z`,fill:'#3c7fc4'},g);
+ el('path',{d:`M${x-26},${480} L${x+26},${480} L${x+30},560 H${x-30}Z`,fill:'#f6c343'},g);
+ el('path',{d:`M${x+40},478 Q${x+70},500 ${x+50},526`,fill:'none',stroke:'#3c7fc4','stroke-width':15,'stroke-linecap':'round'},g);
+ el('path',{d:`M${x-40},478 Q${x-66},500 ${x-50},526`,fill:'none',stroke:'#3c7fc4','stroke-width':15,'stroke-linecap':'round'},g);
+ el('circle',{cx:x+50,cy:528,r:8,fill:SK},g);el('circle',{cx:x-50,cy:528,r:8,fill:SK},g);
+ el('circle',{cx:x,cy:440,r:30,fill:SK},g);
+ el('path',{d:`M${x-26},${444} Q${x-24},${490} ${x},${494} Q${x+24},${490} ${x+26},${444} Q${x},${462} ${x-26},${444}Z`,fill:'#b7a99a'},g);
+ el('circle',{cx:x-10,cy:434,r:2.6,fill:'#1b2a41'},g);el('circle',{cx:x+10,cy:434,r:2.6,fill:'#1b2a41'},g);
+ el('circle',{cx:x,cy:444,r:5,fill:SK2},g);
+ el('path',{d:`M${x-32},${420} Q${x-20},${374} ${x+40},${346} Q${x+20},${380} ${x+32},${420}Z`,fill:'#2f7d4f'},g);
+ el('circle',{cx:x+42,cy:344,r:8,fill:'#fff'},g);el('rect',{x:x-34,y:414,width:68,height:12,rx:6,fill:'#fff'},g);
+})();
+
+/* Fotograf */
+(()=>{const g=$('pho'),x=1110;
+ el('rect',{x:x-20,y:520,width:16,height:80,fill:'#4a3a2a'},g);el('rect',{x:x+6,y:520,width:16,height:80,fill:'#4a3a2a'},g);
+ el('path',{d:`M${x-42},${470} Q${x},${454} ${x+42},${470} L${x+50},560 H${x-50}Z`,fill:'#8a5a36'},g);
+ el('path',{d:`M${x+38},${476} L${x+90},${440} M${x+38},${476} L${x+78},${600} M${x+38},${476} L${x+104},${598}`,stroke:'#555f6d','stroke-width':5,'stroke-linecap':'round'},g);
+ el('path',{d:`M${x-36},${478} Q${x-70},${450} ${x-64},${404}`,fill:'none',stroke:'#8a5a36','stroke-width':14,'stroke-linecap':'round'},g);
+ el('circle',{cx:x-64,cy:400,r:8,fill:SK},g);
+ el('rect',{x:x-20,y:494,width:42,height:30,rx:5,fill:'#2a2f38'},g);el('circle',{cx:x+1,cy:509,r:10,fill:'#6f7b8a',stroke:'#14181f','stroke-width':3},g);
+ el('path',{d:`M${x-16},494 L${x-30},466 M${x+18},494 L${x+30},466`,stroke:'#2a2f38','stroke-width':3},g);
+ el('circle',{cx:x,cy:440,r:28,fill:SK},g);
+ el('circle',{cx:x-10,cy:436,r:2.6,fill:'#1b2a41'},g);el('circle',{cx:x+10,cy:436,r:2.6,fill:'#1b2a41'},g);
+ el('path',{d:`M${x-9},${450} Q${x},${458} ${x+9},${450}`,fill:'none',stroke:'#8a3b2b','stroke-width':2.4,'stroke-linecap':'round'},g);
+ el('path',{d:`M${x-30},${422} Q${x-26},${372} ${x+30},${352} Q${x+20},${386} ${x+30},${422}Z`,fill:'#5a4a8a'},g);
+ el('circle',{cx:x+32,cy:350,r:8,fill:'#fff'},g);el('rect',{x:x-32,y:416,width:64,height:12,rx:6,fill:'#fff'},g);
+})();
+
+/* Drei Kinder von hinten */
+function backKid(g,x,y,r,o,lab){
+ const w=r*2.05;
+ el('path',{d:`M${x-w*1.12},600 L${x-w*.98},${y+r*1.95} Q${x-w*.8},${y+r*1.4} ${x},${y+r*1.3} Q${x+w*.8},${y+r*1.4} ${x+w*.98},${y+r*1.95} L${x+w*1.12},600Z`,fill:o.top},g);
+ if(o.vest)el('path',{d:`M${x-w*.78},600 L${x-w*.62},${y+r*1.6} Q${x},${y+r*1.35} ${x+w*.62},${y+r*1.6} L${x+w*.78},600Z`,fill:o.vest},g);
+ for(const s of [-1,1])el('path',{d:`M${x+s*r*.85},${y+r*.05} L${x+s*r*1.55},${y-r*.35} L${x+s*r*.9},${y+r*.45}Z`,fill:SK2},g);
+ if(o.long)el('path',{d:`M${x-r*.98},${y} Q${x-r*1.25},${y+r*2.6} ${x-r*.7},${y+r*3.9} Q${x},${y+r*4.2} ${x+r*.7},${y+r*3.9} Q${x+r*1.25},${y+r*2.6} ${x+r*.98},${y}Z`,fill:o.hair},g);
+ el('circle',{cx:x,cy:y,r,fill:o.hair},g);
+ if(o.long)for(const s of [-.5,-.15,.2,.55])el('path',{d:`M${x+s*r},${y+r*.4} q${s*12},${r*1.6} ${s*6},${r*3.2}`,fill:'none',stroke:'#5e381f','stroke-width':3},g);
+ if(o.curl)for(const s of [-.7,-.25,.25,.7])el('circle',{cx:x+s*r,cy:y+r*.9,r:r*.26,fill:o.hair},g);
+ if(!o.long&&!o.curl)el('path',{d:`M${x-r*.7},${y+r*.75} q${r*.35},${r*.25} ${r*.7},0 q${r*.35},${r*.25} ${r*.7},0`,fill:'none',stroke:'#4e2d17','stroke-width':4},g);
+ el('path',{d:`M${x-r*1.05},${y-r*.15} Q${x-r*.9},${y-r*1.5} ${x+(o.tip||0)},${y-r*2.15} Q${x+r*.9},${y-r*1.35} ${x+r*1.05},${y-r*.15} Q${x},${y+r*.05} ${x-r*1.05},${y-r*.15}Z`,fill:o.hat},g);
+ if(o.band)el('path',{d:`M${x-r*1.04},${y-r*.22} Q${x},${y-r*.02} ${x+r*1.04},${y-r*.22} L${x+r*1.0},${y-r*.48} Q${x},${y-r*.3} ${x-r*1.0},${y-r*.48}Z`,fill:o.band},g);
+ el('circle',{cx:x+(o.tip||0),cy:y-r*2.18,r:r*.2,fill:o.band||'#fff'},g);
+ el('rect',{x:x-62,y:lab-20,width:124,height:34,rx:8,fill:'#fff',opacity:.95},g);
+ el('text',{x,y:lab+4,'text-anchor':'middle',class:'tg'},g).textContent=o.name;
+}
+const KG=$('kids');
+backKid(KG,455,355,54,{...K.R,tip:-40},540);
+backKid(KG,835,358,52,{...K.H,tip:44},548);
+/* Oswalds rechter Arm (Bildseite rechts) mit Handy */
+el('path',{d:'M720,474 C770,420 786,320 772,214',fill:'none',stroke:K.O.top,'stroke-width':46,'stroke-linecap':'round'},KG);
+el('path',{d:'M738,456 C774,410 786,330 776,250',fill:'none',stroke:'#c58a22','stroke-width':6,'stroke-linecap':'round',opacity:.6},KG);
+backKid(KG,640,345,62,{...K.O,tip:-20},556);
+const ph=el('g',{transform:'translate(770,150) rotate(-6)'},KG);
+el('rect',{x:-32,y:-58,width:64,height:112,rx:10,fill:'#1b2a41'},ph);
+const sc=el('g',{'clip-path':'url(#scr)'},ph);el('rect',{x:-27,y:-52,width:54,height:98,fill:'#fbefc0'},sc);
+[[-14,K.R],[0,K.O],[14,K.H]].forEach(([dx,o])=>{el('path',{d:`M${dx-9},46 Q${dx},20 ${dx+9},46Z`,fill:o.top},sc);el('circle',{cx:dx,cy:12,r:7,fill:SK},sc);el('path',{d:`M${dx-8},9 L${dx},-6 L${dx+8},9Z`,fill:o.hat},sc)});
+el('rect',{x:-27,y:-52,width:54,height:98,fill:'#fff',opacity:.22},sc);
+el('circle',{cx:0,cy:-50,r:2.4,fill:'#3a4a60'},ph);
+el('circle',{cx:776,cy:210,r:15,fill:SK},KG);el('path',{d:'M762,196 q6,-14 20,-10',fill:'none',stroke:SK,'stroke-width':10,'stroke-linecap':'round'},KG);
+
+/* ---------- Selfies ---------- */
+function frontKid(g,x,y,r,o,big){
+ const w=r*2.1;
+ if(o.long)el('path',{d:`M${x-r*1.05},${y-r*.1} Q${x-r*1.35},${y+r*1.6} ${x-r*1.1},${y+r*2.4} L${x+r*1.1},${y+r*2.4} Q${x+r*1.35},${y+r*1.6} ${x+r*1.05},${y-r*.1}Z`,fill:o.hair},g);
+ el('path',{d:`M${x-w},230 L${x-w*.92},${y+r*1.8} Q${x-w*.7},${y+r*1.25} ${x},${y+r*1.2} Q${x+w*.7},${y+r*1.25} ${x+w*.92},${y+r*1.8} L${x+w},230Z`,fill:o.top},g);
+ if(o.vest){el('path',{d:`M${x-w*.62},230 L${x-w*.5},${y+r*1.4} L${x-w*.12},${y+r*1.3} L${x-w*.12},230Z M${x+w*.62},230 L${x+w*.5},${y+r*1.4} L${x+w*.12},${y+r*1.3} L${x+w*.12},230Z`,fill:o.vest},g)}
+ if(o.long)el('path',{d:`M${x-r*1.1},${y+r*.6} Q${x-r*1.2},${y+r*1.8} ${x-r*.75},${y+r*2.5} L${x-r*.45},${y+r*1.4}Z M${x+r*1.1},${y+r*.6} Q${x+r*1.2},${y+r*1.8} ${x+r*.75},${y+r*2.5} L${x+r*.45},${y+r*1.4}Z`,fill:o.hair},g);
+ for(const s of [-1,1])el('path',{d:`M${x+s*r*.85},${y+r*.05} L${x+s*r*1.55},${y-r*.38} L${x+s*r*.88},${y+r*.42}Z`,fill:SK2},g);
+ el('circle',{cx:x,cy:y,r,fill:SK},g);
+ if(o.curl)for(const s of [-1,1])el('circle',{cx:x+s*r*.92,cy:y+r*.35,r:r*.3,fill:o.hair},g);
+ el('path',{d:`M${x-r*.95},${y-r*.25} Q${x-r*.5},${y+r*.05} ${x-r*.1},${y-r*.35} Q${x+r*.4},${y+r*.05} ${x+r*.95},${y-r*.25} Q${x+r*.9},${y-r*.75} ${x},${y-r*.8} Q${x-r*.9},${y-r*.75} ${x-r*.95},${y-r*.25}Z`,fill:o.hair},g);
+ el('ellipse',{cx:x-r*.36,cy:y+r*.02,rx:r*.13,ry:r*.17,fill:'#fff'},g);el('ellipse',{cx:x+r*.36,cy:y+r*.02,rx:r*.13,ry:r*.17,fill:'#fff'},g);
+ el('circle',{cx:x-r*.34,cy:y+r*.05,r:r*.08,fill:'#1b2a41'},g);el('circle',{cx:x+r*.34,cy:y+r*.05,r:r*.08,fill:'#1b2a41'},g);
+ el('circle',{cx:x-r*.58,cy:y+r*.38,r:r*.15,fill:'#f39a9a',opacity:.7},g);el('circle',{cx:x+r*.58,cy:y+r*.38,r:r*.15,fill:'#f39a9a',opacity:.7},g);
+ el('ellipse',{cx:x,cy:y+r*.3,rx:r*.14,ry:r*.12,fill:SK2},g);
+ if(big){el('path',{d:`M${x-r*.5},${y+r*.48} Q${x},${y+r*1.02} ${x+r*.5},${y+r*.48}Z`,fill:'#8a3b2b'},g);el('path',{d:`M${x-r*.42},${y+r*.52} H${x+r*.42} Q${x+r*.38},${y+r*.64} ${x+r*.3},${y+r*.66} H${x-r*.3} Q${x-r*.38},${y+r*.64} ${x-r*.42},${y+r*.52}Z`,fill:'#fff'},g)}
+ else el('path',{d:`M${x-r*.3},${y+r*.52} Q${x},${y+r*.78} ${x+r*.3},${y+r*.52}`,fill:'none',stroke:'#8a3b2b','stroke-width':2.4,'stroke-linecap':'round'},g);
+ el('path',{d:`M${x-r*1.08},${y-r*.42} Q${x-r*.9},${y-r*1.6} ${x+(o.tip||0)},${y-r*2.2} Q${x+r*.9},${y-r*1.5} ${x+r*1.08},${y-r*.42} Q${x},${y-r*.62} ${x-r*1.08},${y-r*.42}Z`,fill:o.hat},g);
+ if(o.band)el('path',{d:`M${x-r*1.08},${y-r*.42} Q${x},${y-r*.62} ${x+r*1.08},${y-r*.42} L${x+r*1.02},${y-r*.7} Q${x},${y-r*.88} ${x-r*1.02},${y-r*.7}Z`,fill:o.band},g);
+ el('circle',{cx:x+(o.tip||0),cy:y-r*2.22,r:r*.2,fill:o.band||'#fff'},g);
+}
+function selfie(left,arm){
+ const s=el('svg',{viewBox:'0 0 300 220','aria-hidden':'true'});
+ el('rect',{width:300,height:220,fill:'#fbefc0'},s);
+ el('path',{d:'M0,26 Q150,60 300,22',fill:'none',stroke:'#a0805a','stroke-width':1.5},s);
+ [[40,36,'#d42c3c'],[110,46,'#3c7fc4'],[190,42,'#6aa84f'],[262,30,'#f6c343']].forEach(([x,y,c])=>el('circle',{cx:x,cy:y+6,r:7,fill:c},s));
+ const L=K[left],Rk=K[left==='R'?'H':'R'];
+ frontKid(s,62,104,27,{...L,tip:-18});
+ frontKid(s,238,104,27,{...Rk,tip:18});
+ frontKid(s,150,112,35,{...K.O,tip:12},1);
+ const a=el('g',arm==='R'?{transform:'translate(300,0) scale(-1,1)'}:{},s);
+ el('path',{d:'M124,166 C98,160 40,166 -10,172 L-10,232 L74,232 C98,212 118,194 136,186Z',fill:K.O.top,stroke:'#8a5a16','stroke-width':2},a);
+ el('path',{d:'M116,182 C84,180 40,188 -10,196',fill:'none',stroke:'#c58a22','stroke-width':4},a);
+ el('rect',{x:-10,y:168,width:26,height:66,fill:'#c58a22'},a);
+ return s}
+const OPTS=[
+ {k:'A',left:'R',arm:'R',fb:'Das ist ein Spiegelbild – so wie man es auf dem Handybildschirm oder in einem Spiegel sieht. Die Kamera schaut die drei aber von vorne an.'},
+ {k:'B',left:'R',arm:'L',fb:'Der Arm ist richtig – aber Ragna steht hier links. Von hinten gesehen ist sie links. Wo ist sie, wenn man die drei von vorne anschaut?'},
+ {k:'C',left:'H',arm:'L',ok:1,fb:'Richtig! Die Kamera sieht die drei von vorne. Dadurch sind links und rechts vertauscht: Hubertine ist links, Ragna rechts – und Oswalds rechter Arm mit dem Handy ragt links ins Bild.'},
+ {k:'D',left:'H',arm:'R',fb:'Die Reihenfolge stimmt! Aber schau auf den Arm: Oswald hält das Handy mit der rechten Hand. Von vorne gesehen ist seine rechte Hand auf der linken Bildseite.'}];
+const pick=$('pick');
+OPTS.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='sel';b.setAttribute('aria-pressed','false');
+ b.setAttribute('aria-label',`Selfie ${o.k}: links ${K[o.left].name}, rechts ${K[o.left==='R'?'H':'R'].name}, Oswalds Arm auf der ${o.arm==='L'?'linken':'rechten'} Bildseite`);
+ b.appendChild(selfie(o.left,o.arm));const bd=document.createElement('span');bd.className='bd';bd.textContent=o.k;b.appendChild(bd);
+ b.onclick=()=>{pick.querySelectorAll('.sel').forEach(x=>{x.setAttribute('aria-pressed','false');x.classList.remove('ok','no')});
+  b.setAttribute('aria-pressed','true');b.classList.add(o.ok?'ok':'no');
+  const f=$('fb');f.textContent=(o.ok?'':'Noch nicht. ')+o.fb;f.className='fb '+(o.ok?'good':'warn');
+  const c=$('k');if(o.ok){c.textContent='gelöst ✓';c.classList.add('done')}};
+ pick.appendChild(b)});
+
+/* ---------- Draufsicht ---------- */
+const T=$('top'),ST=$('strip'),cx=180,cy=150,RR=118;
+const P=[{id:'R',x:-52,y:0},{id:'O',x:0,y:-6},{id:'H',x:52,y:0}];
+el('circle',{cx,cy,r:RR,fill:'none',stroke:'#9fb1c6','stroke-width':2,'stroke-dasharray':'5 6'},T);
+const ph2=el('g',{transform:`translate(${cx+16},${cy-RR+44})`},T);
+el('rect',{x:-11,y:-18,width:22,height:36,rx:4,fill:'#1b2a41'},ph2);el('circle',{cx:0,cy:12,r:3,fill:'#7fc4ff'},ph2);
+el('text',{x:cx+34,y:cy-RR+40,style:'font:800 12px Nunito,sans-serif',fill:'#4a5b75'},T).textContent='Handykamera';
+el('path',{d:`M${cx+28},${cy+12} Q${cx+36},${cy-40} ${cx+18},${cy-RR+64}`,fill:'none',stroke:K.O.top,'stroke-width':8,'stroke-linecap':'round'},T);
+P.forEach(p=>{const o=K[p.id];el('circle',{cx:cx+p.x,cy:cy+p.y,r:22,fill:o.hat,stroke:'#fff','stroke-width':3},T);
+ el('text',{x:cx+p.x,y:cy+p.y+42,'text-anchor':'middle',style:'font:800 12px Nunito,sans-serif',fill:'currentColor'},T).textContent=o.name});
+el('text',{x:cx,y:cy-32,'text-anchor':'middle',style:'font:700 11px Nunito,sans-serif',fill:'#4a5b75'},T).textContent='↑ Gesichter schauen nach oben';
+const eye=el('g',{},T);
+el('ellipse',{cx:0,cy:0,rx:18,ry:11,fill:'#fff',stroke:'#1b2a41','stroke-width':2.5},eye);el('circle',{cx:0,cy:0,r:6,fill:'#3c7fc4'},eye);el('circle',{cx:0,cy:0,r:2.5,fill:'#1b2a41'},eye);
+function draw(){
+ const a=+$('ang').value*Math.PI/180,ex=cx+RR*Math.sin(a),ey=cy+RR*Math.cos(a);
+ eye.setAttribute('transform',`translate(${ex.toFixed(1)},${ey.toFixed(1)})`);
+ const dx=cx-ex,dy=cy-ey,l=Math.hypot(dx,dy),rx=-dy/l,ry=dx/l;
+ const items=P.map(p=>({id:p.id,u:(cx+p.x-ex)*rx+(cy+p.y-ey)*ry}));
+ const hand={u:(cx+28-ex)*rx+(cy+12-ey)*ry};
+ ST.textContent='';
+ const us=items.map(i=>i.u),mn=Math.min(...us,hand.u),mx=Math.max(...us,hand.u),sp=Math.max(mx-mn,1);
+ const X=u=>40+(u-mn)/sp*280;
+ items.sort((a,b)=>a.u-b.u).forEach(i=>{const o=K[i.id],x=X(i.u);
+  el('path',{d:`M${x-12},62 L${x},28 L${x+12},62Z`,fill:o.hat},ST);el('circle',{cx:x,cy:70,r:11,fill:SK},ST);
+  el('text',{x,y:100,'text-anchor':'middle',style:'font:800 13px Nunito,sans-serif',fill:'currentColor'},ST).textContent=o.name});
+ const hx=X(hand.u);el('text',{x:hx,y:18,'text-anchor':'middle',style:'font:800 11px Nunito,sans-serif',fill:'#d42c3c'},ST).textContent='Arm';
+ el('path',{d:`M${hx},22 V30`,stroke:'#d42c3c','stroke-width':2},ST);
+ const deg=+$('ang').value;$('sl').textContent=deg<20?'Von hinten sieht man von links nach rechts:':deg>160?'Die Kamera sieht von links nach rechts:':'Das Auge sieht von links nach rechts:'}
+$('ang').addEventListener('input',draw);draw();
+}
+</script>
+</body>
+</html>
