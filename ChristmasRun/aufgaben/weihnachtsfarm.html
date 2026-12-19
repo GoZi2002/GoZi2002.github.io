@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsfarm</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zum Hühner-und-Kühe-Rätsel: Auf der verschneiten Weihnachtsfarm zählt Bauer Bernd 86 Tiere und 236 Beine, Wichtel Jojo überlegt mit ihm. Zuerst rechnen die Kinder aus, wie viele Beine es wären, wenn alle Tiere Hühner oder alle Kühe wären. Danach finden sie mit Schiebereglern, Rechenhilfe, Hof-Ansicht und Hinweiskarte heraus, wie viele Hühner und Kühe es sind. Probieren, Gleichungssystem ohne Variablen, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffaf0,#1c2a40);--rule:light-dark(#8e1a20,#ff9aa4);--tool:light-dark(#f6f9fc,#101d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+.scene{display:block;width:100%;min-width:860px;height:auto;border-radius:16px}
+/* Hervorhebungen */
+b,strong{font-weight:900}
+.c{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:4px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.rule{color:var(--rule);font-weight:800}
+/* Situation */
+.intro{padding-top:28px;padding-bottom:8px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p,.story p{font-size:18px;margin:0 0 10px;max-width:80ch}
+.intro ul{margin:0 0 10px;padding-left:1.2em;max-width:80ch;font-size:18px}.intro li{margin:4px 0}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.chip.done{background:#1d8a4c;color:#fff}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;max-width:80ch}
+/* Dialog */
+.dlg{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-width:80ch}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say.r{flex-direction:row-reverse}
+.say .av{flex:none;width:58px;text-align:center;font:800 12px/1.1 Nunito,sans-serif;color:var(--mut)}
+.say .av svg{width:58px;height:58px;display:block;background:var(--card);border-radius:50%;border:2px solid var(--line)}
+.say .bub{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:9px 14px;font-size:17px;position:relative}
+.say .bub.think{border-style:dashed;font-style:italic}
+.say .bub em.n{font-style:normal;font-weight:900;color:var(--mut);display:block;font-size:13px}
+/* Aufgaben */
+.task{padding:24px 0 26px;border-top:2px solid var(--line)}
+.task>h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.task>h2 .pen{font-size:.9em}
+.task .tbody>p{margin:0 0 10px;max-width:80ch;font-size:18px}
+.task.locked>h2{color:var(--mut)}
+.task.locked .tbody{display:none}
+.task:not(.locked) .lockmsg{display:none}
+.lockmsg{background:var(--card);border-radius:16px;padding:18px;font-weight:800;color:var(--mut);text-align:center}
+.task.flash{animation:flashT 1.2s ease-out}
+@keyframes flashT{0%{background:light-dark(#fff3c4,#3a3210)}100%{background:transparent}}
+.tool{background:var(--tool);border:2px dashed light-dark(#9fb3c8,#3a5478);border-radius:20px;padding:12px 16px 16px;margin:12px 0}
+.tool>.th{font:800 18px 'Baloo 2',sans-serif;color:var(--mut);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.hinweis{background:light-dark(#fff6d8,#2e2810);border-left:6px solid #e8b33a;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700;max-width:80ch}
+.hinweis b{color:light-dark(#8a5a00,#ffd36a)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 260px}
+.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.out ul{margin:6px 0 0;padding-left:1.2em;font-weight:700;color:var(--ink)}
+.out ul li{margin:3px 0}
+.out .lvl{display:block;color:var(--rule);font-weight:900}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:center;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.8em}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.num[readonly]{border-style:dashed}
+details.tip{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0;max-width:900px}
+details.tip summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details.tip p{margin:6px 0 4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px;margin-top:6px}
+/* Lehrkräfte */
+.teacher{background:var(--card);border-radius:16px;padding:12px 20px;margin:30px 0 40px;border:2px solid var(--line)}
+.teacher>summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+.teacher .tlock{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.teacher .tlock input{font:800 18px Nunito,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink);width:10em}
+.teacher .tpanel{display:none;margin-top:12px}
+.teacher.ok .tpanel{display:block}.teacher.ok .tlock{display:none}
+.teacher .tbtns{display:flex;flex-wrap:wrap;gap:10px}
+.teacher details.sol{background:var(--bg);border-radius:12px;padding:10px 16px;margin:12px 0 0}
+.teacher details.sol summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer}
+.teacher details.sol p{margin:6px 0}
+.teacher .tnote{font-size:15px;color:var(--mut);font-weight:700;margin:10px 0 0;max-width:80ch}
+.skipbar{display:none;background:light-dark(#e8f0ff,#16264a);border:2px solid #3c7fc4;border-radius:16px;padding:12px 16px;margin:16px 0;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+.skipbar.show{display:flex}
+.skipbar button{background:#3c7fc4}
+</style>
+<style>
+:root{--hen:#e8a33a;--cow:#3b3b45}
+.animals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px}
+.animal{background:var(--bg);border-radius:14px;padding:10px;text-align:center;font-weight:800}
+.animal svg{width:150px;height:120px;display:block;margin:0 auto 4px}
+.qa{display:flex;flex-direction:column;gap:10px;margin-top:14px;font-size:18px}
+.qa label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.wt{border-collapse:collapse;margin-top:12px;background:var(--bg);border-radius:14px;overflow:hidden;min-width:min(100%,520px)}
+.wt th,.wt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:center}
+.wt th{font-size:15px;color:var(--mut)}
+.wt td:first-child{text-align:left;font-weight:800}
+#nl{width:100%;max-width:640px;height:auto;display:none;margin-top:12px}#nl.show{display:block}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.wg{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--bg);border-radius:18px;padding:16px 18px}
+.box h3{font-size:22px;margin-bottom:10px}
+.pick{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pick:last-of-type{border-bottom:0}
+.pick svg{width:72px;height:60px;grid-row:span 2}
+.pick label{font-weight:800;font-size:18px}
+.step{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step button{min-width:52px;padding:0 10px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.step button:disabled,.hint button:disabled{opacity:.35;cursor:not-allowed}
+.nneg{font-size:14px;color:var(--mut);font-weight:700;margin:6px 0 0}
+.step input[type=text]{width:3.4em;font:900 26px Nunito,sans-serif;text-align:center;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.pick input[type=range]{grid-column:2;width:100%;height:36px;accent-color:var(--red)}
+.calc{width:100%;border-collapse:collapse;font-size:17px}
+.calc td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.calc td:last-child{text-align:right;font-weight:900;font-size:20px;white-space:nowrap}
+.meter{margin:14px 0 4px}
+.meter b{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+.bar{position:relative;height:26px;background:var(--card);border-radius:8px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;transition:width .25s}
+.bar .goal{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+.diff{font-size:15px;font-weight:700;color:var(--mut);min-height:1.4em}
+.diff.hit{color:var(--ok)}
+.hints{margin-top:18px}
+.hint{display:none;background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0}
+.hint.show{display:block}
+.hint p{margin:0 0 8px;font-weight:700}
+.hint .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hint input{width:5em;font:800 20px Nunito,sans-serif;text-align:center;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint input.ok{border-color:#1d8a4c}.hint input.bad{border-color:var(--red)}
+.hint .m{font-weight:800}
+.hint .sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+#more{background:var(--night)}
+.icons{display:flex;flex-wrap:wrap;gap:4px;background:light-dark(#f3f7fb,#13233f);border-radius:18px;padding:14px;min-height:80px}
+.icons svg{width:34px;height:30px}
+.icons svg.c{width:44px;height:32px}
+.icons .none{color:var(--mut);font-weight:700;align-self:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Weihnachtsfarm</h1>
+    <p>Wer hat wie viele Beine?</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" class="scene" viewBox="0 0 1200 600" role="img" aria-label="Verschneite Weihnachtsfarm: ein rot geschmückter Stall mit Lichterkette, Kranz und Christbaum. Davor laufen viele Hühner und Kühe durch den Schnee. Bauer Bernd steht mit Klemmbrett da und überlegt: 86 Tiere, 236 Beine. Neben ihm steht der Wichtel Jojo und grübelt mit.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0de"/><stop offset="1" stop-color="#dbe9f6"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<path d="M0,300 Q220,236 460,280 T900,262 T1200,272 V420 H0Z" fill="#e8f0f8"/>
+<g id="trees"></g>
+<rect y="380" width="1200" height="220" fill="#f3f7fb"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="intro">
+  <h2>Bauer Bernd zählt <span class="chip" id="kAll">offen</span></h2>
+  <p>Auf der Weihnachtsfarm herrscht Weihnachtsbetrieb! Bauer Bernd muss seine Tiere zählen. Insgesamt leben <b>86 Tiere</b> auf dem Hof. Es gibt <b>nur Hühner und Kühe</b>.</p>
+  <p>Beim Füttern zählt Bernd alle Beine zusammen. Er kommt auf <b>236 Beine</b>.</p>
+  <div id="dlg1"></div>
+  <p class="q">Wie viele Hühner und wie viele Kühe leben auf der Weihnachtsfarm?</p>
+</section>
+
+<section class="task" id="t1">
+  <h2><span class="pen">✏️</span> Aufgabe 1: Was wäre, wenn …? <span class="chip" id="k1">offen</span></h2>
+  <div class="tbody">
+    <p>Bevor du ausprobierst, rechne vor wie Jojo: Wie viele <b>Beine</b> haben die Tiere – und wie viele Beine wären es, wenn <b>alle 86 Tiere Hühner</b> wären oder <b>alle 86 Tiere Kühe</b>?</p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Tiere genau anschauen</div>
+      <div class="animals">
+        <div class="animal"><svg viewBox="-30 -46 60 50" aria-hidden="true" data-a="hen"></svg>Huhn</div>
+        <div class="animal"><svg viewBox="-90 -102 150 106" aria-hidden="true" data-a="cow"></svg>Kuh</div>
+      </div>
+      <div class="qa">
+        <label>Ein Huhn hat <input class="num s" id="a1" inputmode="numeric" autocomplete="off" aria-label="Beine eines Huhns"> Beine.</label>
+        <label>Eine Kuh hat <input class="num s" id="a2" inputmode="numeric" autocomplete="off" aria-label="Beine einer Kuh"> Beine.</label>
+        <label><input class="num s" id="a3" inputmode="numeric" autocomplete="off" aria-label="Anzahl Hühner"> Hühner haben zusammen genauso viele Beine wie <b>1 Kuh</b>.</label>
+      </div>
+      <table class="wt">
+        <thead><tr><th></th><th>Anzahl Tiere</th><th>Anzahl Beine</th></tr></thead>
+        <tbody>
+          <tr><td>Nur Hühner</td><td><input class="num" id="hT" inputmode="numeric" autocomplete="off" aria-label="Nur Hühner: Anzahl Tiere"></td><td><input class="num" id="hB" inputmode="numeric" autocomplete="off" aria-label="Nur Hühner: Anzahl Beine"></td></tr>
+          <tr><td>Nur Kühe</td><td><input class="num" id="cT" inputmode="numeric" autocomplete="off" aria-label="Nur Kühe: Anzahl Tiere"></td><td><input class="num" id="cB" inputmode="numeric" autocomplete="off" aria-label="Nur Kühe: Anzahl Beine"></td></tr>
+        </tbody>
+      </table>
+      <svg id="nl" viewBox="0 0 640 124" role="img" aria-label="Zahlenstrahl: 172 Beine bei nur Hühnern, 344 Beine bei nur Kühen, 236 Beine liegen dazwischen."></svg>
+      <div class="row"><button type="button" id="chk1">Prüfen</button><div class="out" id="out1" aria-live="polite"></div></div>
+    </div>
+    <div class="tips">
+      <details class="tip" id="tip11"><summary>Tipp 1</summary><p>Schau dir die Tiere im Werkzeugkasten an und zähle ihre Beine. Wie viele Hühnerbeine braucht man für die Beine einer einzigen Kuh?</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Wenn alle Tiere Hühner wären, sind es immer noch <b>86 Tiere</b>. Jedes davon hat 2 Beine – rechne <b>86 · 2</b>. Bei den Kühen genauso mit 4 Beinen.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="task locked" id="t2">
+  <h2><span class="pen">✏️</span> Aufgabe 2: Probier es aus! <span class="chip" id="k">gesperrt</span></h2>
+  <div class="lockmsg">🔒 Rechne zuerst aus, was wäre, wenn alle Tiere Hühner oder alle Kühe wären.</div>
+  <div class="tbody">
+    <p>Finde heraus, wie viele <b>Hühner</b> und wie viele <b>Kühe</b> es wirklich sind. Stell die Zahlen ein und verbessere sie so lange, bis es genau <b>86 Tiere</b> und genau <b>236 Beine</b> sind.</p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Tiere einstellen</div>
+      <div class="wg">
+        <div class="box">
+          <h3>Wie viele Tiere wählst du?</h3>
+          <div class="pick">
+            <svg viewBox="-30 -46 60 50" aria-hidden="true" data-a="hen"></svg>
+            <label for="nh">Hühner</label>
+            <div class="step" style="grid-column:2">
+              <button type="button" data-t="h" data-d="-10">−10</button><button type="button" data-t="h" data-d="-1">−1</button>
+              <input type="text" id="nh" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="0" autocomplete="off">
+              <button type="button" data-t="h" data-d="1">+1</button><button type="button" data-t="h" data-d="10">+10</button>
+            </div>
+            <input type="range" id="rh" min="0" max="120" value="0" aria-label="Anzahl Hühner">
+          </div>
+          <div class="pick">
+            <svg viewBox="-90 -102 150 106" aria-hidden="true" data-a="cow"></svg>
+            <label for="nc">Kühe</label>
+            <div class="step" style="grid-column:2">
+              <button type="button" data-t="c" data-d="-10">−10</button><button type="button" data-t="c" data-d="-1">−1</button>
+              <input type="text" id="nc" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="0" autocomplete="off">
+              <button type="button" data-t="c" data-d="1">+1</button><button type="button" data-t="c" data-d="10">+10</button>
+            </div>
+            <input type="range" id="rc" min="0" max="120" value="0" aria-label="Anzahl Kühe">
+          </div>
+          <p class="nneg">Weniger als 0 Tiere gibt es nicht – darum geht es nicht unter 0.</p>
+          <div class="row"><button type="button" id="check">Prüfen</button></div>
+          <div class="out" id="res" aria-live="polite" style="margin-top:10px"></div>
+        </div>
+        <div class="box">
+          <h3>Rechenhilfe</h3>
+          <table class="calc">
+            <tr><td><span id="ch">0</span> Hühner · 2 Beine</td><td id="lh">0 Beine</td></tr>
+            <tr><td><span id="cc">0</span> Kühe · 4 Beine</td><td id="lc">0 Beine</td></tr>
+          </table>
+          <div class="meter"><b><span>Anzahl Tiere</span><span id="at">0</span></b><div class="bar"><i id="bt"></i><span class="goal" style="left:80%"></span></div><div class="diff" id="dt"></div></div>
+          <div class="meter"><b><span>Anzahl Beine</span><span id="ab">0</span></b><div class="bar"><i id="bb"></i><span class="goal" style="left:80%"></span></div><div class="diff" id="db"></div></div>
+        </div>
+      </div>
+      <h3 style="font-size:22px;margin:18px 0 4px">So sieht dein Hof aus</h3>
+      <p id="yl" style="margin:0 0 8px;color:var(--mut)">Jedes Symbol ist ein Tier, das du oben eingestellt hast.</p>
+      <div class="icons" id="icons" aria-live="polite"></div>
+    </div>
+    <div class="box hints" style="background:var(--card)">
+      <h3>Hilfekarte</h3>
+      <div class="hint" id="h1"><p>1. Starte mit dem Fall aus Aufgabe 1: Wenn alles Hühner wären, hätten 86 Tiere so viele Beine:</p>
+        <div class="row"><span class="m">86 · 2 =</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-a="172" aria-label="Beine, wenn alles Hühner wären"><span class="m">Beine</span><button type="button" class="sec" id="allhen">Ausprobieren: 86 Hühner einstellen</button></div></div>
+      <div class="hint" id="h2"><p>2. Wie viele Beine fehlen dann noch bis 236?</p>
+        <div class="row"><span class="m">236 − 172 =</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-a="64" aria-label="fehlende Beine"><span class="m">Beine</span></div></div>
+      <div class="hint" id="h3"><p>3. Jede Kuh hat 2 Beine mehr als ein Huhn. Wenn du ein Huhn gegen eine Kuh tauschst, kommen 2 Beine dazu. Wie oft musst du tauschen?</p>
+        <div class="row"><span class="m">64 : 2 =</span><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-a="32" aria-label="Anzahl Tausche"><span class="m">mal tauschen</span><button type="button" class="sec" id="swap">Ein Huhn gegen eine Kuh tauschen</button></div></div>
+      <button type="button" id="more">Hinweis 1 zeigen</button>
+    </div>
+    <div id="dlg2"></div>
+  </div>
+</section>
+
+<details class="teacher" id="teacher"><summary>🔐 Tools für Lehrkräfte</summary>
+  <div class="tlock"><label for="tCode">Code:</label><input id="tCode" type="password" autocomplete="off" aria-label="Code für Lehrkräfte"><button type="button" id="tOk">Bestätigen</button><span id="tMsg" style="font-weight:800;color:var(--warn)"></span></div>
+  <div class="tpanel">
+    <div class="tbtns">
+      <button type="button" id="tSol">Lösung anzeigen</button>
+      <button type="button" class="sec" id="tSkip">Schülerinnen dürfen überspringen</button>
+      <button type="button" class="sec" id="tAll">Alle Aufgaben aufklappen (Vorschau)</button>
+    </div>
+    <details class="sol" style="display:none"><summary>Lösung für Lehrkräfte</summary>
+<p><strong>Aufgabe 1:</strong> Ein Huhn hat 2 Beine, eine Kuh 4 Beine; <strong>2 Hühner</strong> haben so viele Beine wie 1 Kuh. Nur Hühner: 86 Tiere, 86 · 2 = <strong>172 Beine</strong>. Nur Kühe: 86 Tiere, 86 · 4 = <strong>344 Beine</strong>. 236 liegt dazwischen, also gibt es beide Tierarten.</p>
+    <p><strong>Aufgabe 2: 54 Hühner und 32 Kühe.</strong> Wären alle 86 Tiere Hühner, hätten sie 172 Beine. Bis 236 fehlen 64 Beine. Jede Kuh bringt 2 Beine mehr als ein Huhn, also braucht man 64 : 2 = 32 Kühe. Dann bleiben 86 − 32 = 54 Hühner.</p>
+    <p>Probe: 54 · 2 + 32 · 4 = 108 + 128 = 236 Beine und 54 + 32 = 86 Tiere.</p>
+    </details>
+    <p class="tnote">„Überspringen“ blendet für die Kinder oben einen Knopf ein. Wird er gedrückt, meldet die Station dem Spiel, dass übersprungen wurde – die Spur geht dann ohne diese Spezialaufgabe weiter.</p>
+  </div>
+</details>
+
+</main>
+<script>
+/* ---------- gemeinsame Bausteine aller Stationen ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,style,fill,anchor='middle')=>{const t=el('text',{x,y,'text-anchor':anchor,style,fill},p);t.textContent=s;return t};
+const star=(cx,cy,R,r,n=5)=>{let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.s?` scale(${o.s})`:''}${o.flip?' scale(-1,1)':''}`},p);
+ if(!o.noLegs){el('rect',{x:-12,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g)}
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ if(o.apron){el('rect',{x:-15,y:-60,width:30,height:32,rx:4,fill:o.apron},g)}
+ else{el('path',{d:'M-24,-34 H24',stroke:'#00000033','stroke-width':4},g)}
+ el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+ for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+ if(o.braids)for(const s of [-1,1]){el('path',{d:`M${s*16},-86 q${s*8},20 ${s*4},38`,stroke:o.braids,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:s*20,cy:-48,r:4,fill:'#d42c3c'},g)}
+ if(o.glasses){for(const s of [-1,1])el('circle',{cx:s*6,cy:-87,r:5,fill:'#ffffff40',stroke:'#3b3550','stroke-width':1.6},g);el('path',{d:'M-1,-87 h2',stroke:'#3b3550','stroke-width':1.6},g)}
+ el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+ el('ellipse',{cx:-10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);el('ellipse',{cx:10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);
+ el('path',{d:o.open?'M-6,-80 q6,8 12,0Z':o.hmm?'M-5,-78 q5,-3 10,0':'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:o.open?'#8a3b2b':'none'},g);
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ if(!o.noArms){arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36)}
+ if(o.name){const ny=o.ny??8;el('rect',{x:-34,y:ny,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},g);el('text',{x:0,y:ny+16,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+/* Kopf eines Wichtels als rundes Bildchen für den Dialog */
+function avatar(hat,sw,o={}){const s=el('svg',{viewBox:'-42 -150 84 90','aria-hidden':'true'});elf(s,0,0,hat,sw,{...o,noArms:1,noLegs:1,s:null,name:null});return s}
+function dialog(box,lines){/* lines: [{who,hat,sw,o,text,r,think}] */
+ box.classList.add('dlg');
+ for(const L of lines){const d=document.createElement('div');d.className='say'+(L.r?' r':'');
+  const a=document.createElement('div');a.className='av';a.append(L.svg||avatar(L.hat,L.sw,L.o||{}));a.append(L.who);
+  const b=document.createElement('div');b.className='bub'+(L.think?' think':'');b.innerHTML=(L.think?'<em class="n">denkt:</em>':'')+L.text;
+  d.append(a,b);box.append(d)}}
+const clean=v=>{v=(v||'').replace(/[\s']/g,'');if(v.includes(','))return v.replace(/\./g,'').replace(',','.');if(/^\d{1,3}(\.\d{3})+$/.test(v))return v.replace(/\./g,'');return v};
+const numOf=inp=>{const v=clean(inp.value);return v===''?null:+v};
+function chipSet(id,ok,on,off){const c=$(id);if(!c)return;c.textContent=ok?on:off;c.classList.toggle('done',!!ok)}
+function mark(inp,ok){inp.classList.toggle('ok',ok===true);inp.classList.toggle('bad',ok===false)}
+function onlyDigits(inp,dec){inp.addEventListener('input',()=>{inp.value=inp.value.replace(dec?/[^\d,.]/g:/\D/g,'');inp.classList.remove('ok','bad')})}
+/* Rückmeldung: Text oben, Liste darunter */
+function say(out,cls,head,items){out.className='out '+(cls||'');out.innerHTML='';const h=document.createElement('span');h.innerHTML=head;out.append(h);
+ if(items&&items.length){const u=document.createElement('ul');for(const t of items){const li=document.createElement('li');li.innerHTML=t;u.append(li)}out.append(u)}}
+/* Aufgaben freischalten */
+const ST={unlock(id,o={}){const s=$(id);if(!s||!s.classList.contains('locked'))return;s.classList.remove('locked');s.dispatchEvent(new Event('unlock'));
+  if(o.scroll!==false){s.classList.add('flash');setTimeout(()=>{try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)}},
+ all(){document.querySelectorAll('.task.locked').forEach(s=>ST.unlock(s.id,{scroll:false}))}};
+</script>
+<script>
+{
+const TA=86,TB=236;
+const JOJO=['#e8b33a','#2a9d8f',{hair:'#c2410c'}];
+function hen(p,o={}){const g=el('g',{},p),c=o.c||'#f4ead6',d=o.d||'#d9c4a0';
+ el('path',{d:'M-2,-6 L-6,0 M-6,0 h-5 M-6,0 l-2,4 M6,-6 L4,0 M4,0 h-5 M4,0 l-2,4',stroke:'#e08a1e','stroke-width':2.4,'stroke-linecap':'round',fill:'none'},g);
+ el('path',{d:'M14,-24 q14,-10 10,-20 q-4,8 -10,8 q4,-6 0,-12 q-4,10 -12,12Z',fill:d},g);
+ el('ellipse',{cx:0,cy:-16,rx:17,ry:12,fill:c},g);
+ el('path',{d:'M-4,-18 q8,-6 14,2 q-6,6 -14,-2Z',fill:d},g);
+ el('circle',{cx:-14,cy:-28,r:8,fill:c},g);
+ el('path',{d:'M-18,-36 q2,-6 5,-2 q2,-6 5,0 q2,-4 4,1 q-6,4 -14,1Z',fill:'#d42c3c'},g);
+ el('path',{d:'M-22,-29 l-7,2 l7,2Z',fill:'#e8a33a'},g);
+ el('path',{d:'M-17,-24 q2,5 0,7 q-3,-2 -2,-6Z',fill:'#d42c3c'},g);
+ el('circle',{cx:-15,cy:-30,r:1.6,fill:'#1b1210'},g);
+ if(o.scarf)el('path',{d:'M-20,-22 q6,4 12,0 l2,8 l-4,0 l-1,-5',fill:o.scarf},g);
+ return g}
+function cow(p,o={}){const g=el('g',{},p),L='#2b2b33',W='#fff',P='#f6b3c4',G='#e2e2e8';
+ el('path',{d:'M48,-58 Q62,-46 55,-20',stroke:L,'stroke-width':3,fill:'none','stroke-linecap':'round'},g);
+ el('ellipse',{cx:55,cy:-17,rx:4.5,ry:6.5,fill:L},g);
+ for(const [lx,back] of [[24,1],[-30,1],[38,0],[-16,0]]){el('rect',{x:lx-6.5,y:-36,width:13,height:36,rx:4,fill:back?G:W,stroke:L,'stroke-width':2},g);el('rect',{x:lx-6.5,y:-8,width:13,height:8,rx:2,fill:L},g)}
+ el('ellipse',{cx:26,cy:-27,rx:12,ry:7,fill:P,stroke:L,'stroke-width':1.6},g);
+ el('path',{d:'M20,-21v6M26,-20v7M32,-21v6',stroke:L,'stroke-width':2.2,'stroke-linecap':'round'},g);
+ el('rect',{x:-46,y:-72,width:98,height:46,rx:23,fill:W,stroke:L,'stroke-width':2.6},g);
+ el('path',{d:'M-4,-70 q12,-1 20,2 q4,12 -6,18 q-12,3 -16,-7Z M26,-60 q12,-6 20,4 q0,12 -12,12 q-10,-4 -8,-16Z M-30,-48 q9,-6 15,2 q-2,11 -13,9Z M8,-40 q8,-4 12,2 q-2,7 -10,6Z',fill:L},g);
+ for(const s of [-1,1]){const ex=-56+s*22,a=s*22;
+  el('ellipse',{cx:ex,cy:-84,rx:11,ry:5.5,fill:W,stroke:L,'stroke-width':2,transform:`rotate(${a} ${ex} -84)`},g);
+  el('ellipse',{cx:ex,cy:-84,rx:6,ry:2.6,fill:P,transform:`rotate(${a} ${ex} -84)`},g);
+  el('path',{d:`M${-56+s*8},-90 q${s*4},-10 ${s*12},-10 q${-s*2},6 ${-s*6},12Z`,fill:'#f1e3bf',stroke:L,'stroke-width':1.6,'stroke-linejoin':'round'},g)}
+ el('ellipse',{cx:-56,cy:-74,rx:20,ry:20,fill:W,stroke:L,'stroke-width':2.6},g);
+ el('path',{d:'M-46,-92 q12,4 10,16 q-8,2 -12,-6Z',fill:L},g);
+ el('ellipse',{cx:-56,cy:-57,rx:17,ry:11,fill:P,stroke:L,'stroke-width':2.2},g);
+ el('ellipse',{cx:-62,cy:-57,rx:2.4,ry:3.2,fill:'#a8586e'},g);el('ellipse',{cx:-50,cy:-57,rx:2.4,ry:3.2,fill:'#a8586e'},g);
+ for(const ex of [-63,-49]){el('circle',{cx:ex,cy:-76,r:4.6,fill:W,stroke:L,'stroke-width':1.4},g);el('circle',{cx:ex+.8,cy:-75.5,r:2.6,fill:L},g);el('circle',{cx:ex+1.6,cy:-77,r:.9,fill:W},g)}
+ el('path',{d:'M-46,-50 Q-38,-42 -28,-48',stroke:o.ribbon||'#d42c3c','stroke-width':5,fill:'none','stroke-linecap':'round'},g);
+ el('path',{d:'M-42,-45 h9 l2,9 h-13Z',fill:'#f2c230',stroke:'#a87d00','stroke-width':1.2},g);el('circle',{cx:-37.5,cy:-35,r:2,fill:'#a87d00'},g);
+ return g}
+const tpl=fn=>{const g=document.createElementNS(NS,'g');fn(g);return g.innerHTML};
+const HEN=tpl(hen),COW=tpl(cow);
+document.querySelectorAll('svg[data-a]').forEach(s=>{s.innerHTML=s.dataset.a==='hen'?HEN:COW});
+
+/* ---------- Szene ---------- */
+(()=>{const T=$('trees');for(let x=8;x<1200;x+=44){const h=48+((x*11)%44);el('path',{d:`M${x},${300-h} L${x+22},300 L${x-22},300Z`,fill:(x/44)%2?'#2f5d4a':'#3b6d55'},T);el('path',{d:`M${x},${300-h} L${x+8},${300-h+17} L${x-8},${300-h+17}Z`,fill:'#fff'},T)}
+ const S=$('s');
+ // Stall
+ el('rect',{x:300,y:180,width:460,height:220,fill:'#b2332b'},S);
+ for(let x=310;x<760;x+=22)el('path',{d:`M${x},180V400`,stroke:'#992a23','stroke-width':2},S);
+ el('path',{d:'M270,190 L530,86 L790,190Z',fill:'#7a2620'},S);el('path',{d:'M270,190 L530,86 L790,190 L770,198 L530,104 L290,198Z',fill:'#fff'},S);
+ el('rect',{x:440,y:250,width:180,height:150,fill:'#8a2620'},S);el('path',{d:'M440,250 L620,400 M620,250 L440,400',stroke:'#fff','stroke-width':6},S);
+ el('rect',{x:436,y:246,width:188,height:154,fill:'none',stroke:'#fff','stroke-width':6},S);
+ el('circle',{cx:530,cy:150,r:26,fill:'none',stroke:'#2f7d4f','stroke-width':12},S);el('path',{d:'M522,174 l8,10 l8,-10',fill:'#d42c3c'},S);
+ for(const [a,b] of [[514,140],[546,146],[530,170],[520,164]])el('circle',{cx:a,cy:b,r:3.4,fill:'#d42c3c'},S);
+ el('rect',{x:470,y:206,width:120,height:30,rx:5,fill:'#f4ead6',stroke:'#5a3a22','stroke-width':3},S);
+ el('text',{x:530,y:228,'text-anchor':'middle',style:"font:800 17px 'Baloo 2',sans-serif",fill:'#7a2620'},S).textContent='Weihnachtsfarm';
+ let d='M276,196';for(let i=1;i<=12;i++){const x=276+i*21.5,y=196-i*8.6;d+=` Q${x-10},${y+10} ${x},${y}`}el('path',{d,fill:'none',stroke:'#2a2f38','stroke-width':1.5},S);
+ const LC=['#ff5a5a','#fff3c4','#6fd18f','#7fc4ff'];
+ for(let i=0;i<24;i++){const t=i/23,x=t<.5?276+t*2*254:530+(t-.5)*2*254,y=t<.5?196-t*2*102:94+(t-.5)*2*102;el('circle',{cx:x,cy:y+6,r:4.5,fill:LC[i%4]},S)}
+ // Christbaum
+ for(let k=0;k<4;k++){const w=40+k*22,y=200+k*42;el('path',{d:`M820,${y-30} L${820+w/2},${y+20} L${820-w/2},${y+20}Z`,fill:'#2f6b45'},S)}
+ el('rect',{x:812,y:366,width:16,height:24,fill:'#6b4426'},S);el('path',{d:'M820,150 l5,12 l13,1 l-10,8 l4,13 l-12,-7 l-12,7 l4,-13 l-10,-8 l13,-1Z',fill:'#f2c230'},S);
+ for(const [a,b,c] of [[806,214,'#d42c3c'],[832,250,'#3c7fc4'],[800,286,'#f2c230'],[842,320,'#d42c3c'],[798,348,'#8e4fc0'],[826,300,'#fff']])el('circle',{cx:a,cy:b,r:6,fill:c},S);
+ // Heuballen und Zaun
+ el('rect',{x:220,y:350,width:70,height:44,rx:8,fill:'#e8c56a'},S);el('path',{d:'M220,366H290M220,380H290',stroke:'#c79b3a','stroke-width':2},S);
+ for(let x=900;x<1200;x+=50)el('rect',{x,y:350,width:8,height:56,fill:'#7a5434'},S);
+ el('rect',{x:890,y:362,width:310,height:6,fill:'#8a6038'},S);el('rect',{x:890,y:384,width:310,height:6,fill:'#8a6038'},S);
+ // Kühe
+ const C=[[180,452,.95,0,'#d42c3c'],[700,446,.85,1,'#2f7d4f'],[1000,470,1,1,'#3c7fc4'],[380,520,1.1,0,'#2f7d4f'],[880,560,1.15,0,'#d42c3c'],[1130,540,.9,1,'#f2c230']];
+ C.forEach(([x,y,s,f,r])=>{const g=el('g',{transform:`translate(${x},${y}) scale(${f?-s:s},${s})`},S);cow(g,{ribbon:r})});
+ // Hühner
+ const H=[[110,500,.9],[260,470,.8,1],[300,560,1],[520,470,.85],[560,560,1,1],[610,510,.9],[650,580,1.1],[760,500,.8,1],[790,590,1],[1060,590,.9,1],[1170,470,.8],[460,590,.9,1],[60,580,1],[960,520,.85]];
+ const CL=[['#f4ead6','#d9c4a0'],['#c8743a','#9a5326'],['#f4ead6','#d9c4a0'],['#6b4a32','#4a3222']];
+ H.forEach(([x,y,s,f],i)=>{const g=el('g',{transform:`translate(${x},${y}) scale(${f?-s:s},${s})`},S);const c=CL[i%4];hen(g,{c:c[0],d:c[1],scarf:i%3===0?'#d42c3c':null})});
+ // Bauer Bernd
+ const B=el('g',{transform:'translate(620,600)'},S),x=0;
+ el('rect',{x:-24,y:-60,width:18,height:58,fill:'#3c5a8a'},B);el('rect',{x:6,y:-60,width:18,height:58,fill:'#3c5a8a'},B);
+ el('ellipse',{cx:-16,cy:-2,rx:16,ry:7,fill:'#3a2a1a'},B);el('ellipse',{cx:16,cy:-2,rx:16,ry:7,fill:'#3a2a1a'},B);
+ el('path',{d:'M-38,-140 Q0,-156 38,-140 L44,-60 H-44Z',fill:'#c0392b'},B);
+ for(let yy=-148;yy<-60;yy+=12)el('path',{d:`M-42,${yy}H42`,stroke:'#992a23','stroke-width':3},B);
+ for(let xx=-36;xx<40;xx+=12)el('path',{d:`M${xx},-150V-60`,stroke:'#992a23','stroke-width':3},B);
+ el('path',{d:'M-30,-110 H30 L36,-56 H-36Z',fill:'#3c5a8a'},B);
+ el('path',{d:'M-24,-110 L-30,-146 M24,-110 L30,-146',stroke:'#3c5a8a','stroke-width':7},B);
+ el('circle',{cx:-20,cy:-104,r:4,fill:'#f2c230'},B);el('circle',{cx:20,cy:-104,r:4,fill:'#f2c230'},B);
+ // Klemmbrett
+ el('path',{d:'M36,-126 Q60,-110 50,-92',stroke:'#c0392b','stroke-width':15,fill:'none','stroke-linecap':'round'},B);
+ el('rect',{x:30,y:-128,width:46,height:58,rx:4,fill:'#8a6038',transform:'rotate(10 53 -99)'},B);
+ el('rect',{x:34,y:-122,width:38,height:48,fill:'#fff',transform:'rotate(10 53 -99)'},B);
+ el('path',{d:'M42,-110 v12 M47,-110 v12 M52,-110 v12 M57,-110 v12 M38,-102 l24,-6',stroke:'#1b2a41','stroke-width':2,transform:'rotate(10 53 -99)'},B);
+ el('circle',{cx:48,cy:-94,r:8,fill:SK},B);
+ el('path',{d:'M-36,-130 Q-56,-112 -44,-90',stroke:'#c0392b','stroke-width':15,fill:'none','stroke-linecap':'round'},B);
+ el('circle',{cx:-44,cy:-88,r:8,fill:SK},B);
+ for(const s of [-1,1])el('path',{d:`M${s*26},-182 L${s*46},-198 L${s*28},-170Z`,fill:'#e0b088'},B);
+ el('circle',{cx:0,cy:-180,r:28,fill:SK},B);
+ el('path',{d:'M-26,-176 Q-26,-126 0,-122 Q26,-126 26,-176 Q0,-160 -26,-176Z',fill:'#f4f4f4'},B);
+ el('path',{d:'M-14,-168 Q0,-176 14,-168 Q0,-160 -14,-168Z',fill:'#e2e2e2'},B);
+ el('circle',{cx:-9,cy:-186,r:2.6,fill:'#1b2a41'},B);el('circle',{cx:9,cy:-186,r:2.6,fill:'#1b2a41'},B);
+ el('circle',{cx:0,cy:-176,r:5,fill:'#e6a283'},B);
+ el('path',{d:'M-30,-196 Q-22,-246 -50,-276 Q6,-254 30,-196Z',fill:'#2f7d4f'},B);el('circle',{cx:-51,cy:-278,r:8,fill:'#fff'},B);
+ el('rect',{x:-32,y:-202,width:64,height:12,rx:6,fill:'#fff'},B);
+ // Gedankenblase
+ const T2=el('g',{},S);
+ [[592,352,6],[570,328,9]].forEach(([a,b,r])=>el('circle',{cx:a,cy:b,r,fill:'#fff',stroke:'#1b2a41','stroke-width':2},T2));
+ el('rect',{x:420,y:258,width:150,height:58,rx:22,fill:'#fff',stroke:'#1b2a41','stroke-width':2},T2);
+ el('text',{x:495,y:282,'text-anchor':'middle',style:'font:800 16px Nunito,sans-serif',fill:'#1b2a41'},T2).textContent='86 Tiere …';
+ el('text',{x:495,y:304,'text-anchor':'middle',style:'font:800 16px Nunito,sans-serif',fill:'#d42c3c'},T2).textContent='236 Beine …';
+ for(let i=0;i<40;i++)el('circle',{cx:Math.random()*1200,cy:Math.random()*360,r:1.4+Math.random()*1.6,fill:'#fff',opacity:.85},S);
+})();
+
+/* Jojo neben Bernd */
+(()=>{const S=$('s');elf(S,724,596,JOJO[0],JOJO[1],{s:1.15,...JOJO[2],lh:[-28,-56],rh:[6,-76],hmm:1});
+ el('rect',{x:764,y:526,width:62,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},S);tx(S,795,542,'Jojo','font:800 15px Nunito,sans-serif','#14223a');
+ el('rect',{x:586,y:568,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},S);tx(S,620,584,'Bernd','font:800 15px Nunito,sans-serif','#14223a');
+ tx(S,760,416,'?',"font:800 24px 'Baloo 2',sans-serif",'#2a5a9a')})();
+/* Bernd als kleines Bildchen für den Dialog */
+const bernd=()=>{const s=el('svg',{viewBox:'-50 -290 100 120','aria-hidden':'true'});const B=el('g',{},s);
+ for(const k of [-1,1])el('path',{d:`M${k*26},-182 L${k*46},-198 L${k*28},-170Z`,fill:'#e0b088'},B);
+ el('path',{d:'M-38,-140 Q0,-156 38,-140 L44,-60 H-44Z',fill:'#c0392b'},B);
+ el('circle',{cx:0,cy:-180,r:28,fill:SK},B);el('path',{d:'M-26,-176 Q-26,-126 0,-122 Q26,-126 26,-176 Q0,-160 -26,-176Z',fill:'#f4f4f4'},B);
+ el('circle',{cx:-9,cy:-186,r:2.6,fill:'#1b2a41'},B);el('circle',{cx:9,cy:-186,r:2.6,fill:'#1b2a41'},B);el('circle',{cx:0,cy:-176,r:5,fill:'#e6a283'},B);
+ el('path',{d:'M-30,-196 Q-22,-246 -50,-276 Q6,-254 30,-196Z',fill:'#2f7d4f'},B);el('circle',{cx:-46,cy:-272,r:8,fill:'#fff'},B);el('rect',{x:-32,y:-202,width:64,height:12,rx:6,fill:'#fff'},B);return s};
+dialog($('dlg1'),[
+ {who:'Bernd',svg:bernd(),text:'„<b>86 Tiere</b> und <b>236 Beine</b> … Wie viele davon sind Hühner und wie viele sind Kühe? Ich komm einfach nicht drauf!“'},
+ {who:'Jojo',hat:JOJO[0],sw:JOJO[1],o:JOJO[2],r:1,text:'„Hmm, ich verrate dir nichts. Aber überleg mal: Wie viele Beine hat ein <b>Huhn</b>, wie viele eine <b>Kuh</b>? Und was wäre, wenn auf deinem Hof <b>nur Hühner</b> leben würden – oder <b>nur Kühe</b>?“'},
+ {who:'Bernd',svg:bernd(),text:'„Gute Idee, Jojo! Das rechne ich erst einmal aus.“'}]);
+
+/* ---------- Aufgabe 1 ---------- */
+['a1','a2','a3','hT','hB','cT','cB'].forEach(id=>onlyDigits($(id),1));
+let tries1=0,solved1=false;
+function drawNL(){const P=$('nl');if(P.childNodes.length)return;const X=v=>40+(v-100)*560/300;
+ el('path',{d:`M${X(100)},60 H${X(400)}`,stroke:'#8a93a3','stroke-width':3},P);
+ for(let v=100;v<=400;v+=20)el('path',{d:`M${X(v)},${v%100?54:48} V${v%100?66:72}`,stroke:'#8a93a3','stroke-width':2},P);
+ for(const v of [100,200,300,400])tx(P,X(v),88,''+v,'font:700 13px Nunito,sans-serif','#8a93a3');
+ const pin=(v,lab,c,up)=>{el('circle',{cx:X(v),cy:60,r:8,fill:c},P);tx(P,X(v),up?32:116,lab,'font:800 14px Nunito,sans-serif',c)};
+ el('rect',{x:X(172),y:52,width:X(344)-X(172),height:16,fill:'#e8b33a',opacity:.25},P);
+ pin(172,'nur Hühner: 172','#c77a14',1);pin(344,'nur Kühe: 344','#3b3b45',1);pin(236,'Bernd: 236 Beine','#d42c3c',0);
+ P.classList.add('show')}
+$('chk1').onclick=()=>{const v=id=>numOf($(id)),A={a1:2,a2:4,a3:2,hT:86,hB:172,cT:86,cB:344};let ok=0;const it=[];tries1++;const T=tries1;
+ for(const k in A){const x=v(k);mark($(k),x===null?null:x===A[k]);if(x===A[k])ok++}
+ if(ok===7){chipSet('k1',1,'gelöst ✓');drawNL();say($('out1'),'good','Richtig! Mit nur Hühnern wären es <b>172 Beine</b>, mit nur Kühen <b>344 Beine</b>. Bernds <b>236 Beine</b> liegen genau dazwischen – also gibt es <b>beides</b>.');
+  if(!solved1){solved1=true;ST.unlock('t2')}return}
+ const h=v('a1'),c=v('a2'),n=v('a3'),hT=v('hT'),hB=v('hB'),cT=v('cT'),cB=v('cB');
+ const empty=Object.keys(A).filter(k=>v(k)===null).length;
+ if(T===1){say($('out1'),'warn',`${ok} von 7 Feldern stimmen.`+(empty?` ${empty} ${empty===1?'Feld ist':'Felder sind'} noch leer.`:'')+'<span class="lvl">Zähl die Beine der Tiere im Werkzeugkasten genau.</span>');return}
+ if(h!==null&&h!==2)it.push(h===4?'<b>Huhn:</b> Ein Huhn steht auf 2 Beinen – die Flügel sind keine Beine.':'<b>Huhn:</b> Zähl die Beine des Huhns im Bild noch einmal.');
+ if(c!==null&&c!==4)it.push('<b>Kuh:</b> Zähl die Beine der Kuh im Bild noch einmal – auch die hinteren.');
+ if(n!==null&&n!==2)it.push(n===4?'<b>Hühner wie 1 Kuh:</b> 4 Hühner hätten schon 8 Beine. Eine Kuh hat nur 4.':'<b>Hühner wie 1 Kuh:</b> Wie viele Hühner mit je 2 Beinen braucht man für 4 Beine?');
+ for(const [t,lab] of [[hT,'Nur Hühner'],[cT,'Nur Kühe']])if(t!==null&&t!==86)it.push(`<b>${lab}, Anzahl Tiere:</b> Es sind immer <b>86 Tiere</b> – nur eben alle von einer Sorte.`);
+ if(hB!==null&&hB!==172){let m='Jedes der 86 Hühner hat 2 Beine.';if(hB===88)m='Hier wurde 86 + 2 gerechnet. Jedes Huhn hat 2 Beine, also <b>86 · 2</b>.';else if(hB===43)m='Hier wurde geteilt. Jedes Huhn hat 2 Beine, also <b>mal 2</b>.';else if(hB===344)m='Das wäre mit 4 Beinen pro Tier – Hühner haben 2.';else if(h!==null&&h!==2&&hB===86*h)m='Richtig gerechnet – aber mit einer falschen Beinzahl fürs Huhn.';it.push('<b>Nur Hühner, Anzahl Beine:</b> '+m)}
+ if(cB!==null&&cB!==344){let m='Jede der 86 Kühe hat 4 Beine.';if(cB===90)m='Hier wurde 86 + 4 gerechnet. Jede Kuh hat 4 Beine, also <b>86 · 4</b>.';else if(cB===172)m='Das wäre mit 2 Beinen pro Tier – Kühe haben 4.';else if(cB===21.5)m='Hier wurde geteilt. Jede Kuh hat 4 Beine, also <b>mal 4</b>.';else if(c!==null&&c!==4&&cB===86*c)m='Richtig gerechnet – aber mit einer falschen Beinzahl für die Kuh.';it.push('<b>Nur Kühe, Anzahl Beine:</b> '+m)}
+ if(empty)it.push(`${empty} ${empty===1?'Feld ist':'Felder sind'} noch leer.`);
+ if(T>=3)$('tip11').open=true;
+ say($('out1'),'warn',`${ok} von 7 Feldern stimmen (${T}. Versuch).`,it)};
+
+/* ---------- Aufgabe 2: Auswahl und Rechenhilfe ---------- */
+const st={h:0,c:0},MAX=120;let tries2=0;
+const clamp=v=>Math.max(0,Math.min(MAX,v|0));
+function set(t,v){st[t]=clamp(v);update()}
+function update(){
+ const {h,c}=st;$('nh').value=h;$('nc').value=c;$('rh').value=h;$('rc').value=c;
+ document.querySelectorAll('.step button').forEach(x=>{x.disabled=(+x.dataset.d<0)&&st[x.dataset.t]===0});
+ $('swap').disabled=h===0;
+ const lh=2*h,lc=4*c,t=h+c,b=lh+lc;
+ $('ch').textContent=h;$('cc').textContent=c;$('lh').textContent=lh+' Beine';$('lc').textContent=lc+' Beine';
+ $('at').textContent=`${t} von ${TA}`;$('ab').textContent=`${b} von ${TB}`;
+ const bar=(id,v,goal,col)=>{const w=Math.min(100,v/goal*80);const i=$(id);i.style.width=w+'%';i.style.background=v===goal?'#1d8a4c':v>goal?'#d42c3c':col};
+ bar('bt',t,TA,'#3c7fc4');bar('bb',b,TB,'#e8a33a');
+ const df=(id,v,goal,unit)=>{const e=$(id);e.className='diff'+(v===goal?' hit':'');e.textContent=v===goal?`Genau ${goal} ${unit}!`:v<goal?`Noch ${goal-v} ${unit} zu wenig.`:`${v-goal} ${unit} zu viel.`};
+ df('dt',t,TA,'Tiere');df('db',b,TB,'Beine');
+ const IC=$('icons');
+ if(!t){IC.innerHTML='<span class="none">Noch keine Tiere ausgewählt.</span>';$('yl').textContent='Jedes Symbol ist ein Tier, das du oben eingestellt hast.'}
+ else{IC.innerHTML=`<svg viewBox="-30 -46 60 50" aria-hidden="true">${HEN}</svg>`.repeat(h)+`<svg class="c" viewBox="-90 -102 150 106" aria-hidden="true">${COW}</svg>`.repeat(c);
+  $('yl').textContent=`${h} Hühner und ${c} Kühe – zusammen ${t} Tiere mit ${b} Beinen.`}
+ $('res').textContent='';$('res').className='out'}
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>set(b.dataset.t,st[b.dataset.t]+(+b.dataset.d)));
+for(const [t,n,r] of [['h','nh','rh'],['c','nc','rc']]){
+ $(n).addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v;st[t]=clamp(+v||0);const keep=v;update();$(n).value=keep});
+ $(n).addEventListener('blur',update);
+ $(r).addEventListener('input',e=>set(t,+e.target.value))}
+$('check').onclick=()=>{const {h,c}=st,t=h+c,b=2*h+4*c,o=$('res'),k=$('k');
+ if(t===TA&&b===TB){say(o,'good',`Richtig! <b>${h} Hühner</b> und <b>${c} Kühe</b>: ${h} · 2 + ${c} · 4 = ${2*h} + ${4*c} = 236 Beine.`);chipSet('k',1,'gelöst ✓');chipSet('kAll',1,'gelöst ✓');
+  const box=$('dlg2');box.innerHTML='';dialog(box,[{who:'Bernd',svg:bernd(),text:'„<b>54 Hühner</b> und <b>32 Kühe</b> – jetzt weiß ich endlich, wie viel Futter ich brauche!“'},{who:'Jojo',hat:JOJO[0],sw:JOJO[1],o:{...JOJO[2],open:true},r:1,text:'„Siehst du, Bernd? Mit Probieren und Verbessern geht’s!“'}]);return}
+ tries2++;const T=tries2,it=[];chipSet('k',0,'','offen');
+ if(t!==TA)it.push(`Du hast <b>${t} Tiere</b> gewählt – Bernd hat aber <b>86 Tiere</b> gezählt.`+(T>=2?(t<TA?` Es fehlen noch ${TA-t} Tiere.`:` Das sind ${t-TA} Tiere zu viel.`):''));
+ else{it.push(`86 Tiere stimmen! Aber es sind <b>${b} Beine</b> statt 236. ${b<TB?'Du brauchst <b>mehr Kühe</b> und <b>weniger Hühner</b>.':'Du brauchst <b>weniger Kühe</b> und <b>mehr Hühner</b>.'}`);
+  if(T>=2)it.push(`Jeder Tausch Huhn ↔ Kuh ändert die Beine um 2. Dir ${b<TB?'fehlen':'sind zu viel'}: ${Math.abs(TB-b)} Beine – wie oft musst du tauschen?`)}
+ if(T>=3&&!$('h1').classList.contains('show')){$('more').click();it.push('Auf der Hilfekarte ist jetzt der erste Hinweis aufgeklappt.')}
+ say(o,'warn',`Noch nicht (${T}. Versuch).`,it)};
+let shown=0;
+$('more').onclick=()=>{shown++;$('h'+shown).classList.add('show');$('more').textContent=shown<3?`Hinweis ${shown+1} zeigen`:'Alle Hinweise sind sichtbar';if(shown>=3)$('more').disabled=true;$('h'+shown).querySelector('input').focus({preventScroll:true})};
+document.querySelectorAll('.hint input').forEach(i=>i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'');i.classList.remove('ok','bad');if(i.value.length>=i.dataset.a.length)i.classList.add(i.value===i.dataset.a?'ok':'bad')}));
+$('allhen').onclick=()=>{st.h=86;st.c=0;update()};
+$('swap').onclick=()=>{if(st.h>0){st.h--;st.c++;update()}};
+update();
+$('t2').addEventListener('unlock',()=>{if(!$('k').classList.contains('done'))chipSet('k',0,'','offen')});
+}
+</script>
+<script>
+/* ---------- Tools für Lehrkräfte ---------- */
+(function(){const T=$('teacher');if(!T)return;
+ const H=h=>{let x=5381;for(const c of h)x=((x<<5)+x+c.charCodeAt(0))>>>0;return x};
+ const open=()=>{T.classList.add('ok');$('tMsg').textContent=''};
+ const tryCode=()=>{if(H($('tCode').value.trim())===1964813209)open();else{$('tMsg').textContent='Der Code stimmt nicht.';$('tCode').select()}};
+ $('tOk').onclick=tryCode;$('tCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode()}});
+ if(/lehrer/.test(location.hash)||window.name==='lehrer')open();
+ const sol=T.querySelector('details.sol');
+ $('tSol').onclick=()=>{sol.style.display='';sol.open=true;$('tSol').textContent='Lösung wird angezeigt'};
+ $('tAll').onclick=()=>ST.all();
+ // Überspringen-Leiste für die Kinder
+ const bar=document.createElement('div');bar.className='skipbar';bar.id='skipBar';
+ bar.innerHTML='<span>⏭ Eure Lehrkraft hat erlaubt, diese Station zu überspringen.</span><button type="button" id="skipGo">Station überspringen</button><span id="skipMsg" aria-live="polite"></span>';
+ const first=document.querySelector('.task');if(first)first.parentNode.insertBefore(bar,first);
+ $('tSkip').onclick=()=>{const on=!bar.classList.contains('show');bar.classList.toggle('show',on);$('tSkip').textContent=on?'Überspringen ist erlaubt ✓':'Schülerinnen dürfen überspringen'};
+ $('skipGo').onclick=()=>{let inGame=false;try{if(window.parent!==window){parent.postMessage({wichteldorf:'ueberspringen'},'*');inGame=true}}catch(e){}
+  $('skipMsg').textContent=inGame?'Gleich geht es auf der Spur weiter.':'Im Spiel geht es jetzt auf der Spur weiter.';$('skipGo').disabled=true};
+})();
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>

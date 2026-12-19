@@ -1,0 +1,7 @@
+Zeichen für den Beamer
+======================
+Hier PNG-Bilder mit durchsichtigem Hintergrund ablegen und in christmasrun.html bei ZEICHEN eintragen, z. B.:
+
+  {name: 'Tablets abgeben', bild: 'Zeichen/tablets.png', hintergrund: '#ffffff'},
+
+„hintergrund“ ist freiwillig. Ohne eigene Farbe gilt die Farbe aus der Zentrale (Toolbox → Farbe, als Hex-Wert).

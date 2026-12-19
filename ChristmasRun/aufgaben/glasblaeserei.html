@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glasbläserei</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zu Vielfachen: Die Wichtelin Fatima stellt in ihrer Glasbläserwerkstatt eine Lichterkette aus 16 Glaskugeln her. Jede 3. Kugel wird rot, jede 4. grün, jede 5. lila, der Rest gelb, mit Vorrangregeln. Die Kinder färben die nummerierten Kugeln per Farbrad oder Pinsel ein; ist alles richtig, leuchten die Lämpchen. Gelöst ist die Aufgabe, wenn die Anzahlen in der Tabelle stimmen. Teilbarkeit, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--cr:#d42c3c;--cg:#2e9e4f;--cl:#8e4fc0;--cy:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:20px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:900px;height:auto;user-select:none;-webkit-user-select:none}
+.ball{cursor:pointer;outline:none}
+.ball text{font:900 19px Nunito,sans-serif;pointer-events:none}
+.ball:focus-visible .bo{stroke:#7fc4ff;stroke-width:5}
+.ball.cur .bo{stroke:#fff;stroke-width:5}
+.ball.wrong .mk{display:inline}
+.mk{display:none}
+.lamp .lg{opacity:0}
+.lamp .lb{fill:#5b5560;transition:fill .4s}
+.lit .lamp .lb{fill:#ffe9a3}
+.lit .lamp .lg{opacity:.55;animation:tw 1.6s ease-in-out infinite alternate}
+.lit .lamp:nth-child(2n) .lg{animation-delay:.8s}
+@keyframes tw{from{opacity:.25}to{opacity:.8}}
+.wseg{cursor:pointer;outline:none}
+.wseg:focus-visible path{stroke:#7fc4ff;stroke-width:4}
+.wseg text{font:900 14px Nunito,sans-serif;pointer-events:none}
+.sb{font:800 15px Nunito,sans-serif;fill:#1b2a41}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Glasbläserei</h1>
+    <p>Fatimas neue Lichterkette aus 16 Glaskugeln</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 640" role="application" aria-label="Glasbläserwerkstatt mit Ofen, Werkzeugen und Regal voller Glaskugeln. Die Wichtelin Fatima hält eine Glasmacherpfeife in den Ofen. Oben hängt eine geschwungene Lichterkette mit 16 nummerierten Glaskugeln, die man antippen und einfärben kann.">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22172a"/><stop offset="1" stop-color="#4a2f38"/></linearGradient>
+  <radialGradient id="fire" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ge" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#cfe3f5" stop-opacity=".08"/></radialGradient>
+  <radialGradient id="gr" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff8a8a"/><stop offset="1" stop-color="#b81f2f"/></radialGradient>
+  <radialGradient id="gg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#7fe0a0"/><stop offset="1" stop-color="#1f7a3c"/></radialGradient>
+  <radialGradient id="gl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#d1a6f2"/><stop offset="1" stop-color="#6c3399"/></radialGradient>
+  <radialGradient id="gy" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#d9a400"/></radialGradient>
+  <radialGradient id="lglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="640" fill="url(#wall)"/>
+<rect y="600" width="1200" height="40" fill="#2e2019"/>
+<!-- Ofen -->
+<rect x="112" y="200" width="44" height="100" fill="#5a3a30"/>
+<path d="M30,600 V330 Q30,288 72,288 H198 Q240,288 240,330 V600Z" fill="#8a4a32"/>
+<g id="bricks"></g>
+<ellipse cx="140" cy="440" rx="130" ry="100" fill="url(#halo)"/>
+<path d="M78,486 V430 Q78,392 140,392 Q202,392 202,430 V486Z" fill="url(#fire)"/>
+<rect x="64" y="484" width="152" height="12" rx="3" fill="#5a3a30"/>
+<!-- Regal -->
+<g id="shelf"></g>
+<!-- Werkbank -->
+<g id="bench"></g>
+<!-- Fatima -->
+<g id="fatima"></g>
+<!-- Sprechblase -->
+<g>
+  <rect x="452" y="292" width="212" height="54" rx="14" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+  <path d="M466,345 L440,372 L490,345" fill="#fff" stroke="#1b2a41" stroke-width="2"/><path d="M468,343 H488" stroke="#fff" stroke-width="4"/>
+  <text x="558" y="314" text-anchor="middle" class="sb"><tspan id="b1">Hilfst du mir beim</tspan><tspan id="b2" x="558" dy="19">Einfärben der Kette?</tspan></text>
+</g>
+<!-- Lichterkette -->
+<g id="chain"><path id="wire" fill="none" stroke="#c9b8a6" stroke-width="2.5"/><g id="lamps"></g><g id="balls"></g></g>
+<g id="wheel"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.tools{padding:16px 0 4px}
+.pal{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pal>span{color:#c9d8ec;font-weight:800;margin-right:4px}
+.pc{min-width:96px;min-height:56px;border-radius:16px;font-size:17px;border:4px solid transparent;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.pc[data-c=r]{background:var(--cr)}.pc[data-c=g]{background:var(--cg)}.pc[data-c=l]{background:var(--cl)}.pc[data-c=y]{background:var(--cy);color:#3b2a00}
+.pc[data-c=x]{background:#fff;color:#1b2a41}
+.pc[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #7fc4ff}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.row2 button{background:transparent;border:2px solid rgba(255,255,255,.55)}
+#hint{flex:1 1 320px;margin:0;color:#dce7f5;font-weight:700}
+#chk{margin:10px 0 0;font-weight:800;color:#dce7f5;min-height:1.4em}
+#chk.good{color:#7ee2a6}
+</style>
+<div class="stage tools">
+  <div class="wrap">
+    <div class="pal" role="group" aria-label="Pinsel wählen">
+      <span>Pinsel:</span>
+      <button type="button" class="pc" data-c="r" aria-pressed="false">Rot</button>
+      <button type="button" class="pc" data-c="g" aria-pressed="false">Grün</button>
+      <button type="button" class="pc" data-c="l" aria-pressed="false">Lila</button>
+      <button type="button" class="pc" data-c="y" aria-pressed="false">Gelb</button>
+      <button type="button" class="pc" data-c="x" aria-pressed="false">Radierer</button>
+    </div>
+    <div class="row2">
+      <p id="hint" aria-live="polite">Tippe eine Kugel an und wähle am Farbrad eine Farbe – oder nimm oben einen Pinsel und tippe mehrere Kugeln nacheinander an.</p>
+      <button type="button" id="num" aria-pressed="true">Nummern ausblenden</button>
+      <button type="button" id="test">Kette prüfen</button>
+      <button type="button" id="clear">Alles löschen</button>
+    </div>
+    <p id="chk" aria-live="polite"></p>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:34px 0 10px;align-items:start}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.rules{background:var(--card);border-radius:18px;padding:18px 20px}
+.rules h3{font-size:22px;margin-bottom:8px}
+.rules ul{list-style:none;margin:0;padding:0}
+.rules li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.25)}
+.rules .warn{margin:12px 0 0;font-weight:800;color:var(--warn)}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+.count{background:var(--card);border-radius:18px;padding:18px 20px;margin:10px 0 20px}
+.count h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.count>p{margin:0 0 12px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;max-width:520px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:15px;color:var(--mut)}
+td:first-child{font-weight:800;font-size:18px}.nm{display:inline-flex;align-items:center;gap:12px}
+td input{width:5em;font:800 22px Nunito,sans-serif;text-align:center;padding:6px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+td input.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}
+td input.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+td.m{font-weight:900;font-size:20px;width:2em}
+.sum{font-weight:800}
+.nr{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+#res{margin:0;font-weight:800}#res.good{color:var(--ok)}#res.warn{color:var(--warn)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px;max-width:75ch}
+.tipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}
+.solrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.solrow span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+#teach{background:var(--night)}
+footer{padding:10px 0 40px}
+</style>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h2>Die verrückteste Lichterkette</h2>
+    <p>Fatima ist Wichtelin in der Glasbläserei. Sie stellt die verrücktesten Weihnachtsbaum-Lichterketten her. Heute braucht sie deine Hilfe: Ihre neue Lichterkette soll aus 16 bunten Weihnachtskugeln bestehen.</p>
+    <p><strong>Aufgabe 1:</strong> Färbe die Kette oben nach Fatimas Farbregeln ein. Wenn alles stimmt, leuchten die Lämpchen.</p>
+    <p><strong>Aufgabe 2:</strong> Wie viele Lampen jeder Farbe braucht Fatima?</p>
+  </div>
+  <div class="rules">
+    <h3>Fatimas Farbregeln</h3>
+    <ul>
+      <li><span class="dot" style="background:var(--cr)"></span>Jede 3. Kugel wird rot.</li>
+      <li><span class="dot" style="background:var(--cg)"></span>Jede 4. Kugel wird grün.</li>
+      <li><span class="dot" style="background:var(--cl)"></span>Jede 5. Kugel wird lila.</li>
+      <li><span class="dot" style="background:var(--cy)"></span>Alle übrigen Kugeln werden gelb.</li>
+    </ul>
+    <p class="warn">Achtung: Rot geht vor Grün, Grün vor Lila.</p>
+  </div>
+</section>
+
+<section class="count">
+  <h2>✏️ Aufgabe 2: Wie viele Lampen jeder Farbe braucht Fatima? <span class="chip" id="k">offen</span></h2>
+  <p>Zähle an deiner Kette und trage die Anzahlen ein.</p>
+  <table>
+    <thead><tr><th>Farbe</th><th>Anzahl Lampen</th><th></th></tr></thead>
+    <tbody id="tb"></tbody>
+    <tfoot><tr><td class="sum">zusammen</td><td class="sum" id="sm">0 von 16</td><td></td></tr></tfoot>
+  </table>
+  <div class="nr"><button type="button" id="cnt">Anzahlen prüfen</button><p id="res" aria-live="polite"></p></div>
+</section>
+
+<div class="tipgrid">
+  <details><summary>Tipp 1</summary><p>Rot: Zähle in Dreierschritten – 3, 6, 9, … Welche Nummern bis 16 kommen dabei heraus?</p></details>
+  <details><summary>Tipp 2</summary><p>„Rot geht vor Grün“: Ist eine Kugel gleichzeitig die 3. und die 4. (zum Beispiel Nummer 12), wird sie rot – nicht grün.</p></details>
+  <details><summary>Tipp 3</summary><p>Lila: 5, 10, 15 – aber schau nach, ob eine dieser Kugeln schon rot oder grün ist!</p></details>
+</div>
+<details><summary>Lösung für Lehrkräfte</summary>
+  <div class="solrow" id="solrow"></div>
+  <p><strong>Rot: 5</strong> (3, 6, 9, 12, 15) · <strong>Grün: 3</strong> (4, 8, 16 – die 12 ist schon rot) · <strong>Lila: 2</strong> (5, 10 – die 15 ist schon rot) · <strong>Gelb: 6</strong> (1, 2, 7, 11, 13, 14)</p>
+  <button type="button" id="teach">Kette mit der Lösung einfärben</button>
+</details>
+<footer></footer>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const CN={r:'rot',g:'grün',l:'lila',y:'gelb'};
+const HEX={r:'#d42c3c',g:'#2e9e4f',l:'#8e4fc0',y:'#f2c230'};
+const N=16;
+const sol=n=>n%3===0?'r':n%4===0?'g':n%5===0?'l':'y';
+const SOL={r:0,g:0,l:0,y:0};for(let n=1;n<=N;n++)SOL[sol(n)]++;
+
+/* ---------- Werkstatt ---------- */
+const br=$('bricks');for(let y=300;y<600;y+=22)for(let x=30+((y/22)%2?0:20);x<240;x+=40)el('rect',{x,y,width:38,height:20,fill:'none',stroke:'#6e3a27','stroke-width':2},br);
+const sh=$('shelf');
+el('rect',{x:830,y:330,width:10,height:270,fill:'#5e3f24'},sh);el('rect',{x:1160,y:330,width:10,height:270,fill:'#5e3f24'},sh);
+const BC=['#d42c3c','#2e9e4f','#8e4fc0','#f2c230','#3c7fc4','#e36a8f','#1f8a8a'];
+[[400,0],[480,1],[560,2]].forEach(([y,s])=>{el('rect',{x:826,y,width:348,height:12,rx:2,fill:'#8a6038'},sh);
+ for(let i=0;i<7;i++){const cx=862+i*46+(s%2?14:0),r=14+((i+s)%3)*3,c=BC[(i+s*2)%7];if(cx>1150)continue;
+  el('circle',{cx,cy:y-r,r,fill:c},sh);el('ellipse',{cx:cx-r*.35,cy:y-r*1.35,rx:r*.3,ry:r*.18,fill:'#fff',opacity:.6},sh);el('rect',{x:cx-4,y:y-r*2-6,width:8,height:6,fill:'#b8b8c0'},sh)}});
+const vase=(x,y,c)=>{el('path',{d:`M${x-10},${y} q-14,-24 0,-44 v-12 h20 v12 q14,20 0,44Z`,fill:c,opacity:.85},sh)};
+vase(890,320,'#3c7fc4');vase(1110,320,'#2e9e4f');
+const B=$('bench');
+el('rect',{x:478,y:510,width:12,height:90,fill:'#5e3f24'},B);el('rect',{x:780,y:510,width:12,height:90,fill:'#5e3f24'},B);
+el('rect',{x:466,y:498,width:338,height:16,rx:3,fill:'#8a6038'},B);
+el('path',{d:'M520,494 L600,470 M520,494 L604,480',stroke:'#9aa3ad','stroke-width':5,'stroke-linecap':'round'},B);
+el('circle',{cx:518,cy:494,r:6,fill:'none',stroke:'#9aa3ad','stroke-width':4},B);
+el('path',{d:'M640,494 l30,-26 m-30,26 l40,-14',stroke:'#c0c7cf','stroke-width':4,'stroke-linecap':'round'},B);
+el('rect',{x:700,y:474,width:80,height:24,rx:3,fill:'#a8743f'},B);
+[[716,'#d42c3c'],[742,'#f2c230'],[766,'#8e4fc0']].forEach(([x,c])=>{el('circle',{cx:x,cy:466,r:11,fill:c},B);el('rect',{x:x-3,y:451,width:6,height:5,fill:'#b8b8c0'},B)});
+// Fatima
+(()=>{const F=$('fatima'),x=380,y=392,SK='#e9b98f';
+ el('rect',{x:x-22,y:540,width:16,height:58,fill:'#3b2f40'},F);el('rect',{x:x+6,y:540,width:16,height:58,fill:'#3b2f40'},F);
+ el('ellipse',{cx:x-16,cy:600,rx:16,ry:7,fill:'#2a1f22'},F);el('ellipse',{cx:x+16,cy:600,rx:16,ry:7,fill:'#2a1f22'},F);
+ el('path',{d:`M${x-40},${y+34} Q${x},${y+20} ${x+40},${y+34} L${x+52},548 Q${x},558 ${x-52},548Z`,fill:'#6a4c93'},F);
+ el('path',{d:`M${x-30},${y+50} H${x+30} L${x+40},548 Q${x},556 ${x-40},548Z`,fill:'#8a5a36'},F);
+ el('path',{d:`M${x-30},${y+50} L${x-20},${y+36} M${x+30},${y+50} L${x+20},${y+36}`,stroke:'#8a5a36','stroke-width':4},F);
+ el('path',{d:`M${x-36},${y+42} Q${x-60},${y+60} ${x-62},${y+38}`,fill:'none',stroke:'#6a4c93','stroke-width':14,'stroke-linecap':'round'},F);
+ el('path',{d:`M${x+36},${y+42} Q${x+20},${y+70} ${x-20},${y+58}`,fill:'none',stroke:'#6a4c93','stroke-width':14,'stroke-linecap':'round'},F);
+ el('line',{x1:x-6,y1:y+56,x2:206,y2:446,stroke:'#9aa3ad','stroke-width':6,'stroke-linecap':'round'},F);
+ el('line',{x1:x-6,y1:y+56,x2:x+8,y2:y+52,stroke:'#9aa3ad','stroke-width':6,'stroke-linecap':'round'},F);
+ el('circle',{cx:198,cy:448,r:16,fill:'url(#fire)'},F);
+ el('circle',{cx:x-62,cy:y+38,r:8,fill:SK},F);el('circle',{cx:x-20,cy:y+58,r:8,fill:SK},F);
+ el('path',{d:`M${x+18},${y+4} q22,20 10,62`,fill:'none',stroke:'#2b1d14','stroke-width':11,'stroke-linecap':'round'},F);
+ for(const s of [-1,1])el('path',{d:`M${x+s*26},${y+2} L${x+s*48},${y-16} L${x+s*28},${y+14}Z`,fill:'#d9a47a'},F);
+ el('circle',{cx:x,cy:y,r:30,fill:SK},F);
+ el('path',{d:`M${x-30},${y-6} Q${x-26},${y-30} ${x},${y-30} Q${x+26},${y-30} ${x+30},${y-6} Q${x+10},${y-18} ${x-30},${y-6}Z`,fill:'#2b1d14'},F);
+ el('circle',{cx:x-10,cy:y+2,r:2.8,fill:'#1b2a41'},F);el('circle',{cx:x+10,cy:y+2,r:2.8,fill:'#1b2a41'},F);
+ el('circle',{cx:x-17,cy:y+11,r:4.5,fill:'#f39a9a',opacity:.6},F);el('circle',{cx:x+17,cy:y+11,r:4.5,fill:'#f39a9a',opacity:.6},F);
+ el('path',{d:`M${x-8},${y+16} Q${x},${y+23} ${x+8},${y+16}`,fill:'none',stroke:'#8a3b2b','stroke-width':2.4,'stroke-linecap':'round'},F);
+ el('path',{d:`M${x-32},${y-16} Q${x-22},${y-70} ${x-62},${y-104} Q${x+4},${y-82} ${x+32},${y-16}Z`,fill:'#1f8a8a'},F);
+ el('circle',{cx:x-63,cy:y-106,r:8,fill:'#fff'},F);el('rect',{x:x-34,y:y-24,width:68,height:12,rx:6,fill:'#fff'},F);
+ el('rect',{x:x-24,y:y-40,width:48,height:14,rx:7,fill:'#3a3a44'},F);el('circle',{cx:x-10,cy:y-33,r:6,fill:'#9fd3e6'},F);el('circle',{cx:x+10,cy:y-33,r:6,fill:'#9fd3e6'},F);
+})();
+
+/* ---------- Lichterkette ---------- */
+const HOOK=[[40,96],[600,96],[1160,96]],SAG=92;
+const wy=x=>{const seg=x<600?0:1,x0=HOOK[seg][0],t=(x-x0)/560;return 96+SAG*Math.sin(Math.PI*t)};
+let d='';for(let x=40;x<=1160;x+=4)d+=(x===40?'M':'L')+x+','+wy(x).toFixed(1);$('wire').setAttribute('d',d);
+HOOK.forEach(([x,y])=>{el('circle',{cx:x,cy:y-4,r:6,fill:'#b8b8c0'},$('chain'))});
+const BX=[...Array(N)].map((_,i)=>75+i*70),BR=27;
+const LM=$('lamps'),BL=$('balls'),col=Array(N).fill(null),balls=[];
+for(let i=0;i<=N;i++){const x=i===0?48:i===N?1152:(BX[i-1]+BX[i])/2,y=wy(x);
+ const g=el('g',{class:'lamp'},LM);el('circle',{class:'lg',cx:x,cy:y+12,r:20,fill:'url(#lglow)'},g);
+ el('rect',{x:x-3,y:y,width:6,height:6,fill:'#6f6a73'},g);el('ellipse',{class:'lb',cx:x,cy:y+12,rx:5,ry:7},g)}
+BX.forEach((x,i)=>{const y=wy(x)+14+BR;
+ const g=el('g',{class:'ball',tabindex:0,role:'button','data-i':i},BL);
+ el('line',{x1:x,y1:wy(x),x2:x,y2:y-BR-6,stroke:'#c9b8a6','stroke-width':2},g);
+ el('rect',{x:x-6,y:y-BR-7,width:12,height:8,rx:2,fill:'#b8b8c0'},g);
+ const bo=el('circle',{class:'bo',cx:x,cy:y,r:BR,fill:'url(#ge)',stroke:'#e6eef7','stroke-width':2.5},g);
+ el('ellipse',{cx:x-9,cy:y-11,rx:7,ry:4.5,fill:'#fff',opacity:.65},g);
+ const t=el('text',{x,y:y+7,'text-anchor':'middle',fill:'#fff'},g);t.textContent=i+1;
+ el('circle',{class:'mk',cx:x,cy:y,r:BR+6,fill:'none',stroke:'#ff5a5a','stroke-width':3,'stroke-dasharray':'6 5'},g);
+ balls.push({g,bo,t,x,y})});
+function paint(i,c){col[i]=c||null;const b=balls[i];
+ b.bo.setAttribute('fill',c?`url(#g${c})`:'url(#ge)');b.bo.setAttribute('stroke',c?'#1b1218':'#e6eef7');
+ b.t.setAttribute('fill',c==='y'?'#3b2a00':'#fff');
+ b.g.classList.remove('wrong');
+ b.g.setAttribute('aria-label',`Kugel ${i+1}, ${c?CN[c]:'noch nicht gefärbt'}`);
+ after()}
+function after(){const ok=col.every((c,i)=>c===sol(i+1));
+ svg.classList.toggle('lit',ok);
+ $('b1').textContent=ok?'Wunderschön –':'Hilfst du mir beim';$('b2').textContent=ok?'meine Kette leuchtet!':'Einfärben der Kette?';
+ if(ok){$('chk').textContent='Alle 16 Kugeln sind richtig gefärbt – die Lämpchen leuchten!';$('chk').className='good'}
+ else if($('chk').className==='good'){$('chk').textContent='';$('chk').className=''}}
+const svg=$('scene');
+balls.forEach((_,i)=>paint(i,null));
+
+/* ---------- Farbrad ---------- */
+const WH=$('wheel'),SEG=[['r','rot'],['g','grün'],['l','lila'],['y','gelb'],['x','leer']];
+let open=-1,brush=null;
+function arc(cx,cy,r1,r2,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x1,y1]=p(r2,a0),[x2,y2]=p(r2,a1),[x3,y3]=p(r1,a1),[x4,y4]=p(r1,a0);
+ return `M${x1},${y1}A${r2},${r2} 0 0 1 ${x2},${y2}L${x3},${y3}A${r1},${r1} 0 0 0 ${x4},${y4}Z`}
+function openWheel(i){closeWheel();open=i;const b=balls[i];balls.forEach(x=>x.g.classList.remove('cur'));b.g.classList.add('cur');
+ const cx=Math.min(1112,Math.max(88,b.x)),cy=b.y,r1=BR+8,r2=BR+62;
+ el('circle',{cx,cy,r:r2+4,fill:'#1b1218',opacity:.55},WH);
+ SEG.forEach(([c,n],k)=>{const a0=-Math.PI/2+k*2*Math.PI/5-Math.PI/5,a1=a0+2*Math.PI/5;
+  const g=el('g',{class:'wseg',tabindex:0,role:'button','data-c':c,'aria-label':c==='x'?'Farbe entfernen':'Farbe '+n},WH);
+  el('path',{d:arc(cx,cy,r1,r2,a0+.02,a1-.02),fill:c==='x'?'#f4f4f6':HEX[c],stroke:'#1b1218','stroke-width':2},g);
+  const am=(a0+a1)/2,tr=(r1+r2)/2;
+  el('text',{x:cx+tr*Math.cos(am),y:cy+tr*Math.sin(am)+5,'text-anchor':'middle',fill:c==='y'||c==='x'?'#1b2a41':'#fff'},g).textContent=c==='x'?'✕ leer':n});
+ $('hint').textContent=`Kugel ${i+1}: Welche Farbe bekommt sie?`;
+ const f=WH.querySelector('.wseg');if(document.activeElement===b.g&&f)f.focus()}
+function closeWheel(){WH.textContent='';if(open>=0)balls[open].g.classList.remove('cur');open=-1}
+svg.addEventListener('click',e=>{
+ const w=e.target.closest('.wseg');if(w){const i=open,c=w.dataset.c;paint(i,c==='x'?null:c);closeWheel();balls[i].g.focus({preventScroll:true});$('hint').textContent=`Kugel ${i+1} ist jetzt ${c==='x'?'leer':CN[c]}.`;return}
+ const b=e.target.closest('.ball');
+ if(b){const i=+b.dataset.i;if(brush){paint(i,brush==='x'?null:brush);closeWheel();return}if(open===i){closeWheel();return}openWheel(i);return}
+ closeWheel()});
+svg.addEventListener('keydown',e=>{if(e.key==='Escape'){closeWheel();return}if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target;
+ if(t.classList&&(t.classList.contains('ball')||t.classList.contains('wseg'))){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* ---------- Pinsel und Knöpfe ---------- */
+document.querySelectorAll('.pc').forEach(p=>p.addEventListener('click',()=>{const c=p.dataset.c,on=brush!==c;brush=on?c:null;closeWheel();
+ document.querySelectorAll('.pc').forEach(q=>q.setAttribute('aria-pressed',q===p&&on));
+ $('hint').textContent=on?(c==='x'?'Radierer aktiv: Tippe Kugeln an, um die Farbe zu entfernen.':`Pinsel ${CN[c]} aktiv: Tippe alle Kugeln an, die ${CN[c]} werden sollen.`):'Kein Pinsel: Tippe eine Kugel an und wähle am Farbrad.'}));
+$('num').onclick=()=>{const on=$('num').getAttribute('aria-pressed')==='true';$('num').setAttribute('aria-pressed',!on);$('num').textContent=on?'Nummern einblenden':'Nummern ausblenden';
+ balls.forEach(b=>b.t.style.display=on?'none':'')};
+$('clear').onclick=()=>{closeWheel();balls.forEach((_,i)=>paint(i,null));$('chk').textContent='';$('chk').className=''};
+$('test').onclick=()=>{closeWheel();let r=0,e=0;col.forEach((c,i)=>{const ok=c===sol(i+1);balls[i].g.classList.toggle('wrong',!ok&&!!c);if(ok)r++;if(!c)e++});
+ const o=$('chk');if(r===N){o.textContent='Alle 16 Kugeln sind richtig gefärbt – die Lämpchen leuchten!';o.className='good'}
+ else{o.textContent=`${r} von 16 Kugeln richtig.`+(e?` ${e} ${e>1?'sind':'ist'} noch ungefärbt.`:'')+(r+e<N?' Falsch gefärbte Kugeln sind rot umrandet.':'');o.className=''}};
+$('teach').onclick=()=>{balls.forEach((_,i)=>paint(i,sol(i+1)));scrollTo({top:0,behavior:'smooth'})};
+
+/* ---------- Tabelle ---------- */
+const ORD=['r','g','l','y'];
+$('tb').innerHTML=ORD.map(c=>`<tr><td><span class="nm"><span class="dot" style="background:${HEX[c]}"></span>${CN[c][0].toUpperCase()+CN[c].slice(1)}</span></td><td><input id="n${c}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" aria-label="Anzahl der Lampen: ${CN[c]}"></td><td class="m" id="m${c}"></td></tr>`).join('');
+const sumUp=()=>{const s=ORD.reduce((a,c)=>a+(parseInt($('n'+c).value,10)||0),0);$('sm').textContent=`${s} von 16`};
+ORD.forEach(c=>$('n'+c).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');e.target.classList.remove('ok','bad');$('m'+c).textContent='';sumUp()}));
+$('cnt').onclick=()=>{let r=0,f=0;ORD.forEach(c=>{const v=$('n'+c).value;if(v==='')return;f++;const ok=+v===SOL[c];$('n'+c).classList.toggle('ok',ok);$('n'+c).classList.toggle('bad',!ok);$('m'+c).textContent=ok?'✓':'✗';if(ok)r++});
+ const o=$('res'),k=$('k');
+ if(r===4){o.textContent='Gelöst! Fatima braucht 5 rote, 3 grüne, 2 lila und 6 gelbe Lampen.';o.className='good';k.textContent='gelöst ✓';k.classList.add('done')}
+ else{o.textContent=f<4?`Trage bei allen vier Farben eine Anzahl ein. (${r} richtig)`:`${r} von 4 Anzahlen stimmen. Zähle noch einmal an deiner Kette nach.`;o.className='warn';k.textContent='offen';k.classList.remove('done')}};
+$('solrow').innerHTML=[...Array(N)].map((_,i)=>{const c=sol(i+1);return `<span style="background:${HEX[c]};${c==='y'?'color:#3b2a00':''}">${i+1}</span>`}).join('');
+}
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>

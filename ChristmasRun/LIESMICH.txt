@@ -1,0 +1,51 @@
+ChristmasRun – Die Wichtelspur durchs Weihnachtsdorf
+=====================================================
+
+So kommt alles auf GitHub Pages (GoZi2002.github.io)
+----------------------------------------------------
+Den Inhalt dieses Ordners in das Repository legen, und zwar so:
+
+  start.html               Startseite für den Beamer (Adresse + QR-Code)
+  christmasrun.html        das Spiel (Tablets, Zentrale, Einzelquest, Lehrkräfte)
+  ChristmasRun/            alle Bilder, Töne, Lieder und Aufgaben
+     QR.png                QR-Code zu https://gozi2002.github.io/christmasrun.html
+     GoZi_weihnachtsedition.gif
+     santa.png
+     aufgaben/             die neun Aufgabenseiten (6 Spezialaufgaben + 3 Extra-Aufgaben)
+     folien/               Bilder für die Folien der Spezialaufgaben
+     Toene/                Töne für die Toolbox (funk.mp3, telefon.mp3, eigene dazu)
+     Songs/                MP3s für die Bühne (siehe LIESMICH dort)
+     Zeichen/              PNGs für die Zeichen auf dem Beamer (siehe LIESMICH dort)
+     Weihnachtswichteldorf.svg   die Karte als Einzeldatei (im Spiel ist sie schon eingebaut)
+
+Wichtig: GitHub Pages unterscheidet Groß- und Kleinschreibung. Der Ordner heißt „ChristmasRun“,
+die Spieldatei „christmasrun.html“.
+
+Ohne Internet / zum Testen
+--------------------------
+„christmasrun_alles_in_einem.html“ enthält Karte, Aufgaben, Bilder und Töne in einer Datei.
+Nur die Lieder (Songs) und eigene Zeichen-PNGs müssen weiterhin im Ordner ChristmasRun neben der Datei liegen.
+
+Einstellungen
+-------------
+Alles Wichtige steht ganz oben in christmasrun.html im Abschnitt
+„EINSTELLUNGEN FÜR LEHRKRÄFTE“:
+  TEAMS        Teamnamen, Kinder, Wichtel, Wege – nur hier die Namen ändern
+  SPUR         Reihenfolge der Wegstücke (4, 1, 3, 5, 6, 2)
+  BEISPIEL     das Beispiel am Haus 24 (Frau Schulz, Frau Over, Frau Gothe)
+  RECHNEN      wie die Kinder auf den Wegen rechnen (keine / haken / ergebnis / beides, mit oder ohne Prüfen-Knopf)
+  WEGAUFGABEN  alle Rechenaufgaben, pro Kind über den Anfangsbuchstaben
+  GEMEINSAM    die drei gemeinsamen Lücken-Aufgaben am Schluss
+  TOENE, ZEICHEN, LIEDER, NOTIZEN  Toolbox, Bühne und Zettel sammeln
+Das Spiel prüft beim Start, ob Wege und Aufgaben zusammenpassen, und zeigt Fehler rot an.
+
+Kennwörter
+----------
+Lehrkräfte (Lehrkräfte-Modus, Zentrale, Station überspringen):  I3b3L6!   („Ich bin Lehrer!“)
+Admin (Spielstände löschen):                                     I3h4R6!   („Ich habe Rechte!“)
+
+Beamer
+------
+In der Zentrale oben „Beamer-Fenster öffnen“, das Fenster auf den Beamer ziehen und dort mit ⛶ auf Vollbild stellen.
+Auf dem Laptop bleibt die Steuerung sichtbar. Wird der Bildschirm nur gespiegelt: „Präsentieren“ blendet die
+Steuerung aus, zurück mit der Taste Esc oder dem kleinen ⚙ unten rechts.

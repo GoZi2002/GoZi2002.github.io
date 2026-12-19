@@ -1,0 +1,26 @@
+Lieder für die Bühne
+====================
+Pro Lied zwei MP3-Dateien in diesen Ordner legen: instrumental und gesungen.
+Die Dateinamen stehen in christmasrun.html bei LIEDER (Eintrag „datei“), dazu kommt _instrumental.mp3 bzw. _gesungen.mp3:
+
+01_es_schneit_instrumental.mp3                       01_es_schneit_gesungen.mp3
+02_o_tannenbaum_instrumental.mp3                     02_o_tannenbaum_gesungen.mp3
+03_stille_nacht_instrumental.mp3                     03_stille_nacht_gesungen.mp3
+04_kling_gloeckchen_instrumental.mp3                 04_kling_gloeckchen_gesungen.mp3
+05_leise_rieselt_der_schnee_instrumental.mp3         05_leise_rieselt_der_schnee_gesungen.mp3
+06_schneefloeckchen_instrumental.mp3                 06_schneefloeckchen_gesungen.mp3
+07_suesser_die_glocken_instrumental.mp3              07_suesser_die_glocken_gesungen.mp3
+08_morgen_kinder_instrumental.mp3                    08_morgen_kinder_gesungen.mp3
+09_eine_muh_eine_maeh_instrumental.mp3               09_eine_muh_eine_maeh_gesungen.mp3
+10_morgen_kommt_der_weihnachtsmann_instrumental.mp3  10_morgen_kommt_der_weihnachtsmann_gesungen.mp3
+11_froehliche_weihnacht_instrumental.mp3             11_froehliche_weihnacht_gesungen.mp3
+12_stern_ueber_bethlehem_instrumental.mp3            12_stern_ueber_bethlehem_gesungen.mp3
+13_last_christmas_instrumental.mp3                   13_last_christmas_gesungen.mp3
+14_rudolph_instrumental.mp3                          14_rudolph_gesungen.mp3
+15_o_du_froehliche_instrumental.mp3                  15_o_du_froehliche_gesungen.mp3
+16_white_christmas_instrumental.mp3                  16_white_christmas_gesungen.mp3
+17_weihnachtsbaeckerei_instrumental.mp3              17_weihnachtsbaeckerei_gesungen.mp3
+18_driving_home_instrumental.mp3                     18_driving_home_gesungen.mp3
+19_drei_haselnuesse_instrumental.mp3                 19_drei_haselnuesse_gesungen.mp3
+
+Fehlt eine Datei, meldet die Zentrale das beim Abspielen.
