@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wichtelschule</title>
+<meta name="claude:search" content="Interaktive Geheimschrift-Station für die Unterstufe: In einer chaotischen Wichtelschule mit Papierfröschen, Papierfliegern und Origami nimmt die Lehrerin zwei Schülerinnen verschlüsselte Zettel ab. Mit einer drehbaren Cäsarscheibe, die die Verschiebung anzeigt, entschlüsseln die Kinder Buchstabe für Buchstabe in einer Tabelle, mit eigener Buchstabentastatur fürs Tablet. Caesar-Verschlüsselung, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--ring:#139fd6;--ring2:#bfe6f7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+.chalk{font:700 30px Caveat,cursive;fill:#f4f7f2}
+.nt{font:700 17px Caveat,cursive;fill:#1b2a41}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Wichtelschule</h1>
+    <p>Die Lehrerin hat zwei Geheimzettel abgefangen.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 620" role="img" aria-label="Ein chaotisches Wichtel-Klassenzimmer: Papierfrösche hüpfen, Papierflieger fliegen, an der Tafel steht Mathe. Die Lehrerin hält zwei abgenommene Zettel hoch – von Olivia mit der Nummer 4 auf dem Pulli und von Tanja mit der Nummer 6.">
+<defs>
+  <pattern id="pl" width="120" height="30" patternUnits="userSpaceOnUse"><rect width="120" height="30" fill="#c8955f"/><path d="M0 29.5H120M60 0V30" stroke="#a97a49" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="470" fill="#d7e6ef"/>
+<rect y="458" width="1200" height="12" fill="#9fb6c8"/>
+<rect y="470" width="1200" height="150" fill="url(#pl)"/>
+<!-- Fenster -->
+<rect x="30" y="50" width="214" height="226" rx="6" fill="#fff"/>
+<rect x="42" y="62" width="190" height="202" fill="#a9c6e3"/>
+<path d="M42,220 Q100,196 160,214 T232,206 V264 H42Z" fill="#fff"/>
+<path d="M80,214 l18,-46 l18,46Z M150,210 l14,-36 l14,36Z" fill="#3b6170"/>
+<g id="wf"></g>
+<path d="M137,62V264M42,163H232" stroke="#fff" stroke-width="8"/>
+<rect x="24" y="270" width="226" height="12" rx="3" fill="#fff"/>
+<!-- Tafel -->
+<rect x="300" y="36" width="540" height="206" rx="8" fill="#8a5a36"/>
+<rect x="312" y="48" width="516" height="182" rx="4" fill="#2e5b48"/>
+<rect x="320" y="240" width="500" height="8" rx="3" fill="#6e4529"/>
+<rect x="360" y="234" width="22" height="7" rx="2" fill="#fff"/><rect x="700" y="234" width="16" height="7" rx="2" fill="#f7d6e0"/>
+<text x="340" y="86" class="chalk" style="font-size:36px">Mathe</text>
+<path d="M340,94 q50,6 96,0" stroke="#f4f7f2" stroke-width="3" fill="none"/>
+<text x="350" y="134" class="chalk">7 · 8 = ?</text>
+<text x="350" y="174" class="chalk">36 : 4 = 9</text>
+<text x="350" y="214" class="chalk">125 + 375 = ?</text>
+<text x="560" y="134" class="chalk">1 m = 100 cm</text>
+<text x="560" y="174" class="chalk">3 kg = 3 000 g</text>
+<path d="M720,210 l40,-60 l40,60Z" fill="none" stroke="#f4f7f2" stroke-width="3"/>
+<path d="M600,206 q20,-16 40,0 q-6,10 -20,10 q-14,0 -20,-10Z M612,198 a3,3 0 1,0 0.1,0 M628,198 a3,3 0 1,0 0.1,0" fill="none" stroke="#bfe3c8" stroke-width="2.5"/>
+<!-- Poster Cäsarscheibe -->
+<rect x="1008" y="20" width="168" height="174" rx="8" fill="#fff" stroke="#c9d6e3" stroke-width="2"/>
+<rect x="1080" y="14" width="24" height="12" fill="#d42c3c" opacity=".55"/>
+<text x="1092" y="42" text-anchor="middle" style="font:800 14px 'Baloo 2',sans-serif" fill="#1b2a41">Geheimschrift</text>
+<g id="mini"></g>
+<g id="room"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding:34px 0 8px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.how{background:var(--card);border-radius:18px;padding:18px 20px}
+.how h3{font-size:22px;margin-bottom:8px}
+.how ol{margin:0;padding-left:1.3em}.how li{margin:4px 0}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h2>Was steht auf den Zetteln?</h2>
+    <p>In der Wichtelschule geht es drunter und drüber: Papierfrösche hüpfen über die Tische, Papierflieger sausen durch die Luft, und an der Tafel wartet eigentlich Mathe. Da erwischt die Lehrerin Olivia und Tanja beim Zettelschreiben und nimmt ihnen die Zettel ab.</p>
+    <p>Die beiden haben ihre Nachrichten mit einer Cäsarscheibe verschlüsselt. Olivias Lieblingszahl ist die 4, Tanjas Lieblingszahl ist die 6. Kannst du die Zettel entschlüsseln?</p>
+  </div>
+  <div class="how">
+    <h3>So funktioniert die Scheibe</h3>
+    <ol>
+      <li>Außen steht der echte Buchstabe, innen der Geheimbuchstabe.</li>
+      <li>Drehe ein Rad – die Verschiebung wird mitgezählt.</li>
+      <li>Suche innen den Buchstaben vom Zettel und lies außen ab, welcher Buchstabe darüber steht.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;align-items:start;padding:14px 0}
+.disc{background:var(--card);border-radius:20px;padding:16px;position:sticky;top:12px}
+.disc h2{font-size:26px;margin-bottom:4px}
+#wheel{display:block;width:100%;max-width:min(400px,54vh);margin:0 auto;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.rg{transform-box:view-box;transform-origin:200px 200px;transition:transform .25s ease-out}
+.rg.live{transition:none}
+.seg{stroke:#14223a;stroke-width:1.6}
+.ro .seg{fill:var(--ring)}.ri .seg{fill:var(--ring2)}
+.seg.hl{fill:#ffd166!important}
+.lt{font:900 22px Nunito,sans-serif;fill:#0e1a2b;pointer-events:none}
+.ri .lt{font-size:19px}
+.read{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 6px;flex-wrap:wrap}
+.big{font:800 54px/1 'Baloo 2',sans-serif;color:var(--red);min-width:1.4em;text-align:center}
+.read small{display:block;font-size:15px;color:var(--mut);font-weight:800}
+#pair{font-weight:800;font-size:17px;text-align:center;margin:0 0 10px;min-height:1.5em}
+.ctr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;margin-top:6px}
+.ctr span{font-weight:800;text-align:center}
+.ctr button{width:56px;padding:0;font-size:24px;background:var(--night)}
+.disc .reset{display:block;margin:12px auto 0;background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.disc{position:static}}
+</style>
+<section class="work">
+  <div class="disc">
+    <h2>Cäsarscheibe</h2>
+    <svg id="wheel" viewBox="0 0 400 400" aria-label="Drehbare Cäsarscheibe: außen echte Buchstaben, innen Geheimbuchstaben">
+      <g id="ro" class="rg ro"></g>
+      <g id="ri" class="rg ri"></g>
+      <circle cx="200" cy="200" r="104" fill="#fff" stroke="#14223a" stroke-width="2"/>
+      <path d="M186,2 H214 L200,22Z" fill="#d42c3c"/>
+      <text x="200" y="176" text-anchor="middle" style="font:800 14px Nunito,sans-serif" fill="#4a5b75">außen: echter Buchstabe</text>
+      <text x="200" y="232" text-anchor="middle" style="font:800 14px Nunito,sans-serif" fill="#4a5b75">innen: Geheimbuchstabe</text>
+      <circle cx="200" cy="200" r="7" fill="#14223a"/>
+    </svg>
+    <div class="read" aria-live="polite">
+      <div><small>Verschiebung</small><div class="big" id="sh">0</div></div>
+      <div id="top" style="font-weight:800"></div>
+    </div>
+    <p id="pair"></p>
+    <div class="ctr">
+      <button type="button" id="o1" aria-label="Außenrad nach links drehen">⟲</button><span>Außenrad</span><button type="button" id="o2" aria-label="Außenrad nach rechts drehen">⟳</button>
+      <button type="button" id="i1" aria-label="Innenrad nach links drehen">⟲</button><span>Innenrad</span><button type="button" id="i2" aria-label="Innenrad nach rechts drehen">⟳</button>
+    </div>
+    <button type="button" class="reset" id="rs">Scheibe zurückstellen</button>
+  </div>
+
+<style>
+.note{background:var(--card);border-radius:20px;padding:18px 18px 14px;margin-bottom:18px}
+.note h3{font-size:25px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.fav{background:var(--night);color:#fff}.chip.done{background:#1d8a4c;color:#fff}
+.paper{font:700 26px/1.2 Caveat,cursive;background:#fffdf4;color:#1b2a41;border-radius:6px;padding:8px 14px;margin:6px 0 14px;display:inline-block;transform:rotate(-1deg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.words{display:flex;flex-wrap:wrap;gap:16px 22px}
+.w{display:flex;gap:3px}
+.c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.c b{font:900 20px/1 Nunito,sans-serif;color:var(--mut);height:22px}
+.cell{width:clamp(27px,7.4vw,42px);height:48px;padding:0;border-radius:9px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:900 22px Nunito,sans-serif}
+.cell.given{background:light-dark(#dcebf5,#1d3456);border-color:transparent;color:var(--ink);cursor:default}
+.cell.fix{background:transparent;border-color:transparent}
+.cell.sel{border-color:var(--red);box-shadow:0 0 0 3px rgba(212,44,60,.25)}
+.cell.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}
+.cell.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.nrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.out{font-weight:800;margin:0}.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.plain{font:700 28px Caveat,cursive;color:var(--ok);margin:10px 0 0}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p,details li{margin:6px 0}
+</style>
+  <div>
+    <div id="notes"></div>
+    <details><summary>Tipp 1</summary><p>Schau dir die Pullis von Olivia und Tanja an. Ihre Lieblingszahlen verraten die Verschiebung.</p></details>
+    <details><summary>Tipp 2</summary><p>Für Olivias Zettel: Drehe so lange, bis die Verschiebung 4 anzeigt. Dann steht außen A über innen E. Teste es mit dem Beispiel: Innen A – außen W. Das passt zu „Was“!</p></details>
+    <details><summary>Tipp 3</summary><p>Umlaute wie ü, Leerzeichen und Satzzeichen wurden nicht verschlüsselt. Sie bleiben einfach stehen.</p></details>
+    <details><summary>Lösung für Lehrkräfte</summary>
+      <p><strong>Olivia (Verschiebung 4):</strong> Aew wglirowx hy himriv Wglaiwxiv? → <strong>Was schenkst du deiner Schwester?</strong></p>
+      <p><strong>Tanja (Verschiebung 6):</strong> Kotkt Mazyinkot lüx jok Koyhgnt. → <strong>Einen Gutschein für die Eisbahn.</strong></p>
+      <p>Einstellung der Scheibe: außen A über innen E (Olivia) bzw. außen A über innen G (Tanja). Zum Entschlüsseln geht man vom Geheimbuchstaben 4 bzw. 6 Buchstaben im Alphabet zurück.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<style>
+.pad{position:fixed;left:0;right:0;bottom:0;background:var(--night);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.25);z-index:5}
+.pad[hidden]{display:none}
+.pad .in{max-width:980px;margin:0 auto}
+.keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.keys button{padding:0;min-height:50px;font-size:21px;background:#fff;color:#14223a}
+.keys button:active{background:#ffd166}
+.prow{display:flex;gap:8px;margin-top:8px}
+.prow button{flex:1;background:#2b4670}
+.prow #pd{background:var(--red)}
+@media(max-width:620px){.keys{grid-template-columns:repeat(7,minmax(0,1fr))}.keys button{min-height:44px}}
+body.padopen{padding-bottom:190px}
+</style>
+<div class="pad" id="pad" hidden>
+  <div class="in">
+    <div class="keys" id="keys"></div>
+    <div class="prow"><button type="button" id="pl">◀ zurück</button><button type="button" id="pb">⌫ löschen</button><button type="button" id="pr">weiter ▶</button><button type="button" id="pd">fertig</button></div>
+  </div>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ',ST=360/26;
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const mod=n=>((n%26)+26)%26;
+const pol=(cx,cy,r,a)=>{const t=(a-90)*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]};
+function sector(cx,cy,r1,r2,a0,a1){const [x1,y1]=pol(cx,cy,r2,a0),[x2,y2]=pol(cx,cy,r2,a1),[x3,y3]=pol(cx,cy,r1,a1),[x4,y4]=pol(cx,cy,r1,a0);
+ return `M${x1.toFixed(2)},${y1.toFixed(2)}A${r2},${r2} 0 0 1 ${x2.toFixed(2)},${y2.toFixed(2)}L${x3.toFixed(2)},${y3.toFixed(2)}A${r1},${r1} 0 0 0 ${x4.toFixed(2)},${y4.toFixed(2)}Z`}
+function ring(g,cx,cy,r1,r2,fill,fs,cls){
+ for(let i=0;i<26;i++){const a=i*ST,s=el('g',{},g);
+  el('path',{d:sector(cx,cy,r1,r2,a-ST/2,a+ST/2),class:'seg','data-i':i,fill,stroke:'#14223a','stroke-width':cls?1.6:.8},s);
+  const t=el('text',{x:cx,y:cy-(r1+r2)/2+fs*.36,'text-anchor':'middle',transform:`rotate(${a.toFixed(2)} ${cx} ${cy})`},s);
+  if(cls)t.setAttribute('class','lt');else t.setAttribute('style',`font:900 ${fs}px Nunito,sans-serif`);t.textContent=AB[i]}}
+
+/* ---------- Szene ---------- */
+const wf=$('wf');for(let i=0;i<26;i++)el('circle',{cx:46+Math.random()*182,cy:66+Math.random()*150,r:1.5+Math.random()*1.6,fill:'#fff'},wf);
+const mini=$('mini');ring(el('g',{transform:'rotate(-55.4 1092 118)'},mini),1092,118,47,68,'#139fd6',9);ring(mini,1092,118,28,47,'#bfe6f7',8);
+el('circle',{cx:1092,cy:118,r:28,fill:'#fff',stroke:'#14223a'},mini);el('circle',{cx:1092,cy:118,r:3,fill:'#14223a'},mini);
+const R=$('room'),SK='#f3cfae';
+function desk(x,name){
+ el('rect',{x:x-62,y:456,width:8,height:104,fill:'#6e4529'},R);el('rect',{x:x+54,y:456,width:8,height:104,fill:'#6e4529'},R);
+ el('rect',{x:x-66,y:410,width:132,height:48,rx:3,fill:'#8f5f34'},R);
+ el('rect',{x:x-74,y:398,width:148,height:14,rx:4,fill:'#b07a43'},R);
+ if(name){el('rect',{x:x-40,y:422,width:80,height:24,rx:6,fill:'#fff'},R);el('text',{x,y:439,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#1b2a41'},R).textContent=name}}
+function kid(x,o){
+ const y=344;
+ el('path',{d:`M${x-31},${y+24} Q${x},${y+12} ${x+31},${y+24} L${x+38},402 H${x-38}Z`,fill:o.sw},R);
+ if(o.num)el('text',{x,y:y+52,'text-anchor':'middle',style:"font:800 30px 'Baloo 2',sans-serif",fill:'#fff'},R).textContent=o.num;
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${x+sx},${y+30} Q${x+sx*1.4},${(y+30+hy)/2} ${hx},${hy}`,fill:'none',stroke:o.sw,'stroke-width':13,'stroke-linecap':'round'},R);el('circle',{cx:hx,cy:hy,r:7,fill:SK},R)};
+ if(o.arms==='up'){arm(-26,x-46,y-18);arm(26,x+46,y-18)}
+ else if(o.arms==='throw'){arm(-26,x-22,404);arm(26,x+50,y-34)}
+ else{arm(-26,x-24,404);arm(26,x+24,404)}
+ el('circle',{cx:x,cy:y,r:24,fill:SK},R);
+ el('path',{d:`M${x-24},${y-6}q-4,14 4,20M${x+24},${y-6}q4,14 -4,20`,stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},R);
+ el('circle',{cx:x-8,cy:y-2,r:2.6,fill:'#1b2a41'},R);el('circle',{cx:x+8,cy:y-2,r:2.6,fill:'#1b2a41'},R);
+ el('circle',{cx:x-14,cy:y+7,r:4,fill:'#f39a9a',opacity:.7},R);el('circle',{cx:x+14,cy:y+7,r:4,fill:'#f39a9a',opacity:.7},R);
+ if(o.mouth==='o')el('ellipse',{cx:x,cy:y+12,rx:4,ry:5,fill:'#8a3b2b'},R);
+ else el('path',{d:`M${x-8},${y+9} Q${x},${y+18} ${x+8},${y+9}`,fill:o.mouth==='grin'?'#8a3b2b':'none',stroke:'#8a3b2b','stroke-width':2.2,'stroke-linecap':'round'},R);
+ const tx=x+o.tip;
+ el('path',{d:`M${x-26},${y-12} Q${x-16},${y-56} ${tx},${y-84} Q${x+12},${y-48} ${x+26},${y-12}Z`,fill:o.hat},R);
+ el('circle',{cx:tx,cy:y-86,r:7,fill:'#fff'},R);
+ el('rect',{x:x-28,y:y-18,width:56,height:10,rx:5,fill:'#fff'},R)}
+function plane(x,y,s,rot){const g=el('g',{transform:`translate(${x},${y}) rotate(${rot}) scale(${s})`},R);
+ el('path',{d:'M-30,0 L30,-4 L-14,14Z',fill:'#fff',stroke:'#9fb1c6','stroke-width':1.5},g);el('path',{d:'M-30,0 L30,-4 L-8,4Z',fill:'#e3ecf5',stroke:'#9fb1c6','stroke-width':1.5},g)}
+function frog(x,y,s,rot){const g=el('g',{transform:`translate(${x},${y}) rotate(${rot||0}) scale(${s})`},R);
+ el('path',{d:'M-20,8 L0,-12 L20,8Z',fill:'#4caf50',stroke:'#2e7d32','stroke-width':1.5},g);
+ el('path',{d:'M-20,8 L-28,12 L-14,10Z M20,8 L28,12 L14,10Z',fill:'#388e3c'},g);
+ el('path',{d:'M0,-12 L-6,2 L6,2Z',fill:'#66bb6a'},g);
+ el('circle',{cx:-6,cy:-8,r:3.5,fill:'#fff'},g);el('circle',{cx:6,cy:-8,r:3.5,fill:'#fff'},g);
+ el('circle',{cx:-6,cy:-8,r:1.6,fill:'#1b2a41'},g);el('circle',{cx:6,cy:-8,r:1.6,fill:'#1b2a41'},g)}
+const trail=d=>el('path',{d,fill:'none',stroke:'#7f97b4','stroke-width':2.5,'stroke-dasharray':'6 7','stroke-linecap':'round'},R);
+
+/* Lehrerin (hinter der Tischreihe, in der Lücke) */
+(()=>{const x=968,y=268;
+ el('rect',{x:x-20,y:520,width:12,height:70,fill:'#3b3550'},R);el('rect',{x:x+8,y:520,width:12,height:70,fill:'#3b3550'},R);
+ el('ellipse',{cx:x-16,cy:592,rx:14,ry:7,fill:'#2a2238'},R);el('ellipse',{cx:x+16,cy:592,rx:14,ry:7,fill:'#2a2238'},R);
+ el('path',{d:`M${x-34},${y+30} Q${x},${y+16} ${x+34},${y+30} L${x+52},528 Q${x},540 ${x-52},528Z`,fill:'#2d6a73'},R);
+ el('path',{d:`M${x-14},${y+28} L${x},${y+54} L${x+14},${y+28}`,fill:'#fff'},R);
+ el('path',{d:`M${x-30},${y+36} Q${x-58},${y+10} ${x-70},${y-36}`,fill:'none',stroke:'#2d6a73','stroke-width':15,'stroke-linecap':'round'},R);
+ el('path',{d:`M${x+30},${y+36} Q${x+58},${y+10} ${x+70},${y-36}`,fill:'none',stroke:'#2d6a73','stroke-width':15,'stroke-linecap':'round'},R);
+ el('circle',{cx:x,cy:y,r:27,fill:SK},R);
+ el('path',{d:`M${x-27},${y-8}q-8,22 4,30M${x+27},${y-8}q8,22 -4,30`,stroke:'#b9b4c4','stroke-width':8,fill:'none','stroke-linecap':'round'},R);
+ el('circle',{cx:x-10,cy:y-2,r:8,fill:'none',stroke:'#1b2a41','stroke-width':2.2},R);el('circle',{cx:x+10,cy:y-2,r:8,fill:'none',stroke:'#1b2a41','stroke-width':2.2},R);
+ el('path',{d:`M${x-2},${y-2}h4`,stroke:'#1b2a41','stroke-width':2.2},R);
+ el('circle',{cx:x-10,cy:y-1,r:2.3,fill:'#1b2a41'},R);el('circle',{cx:x+10,cy:y-1,r:2.3,fill:'#1b2a41'},R);
+ el('path',{d:`M${x-18},${y-14}l11,4M${x+18},${y-14}l-11,4`,stroke:'#5a4a5a','stroke-width':2.6,'stroke-linecap':'round'},R);
+ el('path',{d:`M${x-8},${y+15}h16`,stroke:'#8a3b2b','stroke-width':2.6,'stroke-linecap':'round'},R);
+ el('path',{d:`M${x-30},${y-14} Q${x-24},${y-60} ${x-52},${y-108} Q${x+4},${y-70} ${x+30},${y-14}Z`,fill:'#d42c3c'},R);
+ el('circle',{cx:x-53,cy:y-110,r:8,fill:'#fff'},R);el('rect',{x:x-32,y:y-21,width:64,height:11,rx:5,fill:'#fff'},R);
+ // Zettel
+ const note=(nx,ny,rot,l1,l2,who)=>{const g=el('g',{transform:`rotate(${rot} ${nx} ${ny})`},R);
+  el('rect',{x:nx-78,y:ny-34,width:156,height:68,rx:3,fill:'#fffdf4',stroke:'#cfc4aa','stroke-width':1.5},g);
+  el('path',{d:`M${nx-70},${ny-8}H${nx+70}M${nx-70},${ny+16}H${nx+70}`,stroke:'#dbe6f2','stroke-width':1.5},g);
+  el('text',{x:nx,y:ny-12,'text-anchor':'middle',class:'nt'},g).textContent=l1;
+  el('text',{x:nx,y:ny+12,'text-anchor':'middle',class:'nt'},g).textContent=l2;
+  el('text',{x:nx-72,y:ny+30,'text-anchor':'start',style:'font:700 12px Caveat,cursive',fill:'#c42a3a'},g).textContent=who};
+ note(x-120,y-58,-7,'Aew wglirowx hy','himriv Wglaiwxiv?','Olivia');
+ note(x+122,y-58,6,'Kotkt Mazyinkot','lüx jok Koyhgnt.','Tanja');
+ el('circle',{cx:x-70,cy:y-38,r:8,fill:SK},R);el('circle',{cx:x+70,cy:y-38,r:8,fill:SK},R);
+})();
+
+/* Tische und Kinder */
+const KIDS=[
+ [130,{hat:'#2f7d4f',sw:'#e8b33a',hair:'#8a5a36',mouth:'smile',tip:-18}],
+ [300,{hat:'#3c7fc4',sw:'#d9534f',hair:'#3b2a1a',mouth:'grin',tip:22}],
+ [470,{hat:'#7d5bb0',sw:'#2a9d8f',hair:'#e0a84a',mouth:'smile',tip:-20}],
+ [640,{hat:'#ef8a3a',sw:'#4f8a3f',hair:'#5a3a22',mouth:'grin',tip:16,arms:'throw'}],
+ [810,{hat:'#d42c3c',sw:'#e36a8f',hair:'#8a5a36',mouth:'o',tip:-16,arms:'up',num:'4',name:'Olivia'}],
+ [1120,{hat:'#1f8a8a',sw:'#3f6fb5',hair:'#2b1d14',mouth:'o',tip:18,arms:'up',num:'6',name:'Tanja'}]];
+KIDS.forEach(([x,o])=>desk(x,o.name));
+KIDS.forEach(([x,o])=>kid(x,o));
+// Aktivitäten
+plane(130,404,.9,-4);
+frog(345,392,.9);frog(372,318,1,-18);trail('M318,398 Q330,318 362,322');
+const cr=el('g',{transform:'translate(470,396)'},R);el('path',{d:'M-26,0 L0,-18 L26,0 L0,6Z',fill:'#f48fb1',stroke:'#c2185b','stroke-width':1.5},cr);el('path',{d:'M0,-18 L-6,-34 L-2,-16Z M26,0 l10,-14 l-6,16Z',fill:'#f06292'},cr);
+plane(548,278,1.1,-12);trail('M688,312 Q640,250 586,272');
+plane(240,300,.9,14);trail('M128,254 Q170,250 214,290');
+frog(240,548,1.2,-10);frog(300,520,1,8);trail('M180,566 Q200,500 236,536');
+plane(742,566,1,8);
+for(const [cx,cy] of [[560,580],[1060,598],[420,600],[860,590]])el('circle',{cx,cy,r:9,fill:'#f4f7fb',stroke:'#b8c6d6'},R);
+
+/* ---------- Cäsarscheibe ---------- */
+const W=$('wheel'),RO=$('ro'),RI=$('ri');
+ring(RO,200,200,152,198,'#139fd6',22,1);ring(RI,200,200,104,152,'#bfe6f7',19,1);
+let off={o:0,i:0},drag=null;
+function show(live){
+ RO.style.transform=`rotate(${-off.o*ST}deg)`;RI.style.transform=`rotate(${-off.i*ST}deg)`;
+ const o=Math.round(off.o),i=Math.round(off.i),s=mod(i-o);
+ $('sh').textContent=s;$('top').innerHTML=`oben: außen <b>${AB[mod(o)]}</b> über innen <b>${AB[mod(i)]}</b>`}
+function step(r,d){clearHL();off[r]=Math.round(off[r])+d;show()}
+$('o1').onclick=()=>step('o',1);$('o2').onclick=()=>step('o',-1);$('i1').onclick=()=>step('i',1);$('i2').onclick=()=>step('i',-1);
+$('rs').onclick=()=>{off.o=Math.round(off.o/26)*26;off.i=Math.round(off.i/26)*26;clearHL();$('pair').textContent='';show()};
+const wp=e=>{const p=W.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(W.getScreenCTM().inverse());return {x:q.x-200,y:q.y-200}};
+const ang=p=>Math.atan2(p.x,-p.y)*180/Math.PI;
+W.addEventListener('pointerdown',e=>{const p=wp(e),r=Math.hypot(p.x,p.y);const ring=r>152?'o':r>104?'i':null;if(!ring||r>200)return;
+ drag={ring,a:ang(p),sum:0,start:off[ring],p0:p};try{W.setPointerCapture(e.pointerId)}catch(_){}(ring==='o'?RO:RI).classList.add('live');e.preventDefault()});
+W.addEventListener('pointermove',e=>{if(!drag)return;const a=ang(wp(e));let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;drag.a=a;drag.sum+=d;
+ off[drag.ring]=drag.start-drag.sum/ST;show(1)});
+W.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;(d.ring==='o'?RO:RI).classList.remove('live');
+ const p=wp(e);
+ if(Math.abs(d.sum)<4&&Math.hypot(p.x-d.p0.x,p.y-d.p0.y)<8){off[d.ring]=d.start;show();tapLetter(ang(p),d.ring);return}
+ off[d.ring]=Math.round(off[d.ring]);show()});
+W.addEventListener('pointercancel',()=>{if(drag){(drag.ring==='o'?RO:RI).classList.remove('live');off[drag.ring]=Math.round(off[drag.ring]);drag=null;show()}});
+function clearHL(){W.querySelectorAll('.hl').forEach(s=>s.classList.remove('hl'))}
+function tapLetter(a,ring){clearHL();const pos=Math.round(a/ST),io=mod(pos+Math.round(off.o)),ii=mod(pos+Math.round(off.i));
+ RO.querySelector(`[data-i="${io}"]`).classList.add('hl');RI.querySelector(`[data-i="${ii}"]`).classList.add('hl');
+ $('pair').textContent=`Innen ${AB[ii]} → außen ${AB[io]}`}
+show();
+
+/* ---------- Zettel-Tabellen ---------- */
+const NOTES=[
+ {who:'Olivia',gen:'Olivias',num:4,c:'Aew wglirowx hy himriv Wglaiwxiv?',p:'Was schenkst du deiner Schwester?'},
+ {who:'Tanja',gen:'Tanjas',num:6,c:'Kotkt Mazyinkot lüx jok Koyhgnt.',p:'Einen Gutschein für die Eisbahn.'}];
+const isL=ch=>/[a-z]/i.test(ch);
+let cells=[],sel=null;
+$('notes').innerHTML=NOTES.map((n,ni)=>{
+ const cw=n.c.split(' '),pw=n.p.split(' ');
+ return `<div class="note" id="n${ni}"><h3>${n.gen} Zettel <span class="chip fav">Lieblingszahl ${n.num}</span><span class="chip" id="k${ni}">offen</span></h3>
+ <div class="paper">${n.c}</div>
+ <div class="words">${cw.map((w,wi)=>`<div class="w">${[...w].map((ch,ci)=>{const pc=pw[wi][ci];
+  if(!isL(ch))return `<div class="c"><b>${ch}</b><button type="button" class="cell fix" tabindex="-1" disabled>${ch}</button></div>`;
+  if(wi===0)return `<div class="c"><b>${ch}</b><button type="button" class="cell given" disabled aria-label="Beispiel ${pc}">${pc}</button></div>`;
+  return `<div class="c"><b>${ch}</b><button type="button" class="cell" data-n="${ni}" data-a="${pc.toUpperCase()}" data-up="${ch===ch.toUpperCase()?1:0}" aria-label="Geheimbuchstabe ${ch}, Lösung eintragen"></button></div>`}).join('')}</div>`).join('')}</div>
+ <div class="nrow"><button type="button" data-chk="${ni}">Zettel prüfen</button><p class="out" id="r${ni}" aria-live="polite"></p></div>
+ <p class="plain" id="p${ni}" hidden></p></div>`}).join('');
+cells=[...document.querySelectorAll('.cell[data-a]')];
+const pad=$('pad'),keys=$('keys');
+keys.innerHTML=[...AB].map(l=>`<button type="button" data-k="${l}">${l}</button>`).join('');
+function choose(c){if(sel)sel.classList.remove('sel');sel=c;
+ if(c){c.classList.add('sel');pad.hidden=false;document.body.classList.add('padopen');c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ else{pad.hidden=true;document.body.classList.remove('padopen')}}
+function setL(c,l){c.dataset.v=l;c.textContent=l?(c.dataset.up==='1'?l:l.toLowerCase()):'';c.classList.remove('ok','bad');
+ const ni=c.dataset.n;$('r'+ni).textContent='';}
+function move(d){if(!sel)return;const k=cells.indexOf(sel)+d;if(k>=0&&k<cells.length)choose(cells[k])}
+function type(l){if(!sel)return;setL(sel,l);const k=cells.indexOf(sel);if(k<cells.length-1&&cells[k+1].dataset.n===sel.dataset.n)choose(cells[k+1])}
+function back(){if(!sel)return;if(sel.dataset.v)setL(sel,'');else{move(-1);if(sel)setL(sel,'')}}
+$('notes').addEventListener('click',e=>{const c=e.target.closest('.cell[data-a]');if(c){choose(c);return}
+ const b=e.target.closest('[data-chk]');if(b)check(+b.dataset.chk)});
+keys.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)type(b.dataset.k)});
+$('pl').onclick=()=>move(-1);$('pr').onclick=()=>move(1);$('pb').onclick=back;$('pd').onclick=()=>choose(null);
+document.addEventListener('keydown',e=>{if(!sel||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(/^[a-z]$/i.test(e.key)){e.preventDefault();type(e.key.toUpperCase())}
+ else if(e.key==='Backspace'){e.preventDefault();back()}
+ else if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}
+ else if(e.key==='ArrowRight'){e.preventDefault();move(1)}
+ else if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();choose(null)}});
+function check(ni){
+ const cs=cells.filter(c=>c.dataset.n==ni);let r=0,f=0;
+ cs.forEach(c=>{if(!c.dataset.v){c.classList.remove('ok','bad');return}f++;const ok=c.dataset.v===c.dataset.a;c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(ok)r++});
+ const o=$('r'+ni),ch=$('k'+ni),p=$('p'+ni);
+ if(r===cs.length){o.textContent='Super, alles richtig entschlüsselt!';o.className='out good';ch.textContent='gelöst ✓';ch.classList.add('done');p.textContent='„'+NOTES[ni].p+'“';p.hidden=false;choose(null)}
+ else{o.textContent=`${r} von ${cs.length} Buchstaben richtig`+(f<cs.length?` – ${cs.length-f} noch leer.`:'.');o.className='out warn';ch.textContent='offen';ch.classList.remove('done');p.hidden=true}}
+}
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>

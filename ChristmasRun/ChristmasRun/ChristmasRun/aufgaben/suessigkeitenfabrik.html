@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süßigkeitenfabrik</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zur Kombinatorik: In der Wichtel-Weihnachtssüßigkeitenfabrik stellt Wichtelin Flocke Weihnachtstüten zusammen – je eine Schokolade, ein saurer Drop und eine Zuckerstange. Janosch packt die sauren Drops, Pascal schaut zu. Die Kinder überlegen zuerst, wie viele Möglichkeiten Janosch für den ersten sauren Drop hat, packen dann alle Tüten, rechnen 3 · 4 · 2 = 24 und wählen zum Schluss das richtige Baumdiagramm aus. Zählprinzip, Baumdiagramm, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffaf0,#1c2a40);--rule:light-dark(#8e1a20,#ff9aa4);--tool:light-dark(#f6f9fc,#101d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+.scene{display:block;width:100%;min-width:860px;height:auto;border-radius:16px}
+/* Hervorhebungen */
+b,strong{font-weight:900}
+.c{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:4px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.rule{color:var(--rule);font-weight:800}
+/* Situation */
+.intro{padding-top:28px;padding-bottom:8px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p,.story p{font-size:18px;margin:0 0 10px;max-width:80ch}
+.intro ul{margin:0 0 10px;padding-left:1.2em;max-width:80ch;font-size:18px}.intro li{margin:4px 0}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.chip.done{background:#1d8a4c;color:#fff}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;max-width:80ch}
+/* Dialog */
+.dlg{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-width:80ch}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say.r{flex-direction:row-reverse}
+.say .av{flex:none;width:58px;text-align:center;font:800 12px/1.1 Nunito,sans-serif;color:var(--mut)}
+.say .av svg{width:58px;height:58px;display:block;background:var(--card);border-radius:50%;border:2px solid var(--line)}
+.say .bub{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:9px 14px;font-size:17px;position:relative}
+.say .bub.think{border-style:dashed;font-style:italic}
+.say .bub em.n{font-style:normal;font-weight:900;color:var(--mut);display:block;font-size:13px}
+/* Aufgaben */
+.task{padding:24px 0 26px;border-top:2px solid var(--line)}
+.task>h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.task>h2 .pen{font-size:.9em}
+.task .tbody>p{margin:0 0 10px;max-width:80ch;font-size:18px}
+.task.locked>h2{color:var(--mut)}
+.task.locked .tbody{display:none}
+.task:not(.locked) .lockmsg{display:none}
+.lockmsg{background:var(--card);border-radius:16px;padding:18px;font-weight:800;color:var(--mut);text-align:center}
+.task.flash{animation:flashT 1.2s ease-out}
+@keyframes flashT{0%{background:light-dark(#fff3c4,#3a3210)}100%{background:transparent}}
+.tool{background:var(--tool);border:2px dashed light-dark(#9fb3c8,#3a5478);border-radius:20px;padding:12px 16px 16px;margin:12px 0}
+.tool>.th{font:800 18px 'Baloo 2',sans-serif;color:var(--mut);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.hinweis{background:light-dark(#fff6d8,#2e2810);border-left:6px solid #e8b33a;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700;max-width:80ch}
+.hinweis b{color:light-dark(#8a5a00,#ffd36a)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 260px}
+.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.out ul{margin:6px 0 0;padding-left:1.2em;font-weight:700;color:var(--ink)}
+.out ul li{margin:3px 0}
+.out .lvl{display:block;color:var(--rule);font-weight:900}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:center;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.8em}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.num[readonly]{border-style:dashed}
+details.tip{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0;max-width:900px}
+details.tip summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details.tip p{margin:6px 0 4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px;margin-top:6px}
+/* Lehrkräfte */
+.teacher{background:var(--card);border-radius:16px;padding:12px 20px;margin:30px 0 40px;border:2px solid var(--line)}
+.teacher>summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+.teacher .tlock{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.teacher .tlock input{font:800 18px Nunito,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink);width:10em}
+.teacher .tpanel{display:none;margin-top:12px}
+.teacher.ok .tpanel{display:block}.teacher.ok .tlock{display:none}
+.teacher .tbtns{display:flex;flex-wrap:wrap;gap:10px}
+.teacher details.sol{background:var(--bg);border-radius:12px;padding:10px 16px;margin:12px 0 0}
+.teacher details.sol summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer}
+.teacher details.sol p{margin:6px 0}
+.teacher .tnote{font-size:15px;color:var(--mut);font-weight:700;margin:10px 0 0;max-width:80ch}
+.skipbar{display:none;background:light-dark(#e8f0ff,#16264a);border:2px solid #3c7fc4;border-radius:16px;padding:12px 16px;margin:16px 0;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+.skipbar.show{display:flex}
+.skipbar button{background:#3c7fc4}
+</style>
+<style>
+.belt{animation:belt 7s linear infinite}
+@keyframes belt{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+.drip{animation:drip 1.2s ease-in-out infinite alternate}
+@keyframes drip{from{opacity:.8}to{opacity:1}}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:10px 12px 12px;margin:0;background:var(--paper)}
+legend{font:800 20px 'Baloo 2',sans-serif;padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:4px 12px 4px 6px;min-height:52px}
+.opt svg{width:40px;height:40px;flex:none}
+.opt[aria-pressed=true]{border-color:#d42c3c;background:light-dark(#fde6e8,#3d1a20);box-shadow:0 0 0 2px #d42c3c inset}
+.bags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bag{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:4px 10px 4px 4px;font-size:14px;font-weight:700}
+.bag svg{width:34px;height:40px;flex:none}
+.bag.flash{outline:3px solid #e07b00}
+.calcx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:800 22px Nunito,sans-serif}
+.calcx label{display:flex;flex-direction:column;align-items:center;font:800 13px Nunito,sans-serif;color:var(--mut);gap:2px}
+.qa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;font-weight:700;margin:8px 0}
+.shelf{display:none;margin-top:16px;overflow-x:auto}
+.shelf.show{display:block}
+.shelf table{border-collapse:collapse;font-size:12px}
+.shelf th{padding:4px 6px;font-weight:800;color:var(--mut);text-align:center}
+.shelf td{padding:2px;text-align:center}
+.shelf td svg{width:34px;height:40px;opacity:.55}
+.shelf td.had svg{opacity:1;filter:drop-shadow(0 0 3px #1d8a4c)}
+.shelf .rh{text-align:right;white-space:nowrap}
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tree{background:var(--bg);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;font:800 17px 'Baloo 2',sans-serif}
+.tree svg{width:100%;height:auto;display:block}
+.tree[aria-pressed=true]{border-color:#3c7fc4;box-shadow:0 0 0 2px #3c7fc4 inset}
+.tree.ok{border-color:#1d8a4c;box-shadow:0 0 0 3px #1d8a4c inset}.tree.bad{border-color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Süßigkeitenfabrik</h1>
+    <p>Überall duftet es nach Schokolade und anderen Leckereien.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" class="scene" viewBox="0 0 1200 600" role="img" aria-label="Die Wichtel-Süßigkeitenfabrik: Aus einem Kupferkessel fließt Schokolade in drei Formen für Vanille, Zartbitter und Vollmilch. Janosch steht am Automaten mit vier Gläsern voller saurer Drops: Waldmeister, Himbeere, Orange und Apfel. Daneben stehen zwei Gläser mit Zuckerstangen in Kirsche und Blaubeere. Pascal schaut zu und kratzt sich am Kopf. Rechts packt Wichtelin Flocke Weihnachtstüten, unten läuft ein Förderband mit Tüten.">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde3ea"/><stop offset="1" stop-color="#f6c7d2"/></linearGradient>
+  <linearGradient id="cu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a85a2a"/><stop offset=".5" stop-color="#e09a5c"/><stop offset="1" stop-color="#9a4f22"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".15"/><stop offset="1" stop-color="#ffffff" stop-opacity=".35"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#wall)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="intro">
+  <h2>Weihnachtstüten für den Markt <span class="chip" id="kAll">offen</span></h2>
+  <p>In der Wichtel-Weihnachtssüßigkeitenfabrik herrscht Hochbetrieb! Die Wichtel bereiten kleine <b>Weihnachtstüten</b> vor, die später auf dem Weihnachtsmarkt verkauft werden sollen.</p>
+  <p>Damit jede Tüte eine besondere Mischung enthält, darf aus jeder der drei Süßigkeitenarten <b>genau eine Sorte</b> ausgewählt werden:</p>
+  <ul>
+    <li><b>Schokolade:</b> <span class="c" style="--c:#e3bf55">Vanille</span>, <span class="c" style="--c:#3b2416">Zartbitter</span> oder <span class="c" style="--c:#a0682f">Vollmilch</span></li>
+    <li><b>Saure Drops:</b> <span class="c" style="--c:#2fa35a">Waldmeister</span>, <span class="c" style="--c:#f06aa8">Himbeere</span>, <span class="c" style="--c:#f28c28">Orange</span> oder <span class="c" style="--c:#a8cf3a">Apfel</span></li>
+    <li><b>Zuckerstangen:</b> <span class="c" style="--c:#b3122e">Kirsche</span> oder <span class="c" style="--c:#2a5bd6">Blaubeere</span></li>
+  </ul>
+  <p>Wichtelin <b>Flocke</b> ist für die Zusammenstellung der Tüten verantwortlich. <b>Jede Tüte</b> enthält <b>genau eine Schokolade</b>, <b>einen sauren Drop</b> und <b>eine Zuckerstange</b>. <b>Janosch</b> füllt die sauren Drops ab, und <b>Pascal</b> schaut den beiden neugierig zu.</p>
+  <p class="q">Wie viele verschiedene Weihnachtstüten kann Flocke zusammenstellen?</p>
+</section>
+
+<section class="task" id="t1">
+  <h2><span class="pen">✏️</span> Aufgabe 1: Janosch fängt an <span class="chip" id="k1">offen</span></h2>
+  <div class="tbody">
+    <div id="dlg1"></div>
+    <div class="cats" id="ov1" style="max-width:560px;margin:12px 0"></div>
+    <div class="qa"><span>Janosch packt als Erster einen <b>sauren Drop</b>. Er hat</span><input class="num s" id="q1a" inputmode="numeric" autocomplete="off" aria-label="Anzahl Möglichkeiten für Janosch"><span><b>Möglichkeiten</b>.</span></div>
+    <div class="row"><button type="button" id="chk1">Prüfen</button><div class="out" id="out1" aria-live="polite"></div></div>
+    <div class="tips">
+      <details class="tip" id="tip11"><summary>Tipp 1</summary><p>Zähle im Bild, wie viele Gläser mit sauren Drops Janosch am Automaten hat.</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Janosch kümmert sich nur um die <b>sauren Drops</b>. Schau dir oben die Auswahl der sauren Drops an: Wie viele <b>verschiedene</b> Sorten kann er nehmen?</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="task locked" id="t2">
+  <h2><span class="pen">✏️</span> Aufgabe 2: Flockes Packtisch <span class="chip" id="k2">gesperrt</span></h2>
+  <div class="lockmsg">🔒 Hilf zuerst Janosch und Flocke bei Aufgabe 1.</div>
+  <div class="tbody">
+    <p>Pack an Flockes Packtisch <b>alle verschiedenen Tüten</b>: immer <b>einen sauren Drop</b>, <b>eine Schokolade</b> und <b>eine Zuckerstange</b>. Achte darauf, <b>keine Tüte doppelt</b> zu packen und <b>keine zu vergessen</b>. Wenn du glaubst, dass du alle hast, drück auf „Prüfen“.</p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Flockes Packtisch <span class="chip" id="kBags">0 Tüten gepackt</span></div>
+      <div id="pk2"></div>
+      <div class="row"><button type="button" id="chkP">Prüfen</button><div class="out" id="outP" aria-live="polite"></div></div>
+    </div>
+    <div id="mult" hidden>
+      <h3 style="font-size:24px;margin:18px 0 6px">Wie viele Möglichkeiten sind das denn?</h3>
+      <p style="margin:0 0 8px;max-width:80ch;font-size:18px">Das geht auch mit einer <b>Rechnung</b>: Trag ein, wie viele Sorten es von jeder Süßigkeitenart gibt, <b>multipliziere</b> sie und trag das <b>Ergebnis</b> ein. In welcher Reihenfolge du die Zahlen einträgst, ist egal.</p>
+      <div class="tool"><div class="th">🧰 Werkzeugkasten: Die Rechnung</div>
+        <div class="calcx">
+          <label>Sorten<input class="num s fac" inputmode="numeric" autocomplete="off" aria-label="erste Anzahl Sorten"></label>·
+          <label>Sorten<input class="num s fac" inputmode="numeric" autocomplete="off" aria-label="zweite Anzahl Sorten"></label>·
+          <label>Sorten<input class="num s fac" inputmode="numeric" autocomplete="off" aria-label="dritte Anzahl Sorten"></label>=
+          <label>Tüten<input class="num s" id="res" inputmode="numeric" autocomplete="off" aria-label="Anzahl verschiedener Tüten"></label>
+        </div>
+        <div class="row"><button type="button" id="chk2">Prüfen</button><div class="out" id="out2" aria-live="polite"></div></div>
+      </div>
+    </div>
+    <div class="tips">
+      <details class="tip" id="tip21"><summary>Tipp 1</summary><p>Geh der Reihe nach vor: Nimm einen Drop, zum Beispiel <span class="c" style="--c:#2fa35a">Waldmeister</span>, und pack ihn mit jeder Schokolade und jeder Zuckerstange. Dann kommt der nächste Drop dran.</p></details>
+      <details class="tip" id="tip22"><summary>Tipp 2</summary><p>Zu <b>jedem</b> der sauren Drops passt <b>jede</b> Schokolade – und zu jeder dieser Mischungen <b>jede</b> Zuckerstange.</p></details>
+      <details class="tip"><summary>Tipp 3</summary><p>Wenn du mehrere Entscheidungen nacheinander triffst und jede Auswahl unabhängig ist, kannst du die Anzahl der Möglichkeiten miteinander <b>multiplizieren</b>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="task locked" id="t3">
+  <h2><span class="pen">✏️</span> Aufgabe 3: Pascal will es übersichtlich <span class="chip" id="k3">gesperrt</span></h2>
+  <div class="lockmsg">🔒 Pack zuerst alle Tüten und rechne aus, wie viele es sind.</div>
+  <div class="tbody">
+    <div id="dlg3"></div>
+    <p>Flocke überlegt und zeichnet die Entscheidungen mit <b>Strichen</b>: Vom Startpunkt aus zeichnet sie für jede Sorte der ersten Süßigkeit einen Strich. An jedem Ende <b>fächert</b> sie wieder auf – für jede Sorte der nächsten Süßigkeit ein Strich. Und dann noch einmal für die dritte Süßigkeit. Jeder Punkt ist eine Sorte, die Farbe zeigt, welche. <b>Jeder Weg vom Start bis ganz nach rechts ist eine Tüte.</b></p>
+    <p>Welcher Baum zeigt, wie <b>Pascal</b> die Tüten packen möchte – erst <b>saure Drops</b>, dann <b>Schokolade</b>, dann <b>Zuckerstangen</b>?</p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Flockes Zeichnungen – tippe die richtige an</div>
+      <div class="trees" id="trees"></div>
+      <div class="out" id="out3" aria-live="polite" style="margin-top:12px"></div>
+    </div>
+    <div class="tips">
+      <details class="tip" id="tip31"><summary>Tipp 1</summary><p>Schau oben über den Spalten: Steht dort die richtige Reihenfolge – Drops, Schoko, Zucker?</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Zähle, wie viele Striche von <b>jedem</b> Punkt abgehen: Nach jedem Drop müssen es 3 Schokoladen sein, nach jeder Schokolade 2 Zuckerstangen. Am Ende müssen so viele Enden da sein, wie es Tüten gibt.</p></details>
+    </div>
+    <div id="dlg4"></div>
+  </div>
+</section>
+
+<details class="teacher" id="teacher"><summary>🔐 Tools für Lehrkräfte</summary>
+  <div class="tlock"><label for="tCode">Code:</label><input id="tCode" type="password" autocomplete="off" aria-label="Code für Lehrkräfte"><button type="button" id="tOk">Bestätigen</button><span id="tMsg" style="font-weight:800;color:var(--warn)"></span></div>
+  <div class="tpanel">
+    <div class="tbtns">
+      <button type="button" id="tSol">Lösung anzeigen</button>
+      <button type="button" class="sec" id="tSkip">Schülerinnen dürfen überspringen</button>
+      <button type="button" class="sec" id="tAll">Alle Aufgaben aufklappen (Vorschau)</button>
+    </div>
+    <details class="sol" style="display:none"><summary>Lösung für Lehrkräfte</summary>
+<p><strong>Aufgabe 1:</strong> Janosch hat <strong>4 Möglichkeiten</strong> (Waldmeister, Himbeere, Orange, Apfel).</p>
+  <p><strong>Aufgabe 2:</strong> Am Packtisch werden alle <strong>24 Tüten</strong> gepackt (doppelte Tüten werden abgelehnt). Erst wenn alle 24 gepackt sind, öffnet sich die Rechnung. Saure Drops 4 Sorten, Schokolade 3, Zuckerstangen 2; jede Wahl ist unabhängig, also wird multipliziert (Zählprinzip): <strong>4 · 3 · 2 = 24</strong>. Die Reihenfolge der Faktoren ist egal, jede der Zahlen 4, 3 und 2 muss genau einmal vorkommen.</p>
+  <p><strong>Aufgabe 3:</strong> Richtig ist das Baumdiagramm mit der Reihenfolge Drops → Schokolade → Zuckerstangen und 4 → 12 → 24 Ästen. Die anderen Zeichnungen haben die falsche Reihenfolge (Schokolade zuerst), nur 2 Schokoladen pro Drop (16 Enden) oder sind nur beim ersten Drop vollständig gezeichnet.</p>
+    </details>
+    <p class="tnote">„Überspringen“ blendet für die Kinder oben einen Knopf ein. Wird er gedrückt, meldet die Station dem Spiel, dass übersprungen wurde – die Spur geht dann ohne diese Spezialaufgabe weiter.</p>
+  </div>
+</details>
+
+</main>
+<script>
+/* ---------- gemeinsame Bausteine aller Stationen ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,style,fill,anchor='middle')=>{const t=el('text',{x,y,'text-anchor':anchor,style,fill},p);t.textContent=s;return t};
+const star=(cx,cy,R,r,n=5)=>{let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.s?` scale(${o.s})`:''}${o.flip?' scale(-1,1)':''}`},p);
+ if(!o.noLegs){el('rect',{x:-12,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g)}
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ if(o.apron){el('rect',{x:-15,y:-60,width:30,height:32,rx:4,fill:o.apron},g)}
+ else{el('path',{d:'M-24,-34 H24',stroke:'#00000033','stroke-width':4},g)}
+ el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+ for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+ if(o.braids)for(const s of [-1,1]){el('path',{d:`M${s*16},-86 q${s*8},20 ${s*4},38`,stroke:o.braids,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:s*20,cy:-48,r:4,fill:'#d42c3c'},g)}
+ if(o.glasses){for(const s of [-1,1])el('circle',{cx:s*6,cy:-87,r:5,fill:'#ffffff40',stroke:'#3b3550','stroke-width':1.6},g);el('path',{d:'M-1,-87 h2',stroke:'#3b3550','stroke-width':1.6},g)}
+ el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+ el('ellipse',{cx:-10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);el('ellipse',{cx:10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);
+ el('path',{d:o.open?'M-6,-80 q6,8 12,0Z':o.hmm?'M-5,-78 q5,-3 10,0':'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:o.open?'#8a3b2b':'none'},g);
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ if(!o.noArms){arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36)}
+ if(o.name){const ny=o.ny??8;el('rect',{x:-34,y:ny,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},g);el('text',{x:0,y:ny+16,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+/* Kopf eines Wichtels als rundes Bildchen für den Dialog */
+function avatar(hat,sw,o={}){const s=el('svg',{viewBox:'-42 -150 84 90','aria-hidden':'true'});elf(s,0,0,hat,sw,{...o,noArms:1,noLegs:1,s:null,name:null});return s}
+function dialog(box,lines){/* lines: [{who,hat,sw,o,text,r,think}] */
+ box.classList.add('dlg');
+ for(const L of lines){const d=document.createElement('div');d.className='say'+(L.r?' r':'');
+  const a=document.createElement('div');a.className='av';a.append(L.svg||avatar(L.hat,L.sw,L.o||{}));a.append(L.who);
+  const b=document.createElement('div');b.className='bub'+(L.think?' think':'');b.innerHTML=(L.think?'<em class="n">denkt:</em>':'')+L.text;
+  d.append(a,b);box.append(d)}}
+const clean=v=>{v=(v||'').replace(/[\s']/g,'');if(v.includes(','))return v.replace(/\./g,'').replace(',','.');if(/^\d{1,3}(\.\d{3})+$/.test(v))return v.replace(/\./g,'');return v};
+const numOf=inp=>{const v=clean(inp.value);return v===''?null:+v};
+function chipSet(id,ok,on,off){const c=$(id);if(!c)return;c.textContent=ok?on:off;c.classList.toggle('done',!!ok)}
+function mark(inp,ok){inp.classList.toggle('ok',ok===true);inp.classList.toggle('bad',ok===false)}
+function onlyDigits(inp,dec){inp.addEventListener('input',()=>{inp.value=inp.value.replace(dec?/[^\d,.]/g:/\D/g,'');inp.classList.remove('ok','bad')})}
+/* Rückmeldung: Text oben, Liste darunter */
+function say(out,cls,head,items){out.className='out '+(cls||'');out.innerHTML='';const h=document.createElement('span');h.innerHTML=head;out.append(h);
+ if(items&&items.length){const u=document.createElement('ul');for(const t of items){const li=document.createElement('li');li.innerHTML=t;u.append(li)}out.append(u)}}
+/* Aufgaben freischalten */
+const ST={unlock(id,o={}){const s=$(id);if(!s||!s.classList.contains('locked'))return;s.classList.remove('locked');s.dispatchEvent(new Event('unlock'));
+  if(o.scroll!==false){s.classList.add('flash');setTimeout(()=>{try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)}},
+ all(){document.querySelectorAll('.task.locked').forEach(s=>ST.unlock(s.id,{scroll:false}))}};
+</script>
+<script>
+{
+const CATS=[
+ {name:'Schokolade',opts:[['Vanille','#f1dfa6','#e3bf55'],['Zartbitter','#3b2416','#3b2416'],['Vollmilch','#8b5a2b','#a0682f']]},
+ {name:'Saure Drops',opts:[['Waldmeister','#2fa35a','#2fa35a'],['Himbeere','#f06aa8','#f06aa8'],['Orange','#f28c28','#f28c28'],['Apfel','#a8cf3a','#a8cf3a']]},
+ {name:'Zuckerstangen',opts:[['Kirsche','#b3122e','#b3122e'],['Blaubeere','#2a5bd6','#2a5bd6']]}];
+const FLO=['#e36a8f','#7a5cc4',{braids:'#f4d35e'}],JAN=['#2f7d4f','#f28c28',{hair:'#5a3a22'}],PAS=['#3c7fc4','#d42c3c',{hair:'#2b1d14'}];
+const U=(c,i)=>`<span class="c" style="--c:${CATS[c].opts[i][2]}">${CATS[c].opts[i][0]}</span>`;
+/* Mini-Bilder */
+function mini(p,c,i,x,y,s){const g=el('g',{transform:`translate(${x},${y}) scale(${s/40})`},p),col=CATS[c].opts[i][1];
+ if(c===0){el('rect',{x:4,y:8,width:32,height:24,rx:3,fill:col,stroke:'#00000040','stroke-width':1.5},g);for(const xx of [14.7,25.3])el('path',{d:`M${xx},8 V32`,stroke:'#00000030','stroke-width':1.5},g);el('path',{d:'M4,20 H36',stroke:'#00000030','stroke-width':1.5},g)}
+ else if(c===1){el('circle',{cx:20,cy:20,r:14,fill:col,stroke:'#00000035','stroke-width':1.5},g);el('ellipse',{cx:15,cy:15,rx:4,ry:3,fill:'#fff',opacity:.55},g);for(const [a,b] of [[24,24],[26,16],[17,27],[12,21]])el('rect',{x:a,y:b,width:2,height:2,fill:'#fff',opacity:.8},g)}
+ else{const d='M24,36 V14 Q24,5 16,5 Q9,5 9,13';el('path',{d,stroke:'#fff','stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('path',{d,stroke:col,'stroke-width':7,fill:'none','stroke-dasharray':'4 4'},g)}
+ return g}
+const miniSvg=(c,i)=>{const s=el('svg',{viewBox:'0 0 40 40','aria-hidden':'true'});mini(s,c,i,0,0,40);return s};
+/* Tüte: combo = Sorten-Index je Kategorie (null = nicht drin) */
+const bagSvg=combo=>{const s=el('svg',{viewBox:'0 0 34 40',width:34,height:40,'aria-hidden':'true'});
+ el('path',{d:'M5,10 L29,10 L32,38 H2Z',fill:'#e9f5ff',stroke:'#9fb3c8','stroke-width':1.5},s);
+ el('path',{d:'M8,10 Q17,3 26,10',stroke:'#d42c3c','stroke-width':3,fill:'none'},s);
+ const P=[[11,20],[23,20],[17,31]];combo.forEach((v,c)=>{if(v!==null&&v!==undefined)el('circle',{cx:P[c][0],cy:P[c][1],r:5,fill:CATS[c].opts[v][1],stroke:'#00000030'},s)});return s};
+
+/* ---------- Szene ---------- */
+(()=>{const S=$('s');
+ el('rect',{x:0,y:0,width:1200,height:16,fill:'#8a5a6a'},S);
+ el('path',{d:'M0,40 H1200 M0,58 H1200',stroke:'url(#cu)','stroke-width':10},S);
+ for(const x of [120,420,760,1080])el('rect',{x:x-8,y:32,width:16,height:34,rx:3,fill:'#9a4f22'},S);
+ el('rect',{x:360,y:74,width:480,height:46,rx:12,fill:'#d42c3c',stroke:'#fff','stroke-width':3},S);
+ tx(S,600,106,'Wichtel-Süßigkeitenfabrik',"font:800 26px 'Baloo 2',sans-serif",'#fff');
+ for(const x of [60,1040]){el('rect',{x,y:76,width:100,height:70,rx:35,fill:'#1d3557'},S);el('rect',{x,y:110,width:100,height:36,fill:'#1d3557'},S);for(let i=0;i<8;i++)el('circle',{cx:x+10+i*12,cy:90+(i*17)%50,r:1.6,fill:'#fff'},S)}
+ el('rect',{x:0,y:430,width:1200,height:170,fill:'#9a6a5a'},S);
+ for(let i=0;i<13;i++)el('path',{d:`M${i*100},430 L${i*120-60},600`,stroke:'#87594a','stroke-width':2},S);
+ el('path',{d:'M0,430 H1200',stroke:'#6e4038','stroke-width':4},S);
+ // --- Schokolade ---
+ el('path',{d:'M70,330 L60,410 M190,330 L200,410',stroke:'#6e4038','stroke-width':8},S);
+ el('path',{d:'M50,200 Q50,340 130,340 Q210,340 210,200Z',fill:'url(#cu)',stroke:'#7a3c18','stroke-width':3},S);
+ el('ellipse',{cx:130,cy:200,rx:80,ry:20,fill:'#5a3216',stroke:'#7a3c18','stroke-width':3},S);
+ el('path',{d:'M100,196 q15,-10 30,0 q15,10 30,0',stroke:'#7a4a28','stroke-width':4,fill:'none'},S);
+ el('path',{d:'M120,186 L130,150 L140,186',stroke:'#c9a227','stroke-width':5,fill:'none'},S);el('rect',{x:116,y:140,width:28,height:12,rx:4,fill:'#c9a227'},S);
+ el('path',{d:'M206,280 H246 V300',stroke:'url(#cu)','stroke-width':16,fill:'none'},S);
+ el('path',{d:'M246,306 Q248,340 244,372',stroke:'#5a3216','stroke-width':9,fill:'none',class:'drip','stroke-linecap':'round'},S);
+ el('rect',{x:20,y:384,width:282,height:14,rx:4,fill:'#c9ccd3',stroke:'#8a93a3'},S);
+ CATS[0].opts.forEach(([n,c,u],i)=>{const x=40+i*88;mini(S,0,i,x,326,62);el('rect',{x:x-4,y:398,width:70,height:22,rx:6,fill:'#fff'},S);tx(S,x+31,414,n,'font:800 12px Nunito,sans-serif','#14223a');el('rect',{x:x+6,y:416,width:50,height:3,rx:1.5,fill:u},S)});
+ tx(S,252,150,'Schokolade',"font:800 20px 'Baloo 2',sans-serif",'#8a3b52');
+ // --- Janosch am Drops-Automaten ---
+ elf(S,350,436,JAN[0],JAN[1],{...JAN[2],s:1.1,lh:[-26,-40],rh:[34,-70],open:true,name:'Janosch',ny:6});
+ const MX=-176;
+ el('rect',{x:566+MX,y:250,width:260,height:170,rx:14,fill:'#d42c3c',stroke:'#8e1a20','stroke-width':3},S);
+ el('rect',{x:586+MX,y:300,width:220,height:20,rx:5,fill:'#a8262f'},S);
+ for(let i=0;i<4;i++){const x=600+MX+i*54;el('rect',{x:x+10,y:322,width:14,height:40,fill:'#c9ccd3'},S);el('path',{d:`M${x+4},362 h26 l-6,14 h-14z`,fill:'#8a93a3'},S)}
+ tx(S,696+MX,404,'Saure Drops',"font:800 20px 'Baloo 2',sans-serif",'#fff');
+ CATS[1].opts.forEach(([n,c,u],i)=>{const x=617+MX+i*54;
+  el('path',{d:`M${x-22},300 V200 Q${x-22},178 ${x},178 Q${x+22},178 ${x+22},200 V300Z`,fill:'#e9f5ff',opacity:.6,stroke:'#9fb3c8','stroke-width':2},S);
+  for(let r=0;r<5;r++){const m=r%2?2:3;for(let k=0;k<m;k++){const xx=x+(k-(m-1)/2)*13,yy=290-r*18;mini(S,1,i,xx-8,yy-8,16)}}
+  el('path',{d:`M${x-22},300 V200 Q${x-22},178 ${x},178 Q${x+22},178 ${x+22},200 V300Z`,fill:'url(#glass)'},S);
+  el('rect',{x:x-24,y:170,width:48,height:10,rx:3,fill:'#8a93a3'},S);
+  el('rect',{x:x-26,y:338,width:52,height:18,rx:5,fill:'#fff'},S);tx(S,x,351,n,'font:800 9px Nunito,sans-serif','#14223a');el('rect',{x:x-18,y:353,width:36,height:2.5,rx:1,fill:u},S)});
+ // --- Zuckerstangen ---
+ CATS[2].opts.forEach(([n,c,u],i)=>{const x=704+i*80;
+  el('rect',{x:x-32,y:300,width:64,height:120,rx:10,fill:'#e9f5ff',opacity:.6,stroke:'#9fb3c8','stroke-width':2},S);
+  for(let k=0;k<4;k++){const cx=x-18+k*12,top=262+(k%2)*10,d=`M${cx+6},414 V${top+10} Q${cx+6},${top} ${cx-2},${top} Q${cx-10},${top} ${cx-10},${top+8}`;el('path',{d,stroke:'#fff','stroke-width':7,fill:'none','stroke-linecap':'round'},S);el('path',{d,stroke:c,'stroke-width':7,fill:'none','stroke-dasharray':'5 5'},S)}
+  el('rect',{x:x-32,y:300,width:64,height:120,rx:10,fill:'url(#glass)'},S);
+  el('rect',{x:x-30,y:388,width:60,height:22,rx:6,fill:'#fff'},S);tx(S,x,404,n,'font:800 11px Nunito,sans-serif','#14223a');el('rect',{x:x-22,y:406,width:44,height:3,rx:1.5,fill:u},S)});
+ tx(S,744,240,'Zuckerstangen',"font:800 20px 'Baloo 2',sans-serif",'#8a3b52');
+ // --- Pascal schaut zu und kratzt sich am Kopf ---
+ elf(S,905,436,PAS[0],PAS[1],{...PAS[2],s:1.1,lh:[-24,-38],rh:[20,-104],hmm:1,name:'Pascal',ny:6});
+ for(const [x,y,f] of [[940,300,22],[958,282,16]])tx(S,x,y,'?',`font:800 ${f}px 'Baloo 2',sans-serif`,'#3c7fc4');
+ // --- Flocke am Packtisch ---
+ elf(S,1100,436,FLO[0],FLO[1],{s:1.25,braids:'#f4d35e',lh:[-30,-50],rh:[28,-52]});
+ el('rect',{x:1010,y:384,width:180,height:14,rx:4,fill:'#b0703f'},S);el('rect',{x:1020,y:398,width:10,height:36,fill:'#8a5230'},S);el('rect',{x:1170,y:398,width:10,height:36,fill:'#8a5230'},S);el('rect',{x:1066,y:402,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},S);tx(S,1100,418,'Flocke','font:800 15px Nunito,sans-serif','#14223a');
+ const bg=el('g',{transform:'translate(1026,326) scale(1.5)'},S);bg.append(bagSvg([2,1,1]));
+ const bg2=el('g',{transform:'translate(1140,332) scale(1.3)'},S);bg2.append(bagSvg([0,3,1]));
+ // Förderband
+ const BY=520;el('rect',{x:0,y:BY,width:1200,height:26,rx:13,fill:'#2a2f38'},S);el('rect',{x:0,y:BY+4,width:1200,height:18,rx:9,fill:'#454c58'},S);
+ for(let x=20;x<1200;x+=40)el('circle',{cx:x,cy:BY+13,r:5,fill:'#8a93a3'},S);
+ for(let x=40;x<1200;x+=280)el('rect',{x,y:BY+26,width:12,height:54,fill:'#6f7b8a'},S);
+ const B=el('g',{class:'belt'},S);
+ const combos=[[0,0,0],[1,1,1],[2,2,0],[0,3,1],[1,2,1],[2,0,0],[0,1,1],[1,3,0],[2,3,1]];
+ for(let i=0;i<9;i++){const g=el('g',{transform:`translate(${30+i*160},${BY-46}) scale(1.2)`},B);g.append(bagSvg(combos[i]))}
+ for(let i=0;i<30;i++)el('circle',{cx:(i*137)%1200,cy:140+(i*53)%260,r:1.5,fill:'#fff',opacity:.6},S);
+})();
+
+/* ---------- Packtisch-Baustein ---------- */
+function packer(box,cats,o){const pick=cats.map(()=>null),packed=[];
+ const grid=document.createElement('div');grid.className='cats';
+ cats.forEach((ci,pos)=>{const f=document.createElement('fieldset');const lg=document.createElement('legend');lg.textContent=CATS[ci].name;f.append(lg);
+  const op=document.createElement('div');op.className='opts';
+  CATS[ci].opts.forEach(([n,c,u],i)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');
+   const lab=document.createElement('span');lab.innerHTML=U(ci,i);b.append(miniSvg(ci,i),lab);
+   b.onclick=()=>{pick[pos]=i;op.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));btn.disabled=pick.some(v=>v===null);
+    say(out,'',pick.some(v=>v===null)?'Wähle aus jeder Art eine Sorte.':'Bereit!')};op.append(b)});
+  f.append(op);grid.append(f)});
+ const row=document.createElement('div');row.className='row';
+ const btn=document.createElement('button');btn.type='button';btn.textContent=o.btn;btn.disabled=true;
+ const emp=document.createElement('button');emp.type='button';emp.className='sec';emp.textContent='Alle Tüten auspacken';
+ const out=document.createElement('div');out.className='out';out.setAttribute('aria-live','polite');out.textContent='Wähle aus jeder Art eine Sorte.';
+ row.append(btn,emp,out);const bags=document.createElement('div');bags.className='bags';bags.setAttribute('aria-label','Gepackte Tüten');
+ box.append(grid,row,bags);
+ const full=p=>{const c=[null,null,null];cats.forEach((ci,pos)=>c[ci]=p[pos]);return c};
+ const name=p=>cats.map((ci,pos)=>U(ci,p[pos])).join(' · ');
+ const render=()=>{bags.innerHTML='';packed.forEach(p=>{const d=document.createElement('div');d.className='bag';d.dataset.k=p.join('');const s=document.createElement('span');s.innerHTML=name(p);d.append(bagSvg(full(p)),s);bags.append(d)});o.onChange&&o.onChange(packed)};
+ btn.onclick=()=>{const k=pick.join('');
+  if(packed.some(p=>p.join('')===k)){say(out,'warn','Diese Mischung hat Flocke schon! Probier eine andere.');const d=bags.querySelector(`[data-k="${k}"]`);if(d){d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),1200)}return}
+  packed.push([...pick]);say(out,'good',`Tüte ${packed.length}: ${name(pick)}`);render()};
+ emp.onclick=()=>{packed.length=0;render();say(out,'','Alle Tüten sind wieder ausgepackt.')};
+ return {packed,full}}
+
+/* ---------- Aufgabe 1 ---------- */
+dialog($('dlg1'),[{who:'Flocke',hat:FLO[0],sw:FLO[1],o:FLO[2],think:1,text:'Janosch packt als Erster einen <b>sauren Drop</b> in die Tüte. <b>Wie viele Möglichkeiten</b> hat er dann eigentlich?'},
+ {who:'Janosch',hat:JAN[0],sw:JAN[1],o:JAN[2],r:1,text:'„Ich hab hier <span class="c" style="--c:#2fa35a">Waldmeister</span>, <span class="c" style="--c:#f06aa8">Himbeere</span>, <span class="c" style="--c:#f28c28">Orange</span> und <span class="c" style="--c:#a8cf3a">Apfel</span> – such dir was aus!“'}]);
+[1].forEach(ci=>{const f=document.createElement('fieldset');const lg=document.createElement('legend');lg.textContent=CATS[ci].name;f.append(lg);
+ const op=document.createElement('div');op.className='opts';CATS[ci].opts.forEach((x,i)=>{const d=document.createElement('div');d.className='opt';d.style.borderRadius='12px';const l=document.createElement('span');l.innerHTML=U(ci,i);d.append(miniSvg(ci,i),l);op.append(d)});
+ f.append(op);$('ov1').append(f)});
+onlyDigits($('q1a'));
+let tries1=0;
+$('chk1').onclick=()=>{const a=numOf($('q1a')),o=$('out1'),it=[];mark($('q1a'),a===null?null:a===4);
+ if(a===4){chipSet('k1',1,'gelöst ✓');say(o,'good','Richtig! Janosch hat <b>4 Möglichkeiten</b>: Waldmeister, Himbeere, Orange oder Apfel.');ST.unlock('t2');return}
+ tries1++;const T=tries1;
+ if(a===null)it.push('Trag zuerst eine Zahl ein.');
+ if(a!==null&&a!==4){let m='Zähle, wie viele Sorten saure Drops es gibt.';if(T>=2){if(a===3)m='3 Sorten gibt es bei der <b>Schokolade</b>. Janosch wählt aber einen <b>sauren Drop</b>.';else if(a===2)m='2 Sorten gibt es bei den <b>Zuckerstangen</b>. Janosch wählt einen <b>sauren Drop</b>.';else if(a===1)m='Er packt zwar <b>einen</b> Drop – aber er kann zwischen mehreren Sorten wählen.';else if(a===24||a===9)m='Zähle nur die Möglichkeiten für den <b>sauren Drop</b>.'}it.push(m)}
+ if(T>=3)$('tip11').open=true;
+ say(o,'warn',`Noch nicht ganz (${T}. Versuch).`,it)};
+
+/* ---------- Aufgabe 2 ---------- */
+let solved2=false,packedAll=false;
+const P2=packer($('pk2'),[1,0,2],{btn:'Tüte packen',onChange:p=>{$('kBags').textContent=`${p.length} ${p.length===1?'Tüte':'Tüten'} gepackt`;$('kBags').classList.toggle('done',p.length===24)}});
+let triesP=0;
+function showMult(){$('mult').hidden=false}
+$('chkP').onclick=()=>{const o=$('outP'),n=P2.packed.length;
+ if(n===24){packedAll=true;say(o,'good','Super! Du hast <b>alle verschiedenen Tüten</b> gepackt – mehr Mischungen gibt es nicht. Jetzt geht es unten weiter ⬇');showMult();
+  setTimeout(()=>{try{$('mult').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},300);return}
+ triesP++;const T=triesP,it=[];
+ const has=(d,c,z)=>P2.packed.some(p=>p[0]===d&&p[1]===c&&p[2]===z);
+ if(n===0){say(o,'warn','Du hast noch keine Tüte gepackt. Wähle einen Drop, eine Schokolade und eine Zuckerstange und drück auf „Tüte packen“.');return}
+ if(T>=2)for(let d=0;d<4;d++){let k=0;for(let c=0;c<3;c++)for(let z=0;z<2;z++)if(has(d,c,z))k++;it.push(`Mit ${U(1,d)}: ${k} ${k===1?'Tüte':'Tüten'}`+(k===6?' – fertig ✓':' – da fehlen noch welche.'))}
+ if(T>=3){const miss=[];for(let d=0;d<4;d++)for(let c=0;c<3;c++){const z=[0,1].filter(z=>!has(d,c,z));if(z.length)miss.push(`${U(1,d)} + ${U(0,c)}: es ${z.length>1?'fehlen':'fehlt'} noch `+z.map(x=>U(2,x)).join(' und '))}
+  it.push('<b>Hier fehlt noch etwas:</b>');it.push(...miss.slice(0,6));if(miss.length>6)it.push(`… und noch ${miss.length-6} weitere Mischungen.`);$('tip21').open=true}
+ say(o,'warn',`Du hast ${n} verschiedene ${n===1?'Tüte':'Tüten'} gepackt – es fehlen noch Tüten (${T}. Versuch).`+(T===1?'<span class="lvl">Geh der Reihe nach vor, dann vergisst du keine.</span>':''),it)};
+const facs=[...document.querySelectorAll('.calcx .fac')];[...facs,$('res')].forEach(n=>onlyDigits(n));
+let tries2=0;
+$('chk2').onclick=()=>{const o=$('out2'),F=facs.map(numOf),r=numOf($('res'));
+ const sorted=F.filter(x=>x!==null).sort((a,b)=>a-b).join(),okF=sorted==='2,3,4';
+ const want=[2,3,4],used=[];facs.forEach((n,i)=>{const v=F[i];if(v===null){mark(n,null);return}const ok=want.includes(v)&&!used.includes(v);if(ok)used.push(v);mark(n,ok)});mark($('res'),r===null?null:r===24);
+ if(okF&&r===24){solved2=true;chipSet('k2',1,'gelöst ✓');say(o,'good',`Richtig! <b>${F.join(' · ')} = 24</b>. Flocke kann <b>24 verschiedene</b> Weihnachtstüten zusammenstellen – genau so viele, wie du gepackt hast!`);ST.unlock('t3');return}
+ tries2++;const T=tries2,it=[];
+ if(F.some(x=>x===null)||r===null)it.push('Trag alle vier Felder ein.');
+ const bad=F.filter(x=>x!==null&&![2,3,4].includes(x));
+ const dup=F.filter((x,i)=>x!==null&&F.indexOf(x)!==i);
+ if(T===1)it.push('Wie viele Sorten saure Drops, Schokoladen und Zuckerstangen gibt es? Diese drei Zahlen werden <b>multipliziert</b>.');
+ else{
+  if(bad.length)it.push(`${bad.join(' und ')} gibt es als Anzahl der Sorten nicht. Zähle die sauren Drops, die Schokoladen und die Zuckerstangen.`);
+  if(dup.length)it.push(`Die ${dup[0]} steht doppelt da. Jede Süßigkeitenart kommt <b>genau einmal</b> vor – jede Zahl also auch.`);
+  if(okF&&r!==null&&r!==24){let m=`Die drei Zahlen stimmen! Rechne noch einmal: zum Beispiel 4 · 3 = 12, dann 12 · 2.`;if(r===9)m='4 + 3 + 2 = 9: Hier wurde addiert. Die Zahlen werden aber <b>multipliziert</b>.';it.push(m)}
+  if(r===24&&!okF)it.push('Das Ergebnis stimmt! In die Felder davor gehören aber die <b>Anzahlen der Sorten</b> – von jeder Süßigkeitenart eine Zahl.');
+  if(!okF&&!bad.length&&!dup.length&&F.every(x=>x!==null))it.push('Zähle noch einmal nach, wie viele Sorten es von jeder Süßigkeitenart gibt.')}
+ if(T>=3)$('tip22').open=true;
+ say(o,'warn',`Noch nicht ganz (${T}. Versuch).`,it)};
+$('t2').addEventListener('unlock',()=>{if(!solved2)chipSet('k2',0,'','offen')});
+$('tAll').addEventListener('click',showMult);
+
+/* ---------- Aufgabe 3: Baumdiagramme ---------- */
+dialog($('dlg3'),[{who:'Pascal',hat:PAS[0],sw:PAS[1],o:{...PAS[2],hmm:1},text:'<i>Pascal hat Flocke zugesehen und kratzt sich am Kopf.</i> „Puh, so viele Tüten! Stell mir das doch mal irgendwie <b>übersichtlich</b> dar: erst die <b>sauren Drops</b>, dann die <b>Schokolade</b> und dann die <b>Zuckerstangen</b>!“'}]);
+const COL={1:'Drops',0:'Schoko',2:'Zucker'};
+function drawTree(svg,order,counts,partial){const LH=11,X=[16,92,172,252];
+ const build=(lv,inFirst)=>{const kids=[];for(let i=0;i<counts[lv];i++){const first=lv===0?i===0:inFirst;
+  const expand=lv+1<order.length&&(!partial||first);kids.push({lv,i,kids:expand?build(lv+1,first):null})}return kids};
+ const root={lv:-1,kids:build(0,true)};let slot=0;
+ const lay=n=>{if(!n.kids){n.y=30+slot*LH;slot++;return n.y}const ys=n.kids.map(lay);n.y=(ys[0]+ys[ys.length-1])/2;return n.y};lay(root);
+ svg.setAttribute('viewBox',`0 0 290 ${Math.max(slot*LH,60)+34}`);
+ order.forEach((ci,lv)=>tx(svg,X[lv+1],14,COL[ci],'font:800 12px Nunito,sans-serif','#4a5b75'));
+ const lines=el('g',{},svg),dots=el('g',{},svg);
+ const draw=n=>{const x=X[n.lv+1];if(n.kids)for(const k of n.kids){el('path',{d:`M${x},${n.y} L${X[k.lv+1]},${k.y}`,stroke:'#8a93a3','stroke-width':1.4},lines);draw(k)}
+  if(n.lv>=0){const ci=order[n.lv];el('circle',{cx:x,cy:n.y,r:4.2,fill:CATS[ci].opts[n.i%CATS[ci].opts.length][1],stroke:'#00000040','stroke-width':.8},dots)}else el('circle',{cx:x,cy:n.y,r:5,fill:'#14223a'},dots)};
+ draw(root)}
+const TREES=[
+ {id:'part',order:[1,0,2],counts:[4,3,2],partial:true,fb:'Hier fehlen Äste: Nur beim ersten Drop sind alle Schokoladen und Zuckerstangen gezeichnet. Bei den anderen Drops fehlen sie. Zähl die Enden!'},
+ {id:'ok',order:[1,0,2],counts:[4,3,2],partial:false,fb:''},
+ {id:'two',order:[1,0,2],counts:[4,2,2],partial:false,fb:'Zähl die Striche nach jedem Drop: Es gibt <b>3</b> Schokoladensorten, hier sind es nur 2.'},
+ {id:'order',order:[0,1,2],counts:[3,4,2],partial:false,fb:'Diese Zeichnung zeigt auch alle 24 Tüten – aber Pascal wollte <b>zuerst die sauren Drops</b>, dann die Schokolade. Schau, was über den Spalten steht.'}];
+let tries3=0,solved3=false;
+TREES.forEach((t,n)=>{const b=document.createElement('button');b.type='button';b.className='tree';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Zeichnung '+(n+1));
+ const s=el('svg',{'aria-hidden':'true'});drawTree(s,t.order,t.counts,t.partial);b.append(s,document.createTextNode('Zeichnung '+(n+1)));
+ b.onclick=()=>{if(solved3)return;document.querySelectorAll('.tree').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('bad')});
+  const o=$('out3');
+  if(t.id==='ok'){solved3=true;b.classList.add('ok');chipSet('k3',1,'gelöst ✓');chipSet('kAll',1,'gelöst ✓');say(o,'good',`Richtig, Zeichnung ${n+1}! Erst <b>4</b> Drops, an jedem <b>3</b> Schokoladen, an jeder <b>2</b> Zuckerstangen: <b>4 · 3 · 2 = 24</b> Enden.`);
+   const box=$('dlg4');box.innerHTML='';dialog(box,[{who:'Pascal',hat:PAS[0],sw:PAS[1],o:{...PAS[2],open:true},text:'„Jetzt sehe ich es! Jedes Ende ist eine Tüte – <b>24 Enden, 24 Tüten</b>. Und egal, womit man anfängt: 4 · 3 · 2 ist dasselbe wie 3 · 4 · 2!“'}]);return}
+  tries3++;b.classList.add('bad');const it=[t.fb];if(tries3>=2)it.push('Zähle in jeder Spalte, wie viele Striche von <b>jedem</b> Punkt abgehen: nach jedem Drop 3, nach jeder Schokolade 2.');if(tries3>=3)$('tip31').open=true;
+  say(o,'warn',`Zeichnung ${n+1} ist es nicht.`,it)};
+ $('trees').append(b)});
+$('t3').addEventListener('unlock',()=>{if(!solved3)chipSet('k3',0,'','offen')});
+}
+</script>
+<script>
+/* ---------- Tools für Lehrkräfte ---------- */
+(function(){const T=$('teacher');if(!T)return;
+ const H=h=>{let x=5381;for(const c of h)x=((x<<5)+x+c.charCodeAt(0))>>>0;return x};
+ const open=()=>{T.classList.add('ok');$('tMsg').textContent=''};
+ const tryCode=()=>{if(H($('tCode').value.trim())===1964813209)open();else{$('tMsg').textContent='Der Code stimmt nicht.';$('tCode').select()}};
+ $('tOk').onclick=tryCode;$('tCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode()}});
+ if(/lehrer/.test(location.hash)||window.name==='lehrer')open();
+ const sol=T.querySelector('details.sol');
+ $('tSol').onclick=()=>{sol.style.display='';sol.open=true;$('tSol').textContent='Lösung wird angezeigt'};
+ $('tAll').onclick=()=>ST.all();
+ // Überspringen-Leiste für die Kinder
+ const bar=document.createElement('div');bar.className='skipbar';bar.id='skipBar';
+ bar.innerHTML='<span>⏭ Eure Lehrkraft hat erlaubt, diese Station zu überspringen.</span><button type="button" id="skipGo">Station überspringen</button><span id="skipMsg" aria-live="polite"></span>';
+ const first=document.querySelector('.task');if(first)first.parentNode.insertBefore(bar,first);
+ $('tSkip').onclick=()=>{const on=!bar.classList.contains('show');bar.classList.toggle('show',on);$('tSkip').textContent=on?'Überspringen ist erlaubt ✓':'Schülerinnen dürfen überspringen'};
+ $('skipGo').onclick=()=>{let inGame=false;try{if(window.parent!==window){parent.postMessage({wichteldorf:'ueberspringen'},'*');inGame=true}}catch(e){}
+  $('skipMsg').textContent=inGame?'Gleich geht es auf der Spur weiter.':'Im Spiel geht es jetzt auf der Spur weiter.';$('skipGo').disabled=true};
+})();
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>

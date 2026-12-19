@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodelbahn & Skilift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14223a;--mut:#4a5b75;--card:#edf3f9;--line:#d3deea;--red:#d42c3c;--warn:#b81f2f;--ok:#17773f;--night:#0f2140;--gold:#f2c230}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Rodelbahn &amp; Skilift</h1>
+    <p>Die Wichtel-Rodelmeisterschaft</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 600" role="img" aria-label="Verschneiter Hang mit kurviger Rodelbahn vom Starthäuschen bis zum Ziel. Drei Wichtel rodeln mit Startnummern auf den Trikots, einer trägt noch ein altes Trikot voller kleiner Sterne. Rechts fährt ein Sessellift mit Wichteln den Hang hinauf. Vorne sitzt Orlandie am Nähtisch mit Sternen und Balken, daneben hängen leere Trikots an einer Leine.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4e4"/><stop offset="1" stop-color="#e6f1fb"/></linearGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3edf7"/></linearGradient>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<path d="M0,300 L140,200 L250,260 L400,150 L520,240 L640,170 L760,250 L900,180 L1200,260 V600 H0Z" fill="#cfdeee"/>
+<path d="M400,150 L436,176 L414,174 L396,184 L372,170Z M140,200 L170,222 L150,220 L130,230 L114,216Z M640,170 L672,194 L650,192 L630,200 L612,188Z" fill="#fff"/>
+<path d="M0,600 V430 Q300,400 520,330 Q800,220 1200,110 V600Z" fill="url(#hill)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-top:34px;padding-bottom:10px;align-items:start}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.intro ul{margin:0;padding-left:1.2em;font-size:18px;font-weight:700}
+.rule{background:var(--card);border-radius:18px;padding:18px 20px}
+.rule h3{font-size:22px;margin-bottom:10px}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin-bottom:10px}
+.ex b{font:800 15px Nunito,sans-serif;color:var(--mut)}
+.syms{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.syms svg.st{width:22px;height:22px}.syms svg.ba{width:62px;height:22px}
+.syms.old svg.st{width:13px;height:13px}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="wrap intro">
+  <div>
+    <h2>Neue Trikots für Orlandie</h2>
+    <p>Traditionell veranstalten die Wichtel jedes Jahr einen großen Rodelwettbewerb. Im letzten Jahr erhielt jeder Wichtel entsprechend seiner Startnummer eine bestimmte Anzahl an Sternen auf sein Trikot genäht. Der Wichtel mit der Startnummer 1 bekam einen Stern, der mit der Startnummer 2 zwei Sterne und so weiter.</p>
+    <p>Das war allerdings ziemlich unpraktisch: Bei hohen Startnummern waren die Sterne nur schwer zu zählen, und Orlandie musste sehr viele Sterne basteln und aufnähen.</p>
+    <p>Deshalb hat sie sich für dieses Jahr etwas Neues überlegt: Jeweils 5 Sterne werden zu einem Balken zusammengefasst. Die übrigen Sterne bleiben einzeln.</p>
+    <p><strong>Hilf Orlandie bei der Vorbereitung:</strong></p>
+    <ul>
+      <li>Stelle für alle 20 Wichtel die passende Anzahl an Balken und Sternen dar.</li>
+      <li>Wie viele Balken und einzelne Sterne muss Orlandie insgesamt vorbereiten?</li>
+    </ul>
+  </div>
+  <div class="rule">
+    <h3>Alt und neu – Beispiel Startnummer 23</h3>
+    <div class="ex"><b>letztes Jahr</b><div class="syms old" id="exOld"></div></div>
+    <div class="ex"><b>dieses Jahr</b><div class="syms" id="exNew"></div></div>
+    <p style="margin:0;font-weight:700">23 Sterne = 4 Balken (je 5 Sterne) und 3 einzelne Sterne.</p>
+  </div>
+</section>
+
+<style>
+.work{background:#eaf2f9;padding:26px 0 34px}
+.work h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.work .lead{margin:0 0 16px;color:var(--mut);max-width:80ch}
+.wg{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.pal{position:sticky;top:12px;background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:12px}
+.pal h3{font-size:20px}
+.src{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;border-radius:14px;background:var(--card);color:var(--ink);border:3px solid var(--line);touch-action:none;cursor:grab;font-size:17px}
+.src svg.st{width:34px;height:34px}.src svg.ba{width:86px;height:28px}
+.src[aria-pressed=true]{border-color:var(--red);background:#fff3d6}
+.tot{background:var(--card);border-radius:14px;padding:10px 12px}
+.tot div{display:flex;justify-content:space-between;align-items:center;font-weight:800;padding:4px 0}
+.tot b{font:800 26px 'Baloo 2',sans-serif}
+.pal .sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+#ph{margin:0;font-size:14px;color:var(--mut);font-weight:700;min-height:2.6em}
+@media(max-width:820px){.wg{grid-template-columns:minmax(0,1fr)}.pal{top:0;z-index:5;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;box-shadow:0 6px 14px rgba(0,0,0,.12)}.pal h3,#ph,.pal .sec{grid-column:1/-1}.tot{grid-column:1/-1;display:flex;gap:16px;justify-content:space-around}.tot div{gap:8px}.tot b{font-size:20px}.src{min-height:54px}}
+.tab{background:var(--bg);border-radius:18px;padding:10px 14px}
+.row{display:grid;grid-template-columns:58px minmax(0,1fr) 78px 34px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.hd{font-size:14px;color:var(--mut);font-weight:800}
+.no{position:relative;width:52px;height:46px;display:grid;place-items:center;font:800 20px 'Baloo 2',sans-serif;color:#fff}
+.no svg{position:absolute;inset:0;width:100%;height:100%}
+.no span{position:relative;margin-top:6px}
+.zone{min-height:50px;border:2px dashed var(--line);border-radius:12px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;cursor:pointer;background:#fbfdff}
+.zone.hot{border-color:var(--red);background:#fff3d6}
+.zone.ok{border-style:solid;border-color:#1d8a4c}.zone.bad{border-style:solid;border-color:var(--red)}
+.zone:empty::before{content:"Balken oder Sterne hierher";color:var(--mut);font-size:14px;font-weight:700;padding-left:6px}
+.sym{min-height:40px;padding:2px;background:transparent;border:0;border-radius:8px}
+.sym svg.st{width:30px;height:30px;display:block}.sym svg.ba{width:76px;height:26px;display:block}
+.sym:hover{background:var(--card)}
+.val{font-weight:900;font-size:18px;text-align:right;white-space:nowrap}
+.mk{font-weight:900;font-size:20px;text-align:center}
+.mk.y{color:var(--ok)}.mk.n{color:var(--warn)}
+.note{grid-column:2/-1;font-size:14px;font-weight:800;color:var(--warn);margin-top:-2px}
+.note:empty{display:none}
+.chk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+#res{margin:0;font-weight:800;flex:1 1 280px}#res.good{color:var(--ok)}#res.warn{color:var(--warn)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+.ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:60;background:var(--bg);border-radius:12px;padding:6px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.ghost svg.st{width:40px;height:40px;display:block}.ghost svg.ba{width:100px;height:32px;display:block}
+</style>
+<section class="work">
+  <div class="wrap">
+    <h2>Trikots vorbereiten <span class="chip" id="k">offen</span></h2>
+    <p class="lead">Ziehe links einen Balken oder einen Stern in die passende Zeile – oder tippe erst einen Balken oder Stern an und dann eine Zeile, so oft du willst. Ein Symbol in der Tabelle antippen entfernt es wieder.</p>
+    <div class="wg">
+      <aside class="pal" aria-label="Balken und Sterne">
+        <h3>Zum Aufnähen</h3>
+        <button type="button" class="src" data-k="b" aria-pressed="false" aria-label="Balken für 5 Sterne"><span id="srcB"></span>Balken</button>
+        <button type="button" class="src" data-k="s" aria-pressed="false" aria-label="einzelner Stern"><span id="srcS"></span>Stern</button>
+        <p id="ph" aria-live="polite">Tippe oder ziehe einen Balken oder Stern.</p>
+        <div class="tot" aria-live="polite"><div><span>Balken</span><b id="tb">0</b></div><div><span>einzelne Sterne</span><b id="ts">0</b></div></div>
+        <button type="button" class="sec" id="reset">Alles zurücksetzen</button>
+      </aside>
+      <div>
+        <div class="tab" id="tab"><div class="row hd"><span>Start-Nr.</span><span>Trikot</span><span style="text-align:right">Sterne</span><span></span></div></div>
+        <div class="chk"><button type="button" id="check">Trikots bestätigen</button><p id="res" aria-live="polite"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tips{padding-top:22px;padding-bottom:40px}
+.tips h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px;max-width:75ch}
+.solt{border-collapse:collapse;margin:8px 0;font-size:15px}
+.solt td,.solt th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<section class="wrap tips">
+  <h2>Tipps</h2>
+  <div class="tg">
+    <details><summary>Tipp 1</summary><p>Wie oft passt die 5 in die Startnummer? So viele Balken bekommt das Trikot. Was übrig bleibt, sind einzelne Sterne.</p></details>
+    <details><summary>Tipp 2</summary><p>Ein Trikot hat nie 5 oder mehr einzelne Sterne – dann wird daraus ein Balken. Es bleiben also immer 0, 1, 2, 3 oder 4 einzelne Sterne.</p></details>
+    <details><summary>Tipp 3</summary><p>Schau dir das Muster an: Bei 1 bis 4 gibt es keinen Balken, bei 5 bis 9 einen Balken, bei 10 bis 14 zwei Balken … Die einzelnen Sterne zählen immer wieder 1, 2, 3, 4, 0.</p></details>
+  </div>
+  <details><summary>Lösung für Lehrkräfte</summary>
+    <p><strong>Insgesamt 34 Balken und 40 einzelne Sterne.</strong></p>
+    <p>Balken: Startnummer 5–9 je 1 (5), 10–14 je 2 (10), 15–19 je 3 (15), 20 hat 4 → 5 + 10 + 15 + 4 = 34. Einzelne Sterne: In jedem Fünferblock 1 + 2 + 3 + 4 + 0 = 10, bei vier Blöcken 40.</p>
+    <p>Probe: 34 · 5 + 40 = 210 = 1 + 2 + … + 20. Letztes Jahr musste Orlandie 210 Sterne nähen, jetzt nur noch 74 Teile.</p>
+    <div style="overflow-x:auto"><table class="solt" id="solt"></table></div>
+  </details>
+</section>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const N=20,SK='#f3cfae';
+const starPath=(cx,cy,r)=>{let d='';for(let k=0;k<10;k++){const rr=k%2?r*.45:r,a=k*Math.PI/5-Math.PI/2;d+=(k?'L':'M')+(cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2)}return d+'Z'};
+const STAR=`<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath(12,12.6,11)}" fill="#f2c230" stroke="#a87d00" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const BAR=`<svg class="ba" viewBox="0 0 84 26" aria-hidden="true"><rect x="1.5" y="1.5" width="81" height="23" rx="7" fill="#f2c230" stroke="#a87d00" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<path d="${starPath(12+i*15,13.2,5.6)}" fill="#fff6cf" stroke="#a87d00" stroke-width=".8"/>`).join('')}</svg>`;
+$('srcB').innerHTML=BAR;$('srcS').innerHTML=STAR;
+$('exOld').innerHTML=STAR.repeat(23);$('exNew').innerHTML=BAR.repeat(4)+STAR.repeat(3);
+
+/* ---------- Szene ---------- */
+(()=>{const S=$('s');
+ el('rect',{x:40,y:28,width:470,height:58,rx:12,fill:'#d42c3c',stroke:'#fff','stroke-width':3},S);
+ el('text',{x:275,y:67,'text-anchor':'middle',style:"font:800 28px 'Baloo 2',sans-serif",fill:'#fff'},S).textContent='Wichtel-Rodelmeisterschaft';
+ for(let i=0;i<9;i++)el('path',{d:starPath(66+i*52,98,7)},S).setAttribute('fill','#f2c230');
+ el('rect',{x:1040,y:116,width:70,height:52,fill:'#8a5a36'},S);el('path',{d:'M1030,120 L1075,88 L1120,120Z',fill:'#5a3a22'},S);el('path',{d:'M1032,118 L1075,90 L1118,118',stroke:'#fff','stroke-width':5,fill:'none'},S);
+ el('rect',{x:1060,y:132,width:30,height:16,rx:3,fill:'#fff'},S);el('text',{x:1075,y:145,'text-anchor':'middle',style:'font:800 11px Nunito,sans-serif',fill:'#d42c3c'},S).textContent='START';
+ el('path',{d:'M1120,168 V100',stroke:'#5a3a22','stroke-width':3},S);el('path',{d:'M1120,100 l26,8 l-26,8Z',fill:'#2f7d4f'},S);
+ const TR='M1040,172 C880,200 960,262 790,272 S560,250 560,320 S380,362 290,382 S130,402 30,420';
+ el('path',{d:TR,fill:'none',stroke:'#b9cfe4','stroke-width':52,'stroke-linecap':'round'},S);
+ el('path',{d:TR,fill:'none',stroke:'#e4eef8','stroke-width':38,'stroke-linecap':'round'},S);
+ el('path',{d:TR,fill:'none',stroke:'#cfe0f0','stroke-width':2,'stroke-dasharray':'10 12'},S);
+ el('path',{d:'M70,440 V360 M170,420 V340',stroke:'#5a3a22','stroke-width':5},S);
+ el('path',{d:'M70,364 L170,344 L170,372 L70,392Z',fill:'#fff',stroke:'#1b2a41','stroke-width':2},S);
+ for(let i=0;i<10;i++)for(let j=0;j<2;j++)if((i+j)%2)el('path',{d:`M${70+i*10},${364-i*2+j*14} l10,-2 v14 l-10,2Z`,fill:'#1b2a41'},S);
+ el('text',{x:120,y:338,'text-anchor':'middle',style:"font:800 18px 'Baloo 2',sans-serif",fill:'#1b2a41'},S).textContent='ZIEL';
+ const sledder=(x,y,rot,num,hat,jer,old)=>{const g=el('g',{transform:`translate(${x},${y}) rotate(${rot})`},S);
+  el('path',{d:'M-34,8 H30 Q40,8 40,-2',fill:'none',stroke:'#5a3a22','stroke-width':4,'stroke-linecap':'round'},g);
+  el('rect',{x:-30,y:-6,width:60,height:9,rx:3,fill:'#c0262d'},g);el('path',{d:'M-24,3 v5 M20,3 v5',stroke:'#5a3a22','stroke-width':3},g);
+  el('path',{d:'M-2,-8 L-26,-10 L-30,-2',fill:'none',stroke:'#3b3550','stroke-width':9,'stroke-linecap':'round'},g);
+  el('path',{d:'M-14,-6 Q-16,-44 2,-46 Q18,-44 16,-6Z',fill:jer},g);
+  el('text',{x:1,y:-20,'text-anchor':'middle',style:"font:800 15px 'Baloo 2',sans-serif",fill:'#fff'},g).textContent=num;
+  if(old)for(let k=0;k<14;k++){el('path',{d:starPath(-9+(k%5)*4.6,-38+Math.floor(k/5)*5+((k%5)%2)*0,2.2),fill:'#f2c230'},g)}
+  el('path',{d:'M12,-38 Q-2,-30 -20,-24',fill:'none',stroke:jer,'stroke-width':8,'stroke-linecap':'round'},g);el('circle',{cx:-22,cy:-24,r:5,fill:SK},g);
+  el('circle',{cx:2,cy:-58,r:14,fill:SK},g);el('circle',{cx:-3,cy:-59,r:1.8,fill:'#1b2a41'},g);
+  el('path',{d:'M-6,-51 q5,4 9,0',stroke:'#8a3b2b','stroke-width':1.8,fill:'none'},g);
+  el('path',{d:'M-12,-66 Q0,-84 30,-90 Q18,-76 16,-64Z',fill:hat},g);el('circle',{cx:31,cy:-91,r:4.5,fill:'#fff'},g);
+  el('rect',{x:-14,y:-70,width:30,height:7,rx:3.5,fill:'#fff'},g);
+  el('path',{d:'M8,-46 q16,2 28,-4 m-28,8 q14,6 24,4',stroke:'#f2c230','stroke-width':4,fill:'none','stroke-linecap':'round'},g);
+  for(const d of [[44,-30],[52,-18],[46,-6]])el('path',{d:`M${d[0]},${d[1]} h14`,stroke:'#9fb1c6','stroke-width':3,'stroke-linecap':'round'},g)};
+ sledder(905,222,-4,'7','#2f7d4f','#3c7fc4');
+ sledder(600,292,-12,'14','#8e4fc0','#2a9d8f',1);
+ sledder(300,374,-6,'19','#ef8a3a','#d9534f');
+ const L0=[900,600],L1=[1190,150];
+ el('path',{d:`M${L0[0]},${L0[1]} L${L1[0]},${L1[1]}`,stroke:'#3b4252','stroke-width':3},S);
+ el('path',{d:`M${L0[0]+22},${L0[1]+12} L${L1[0]+22},${L1[1]+12}`,stroke:'#3b4252','stroke-width':2},S);
+ for(const t of [.18,.5,.82]){const x=L0[0]+(L1[0]-L0[0])*t,y=L0[1]+(L1[1]-L0[1])*t;el('rect',{x:x-5,y:y,width:10,height:150-t*60,fill:'#6f7b8a'},S);el('rect',{x:x-14,y:y-4,width:46,height:8,fill:'#6f7b8a'},S)}
+ const chair=(t,hat,jer,occ)=>{const x=L0[0]+(L1[0]-L0[0])*t,y=L0[1]+(L1[1]-L0[1])*t,g=el('g',{transform:`translate(${x},${y})`},S);
+  el('path',{d:'M0,0 V40',stroke:'#3b4252','stroke-width':2.5},g);el('path',{d:'M-22,40 H18 V56 M-22,40 V54',stroke:'#d42c3c','stroke-width':5,fill:'none','stroke-linecap':'round'},g);
+  if(occ){el('path',{d:'M-6,40 Q-8,16 4,14 Q16,16 14,40Z',fill:jer},g);el('path',{d:'M-2,40 L-14,56 M8,40 L-2,58',stroke:'#3b3550','stroke-width':7,'stroke-linecap':'round'},g);
+   el('circle',{cx:4,cy:4,r:11,fill:SK},g);el('path',{d:'M-6,-2 Q2,-20 18,-26 Q12,-12 14,-2Z',fill:hat},g);el('circle',{cx:19,cy:-27,r:4,fill:'#fff'},g);el('rect',{x:-7,y:-5,width:22,height:6,rx:3,fill:'#fff'},g)}};
+ chair(.32,'#d42c3c','#3c7fc4',1);chair(.64,'#2f7d4f','#e8b33a',1);chair(.92,'#8e4fc0','#d9534f',0);
+ el('path',{d:'M596,600 V452 M870,600 V452',stroke:'#7a5434','stroke-width':6},S);
+ el('path',{d:'M596,458 Q733,486 870,458',fill:'none',stroke:'#9aa3ad','stroke-width':2},S);
+ [[640,'#d42c3c','1'],[700,'#3c7fc4','2'],[760,'#2f7d4f','3'],[820,'#8e4fc0','4']].forEach(([x,c,n],i)=>{const y=466+Math.sin((x-596)/274*Math.PI)*12;
+  el('path',{d:`M${x-22},${y} L${x-10},${y-4} Q${x},${y+4} ${x+10},${y-4} L${x+22},${y} L${x+30},${y+16} L${x+20},${y+20} L${x+18},${y+52} H${x-18} L${x-20},${y+20} L${x-30},${y+16}Z`,fill:c},S);
+  el('text',{x,y:y+38,'text-anchor':'middle',style:"font:800 18px 'Baloo 2',sans-serif",fill:'#fff'},S).textContent=n;
+  el('rect',{x:x-14,y:y-6,width:5,height:9,fill:'#c9a06a'},S);el('rect',{x:x+9,y:y-6,width:5,height:9,fill:'#c9a06a'},S)});
+ el('rect',{x:300,y:520,width:220,height:14,rx:3,fill:'#a8743f'},S);el('rect',{x:312,y:534,width:10,height:62,fill:'#7a5434'},S);el('rect',{x:498,y:534,width:10,height:62,fill:'#7a5434'},S);
+ el('path',{d:'M330,520 q20,-16 44,0Z',fill:'#c79b3a'},S);
+ for(let i=0;i<6;i++)el('path',{d:starPath(340+i*6,506-(i%2)*6,7)},S).setAttribute('fill','#f2c230');
+ const bb=el('g',{transform:'translate(400,506)'},S);el('rect',{x:0,y:0,width:60,height:14,rx:5,fill:'#f2c230',stroke:'#a87d00','stroke-width':1.5},bb);
+ const bb2=el('g',{transform:'translate(404,490) rotate(-6)'},S);el('rect',{x:0,y:0,width:60,height:14,rx:5,fill:'#f2c230',stroke:'#a87d00','stroke-width':1.5},bb2);
+ el('circle',{cx:488,cy:508,r:10,fill:'#3c7fc4'},S);el('path',{d:'M488,498 q20,-20 30,4',stroke:'#3c7fc4','stroke-width':1.5,fill:'none'},S);
+ el('path',{d:'M470,516 l20,-30',stroke:'#9aa3ad','stroke-width':2},S);
+ const O=el('g',{transform:'translate(250,600)'},S);
+ el('rect',{x:-20,y:-56,width:15,height:54,fill:'#3b3550'},O);el('rect',{x:5,y:-56,width:15,height:54,fill:'#3b3550'},O);
+ el('ellipse',{cx:-13,cy:-2,rx:14,ry:6,fill:'#2a1f22'},O);el('ellipse',{cx:13,cy:-2,rx:14,ry:6,fill:'#2a1f22'},O);
+ el('path',{d:'M-34,-128 Q0,-142 34,-128 L44,-50 H-44Z',fill:'#e36a8f'},O);
+ el('path',{d:'M-30,-110 H30 L36,-56 H-36Z',fill:'#fff',opacity:.9},O);
+ for(let i=0;i<3;i++)el('path',{d:starPath(-14+i*14,-84,5)},O).setAttribute('fill','#f2c230');
+ el('path',{d:'M30,-120 Q66,-110 82,-90',stroke:'#e36a8f','stroke-width':14,fill:'none','stroke-linecap':'round'},O);el('circle',{cx:84,cy:-88,r:8,fill:SK},O);
+ el('path',{d:'M-30,-120 Q-56,-100 -46,-76',stroke:'#e36a8f','stroke-width':14,fill:'none','stroke-linecap':'round'},O);el('circle',{cx:-44,cy:-74,r:8,fill:SK},O);
+ el('path',{d:'M-46,-74 l4,-30',stroke:'#c9a06a','stroke-width':3},O);
+ el('path',{d:'M-26,-150 q-10,30 4,50 M26,-150 q10,30 -4,50',stroke:'#c2410c','stroke-width':12,fill:'none','stroke-linecap':'round'},O);
+ for(const s of [-1,1])el('path',{d:`M${s*24},-156 L${s*44},-172 L${s*26},-144Z`,fill:'#e0b088'},O);
+ el('circle',{cx:0,cy:-154,r:26,fill:SK},O);
+ el('circle',{cx:-9,cy:-157,r:2.6,fill:'#1b2a41'},O);el('circle',{cx:9,cy:-157,r:2.6,fill:'#1b2a41'},O);
+ el('circle',{cx:-15,cy:-147,r:4,fill:'#f39a9a',opacity:.6},O);el('circle',{cx:15,cy:-147,r:4,fill:'#f39a9a',opacity:.6},O);
+ el('path',{d:'M-8,-143 Q0,-136 8,-143',stroke:'#8a3b2b','stroke-width':2.4,fill:'none','stroke-linecap':'round'},O);
+ el('path',{d:'M-28,-170 Q-20,-214 26,-236 Q16,-200 28,-170Z',fill:'#1f8a8a'},O);el('circle',{cx:27,cy:-237,r:7,fill:'#fff'},O);
+ el('rect',{x:-30,y:-176,width:60,height:11,rx:5.5,fill:'#fff'},O);
+ const sb=el('g',{},S);el('rect',{x:20,y:420,width:186,height:54,rx:14,fill:'#fff',stroke:'#1b2a41','stroke-width':2},sb);
+ el('path',{d:'M184,473 L214,452 L196,473',fill:'#fff',stroke:'#1b2a41','stroke-width':2},sb);el('path',{d:'M185,471 H197',stroke:'#fff','stroke-width':4},sb);
+ el('text',{x:113,y:442,'text-anchor':'middle',style:'font:800 14px Nunito,sans-serif',fill:'#1b2a41',id:'o1'},sb).textContent='5 Sterne = 1 Balken.';
+ el('text',{x:113,y:461,'text-anchor':'middle',style:'font:800 14px Nunito,sans-serif',fill:'#1b2a41',id:'o2'},sb).textContent='Hilfst du mir?';
+ for(let i=0;i<40;i++)el('circle',{cx:(i*271)%1200,cy:(i*97)%400,r:1.4+(i%3)*.6,fill:'#fff',opacity:.85},S);
+})();
+
+/* ---------- Tabelle ---------- */
+const JC=['#d42c3c','#3c7fc4','#2f7d4f','#8e4fc0','#ef8a3a','#1f8a8a'];
+const rows=[...Array(N+1)].map(()=>({b:0,s:0}));
+const tab=$('tab');
+tab.insertAdjacentHTML('beforeend',[...Array(N)].map((_,i)=>{const n=i+1;return `<div class="row" id="r${n}">
+ <span class="no"><svg viewBox="0 0 52 46" aria-hidden="true"><path d="M8,4 L18,2 Q26,10 34,2 L44,4 L52,14 L44,20 L42,46 H10 L8,20 L0,14Z" fill="${JC[i%6]}"/></svg><span>${n}</span></span>
+ <div class="zone" data-n="${n}" tabindex="0" role="button" aria-label="Trikot Startnummer ${n}"></div>
+ <span class="val" id="v${n}">0</span><span class="mk" id="m${n}"></span>
+ <span class="note" id="t${n}"></span></div>`}).join(''));
+function draw(n){const r=rows[n],z=tab.querySelector(`.zone[data-n="${n}"]`);
+ z.innerHTML=`<button type="button" class="sym" data-k="b" aria-label="Balken entfernen">${BAR}</button>`.repeat(r.b)+`<button type="button" class="sym" data-k="s" aria-label="Stern entfernen">${STAR}</button>`.repeat(r.s);
+ $('v'+n).textContent=r.b*5+r.s;z.setAttribute('aria-label',`Trikot Startnummer ${n}: ${r.b} Balken, ${r.s} Sterne`);
+ z.classList.remove('ok','bad');$('m'+n).textContent='';$('t'+n).textContent='';
+ let tb=0,ts=0;for(let i=1;i<=N;i++){tb+=rows[i].b;ts+=rows[i].s}$('tb').textContent=tb;$('ts').textContent=ts}
+function add(k,n){const r=rows[n];if(r.b+r.s>=24){ph('In diese Zeile passt nichts mehr.');return}r[k]++;draw(n);ph(`${k==='b'?'Balken':'Stern'} bei Startnummer ${n} aufgenäht.`)}
+const ph=t=>{$('ph').textContent=t};
+for(let n=1;n<=N;n++)draw(n);
+
+/* ---------- Ziehen, Antippen ---------- */
+let armed=null,drag=null,hot=null;
+function arm(k){armed=armed===k?null:k;document.querySelectorAll('.src').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===armed));
+ ph(armed?`${armed==='b'?'Balken':'Stern'} gewählt – tippe die Zeilen an, in die er soll.`:'Tippe oder ziehe einen Balken oder Stern.')}
+document.querySelectorAll('.src').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{drag={k:b.dataset.k,x0:e.clientX,y0:e.clientY,moved:false,id:e.pointerId,g:null};try{b.releasePointerCapture(e.pointerId)}catch(_){}});
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();arm(b.dataset.k)}})});
+const zoneAt=(x,y)=>{const h=document.elementFromPoint(x,y);return h&&h.closest?h.closest('.zone'):null};
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.moved=true;const g=document.createElement('div');g.className='ghost';g.innerHTML=drag.k==='b'?BAR:STAR;document.body.appendChild(g);drag.g=g}
+ if(drag.moved){drag.g.style.transform=`translate(${e.clientX-30}px,${e.clientY-24}px)`;const z=zoneAt(e.clientX,e.clientY);if(hot!==z){if(hot)hot.classList.remove('hot');hot=z;if(z)z.classList.add('hot')}e.preventDefault()}},{passive:false});
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(hot){hot.classList.remove('hot');hot=null}
+ if(!d.moved){arm(d.k);return}
+ d.g.remove();const z=zoneAt(e.clientX,e.clientY);if(z)add(d.k,+z.dataset.n);else ph('Lass das Symbol über einer Zeile los.')});
+addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null;if(hot){hot.classList.remove('hot');hot=null}});
+tab.addEventListener('click',e=>{const s=e.target.closest('.sym');const z=e.target.closest('.zone');if(!z)return;const n=+z.dataset.n;
+ if(s){rows[n][s.dataset.k]--;draw(n);ph(`${s.dataset.k==='b'?'Balken':'Stern'} bei Startnummer ${n} wieder abgetrennt.`);return}
+ if(armed)add(armed,n);else ph('Wähle links zuerst einen Balken oder Stern.')});
+tab.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const z=e.target.closest('.zone');if(!z||e.target.closest('.sym'))return;e.preventDefault();if(armed)add(armed,+z.dataset.n)});
+$('reset').onclick=()=>{for(let n=1;n<=N;n++){rows[n]={b:0,s:0};draw(n)}$('res').textContent='';$('res').className='';chip(0);ph('Alle Trikots sind wieder leer.')};
+
+/* ---------- Bestätigen ---------- */
+function chip(ok){const c=$('k');c.textContent=ok?'gelöst ✓':'offen';c.classList.toggle('done',!!ok);
+ $('o1').textContent=ok?'Danke! 34 Balken und':'5 Sterne = 1 Balken.';$('o2').textContent=ok?'40 Sterne – los geht’s!':'Hilfst du mir?'}
+$('check').onclick=()=>{let r=0,f=0;
+ for(let n=1;n<=N;n++){const {b,s}=rows[n],v=b*5+s,z=tab.querySelector(`.zone[data-n="${n}"]`),m=$('m'+n),t=$('t'+n);
+  z.classList.remove('ok','bad');t.textContent='';
+  if(!b&&!s){m.textContent='';continue}f++;
+  const ok=b===Math.floor(n/5)&&s===n%5;z.classList.add(ok?'ok':'bad');m.textContent=ok?'✓':'✗';m.className='mk '+(ok?'y':'n');
+  if(ok)r++;else t.textContent=v<n?`${v} statt ${n} – da fehlt noch etwas.`:v>n?`${v} statt ${n} – das ist zu viel.`:`Die Anzahl stimmt – aber fasse je 5 Sterne zu einem Balken zusammen.`}
+ const o=$('res');
+ if(r===N){o.textContent='Alle 20 Trikots stimmen! Orlandie muss insgesamt 34 Balken und 40 einzelne Sterne vorbereiten.';o.className='good';chip(1)}
+ else{o.textContent=`${r} von 20 Trikots stimmen`+(f<N?` – ${N-f} sind noch leer.`:'.');o.className='warn';chip(0)}};
+$('solt').innerHTML='<tr><th>Nr.</th>'+[...Array(N)].map((_,i)=>`<th>${i+1}</th>`).join('')+'</tr><tr><td>Balken</td>'+[...Array(N)].map((_,i)=>`<td>${Math.floor((i+1)/5)}</td>`).join('')+'</tr><tr><td>Sterne</td>'+[...Array(N)].map((_,i)=>`<td>${(i+1)%5}</td>`).join('')+'</tr>';
+}
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>

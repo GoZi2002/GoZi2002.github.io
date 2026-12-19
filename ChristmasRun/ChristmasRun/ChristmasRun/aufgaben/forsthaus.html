@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forsthaus</title>
+<meta name="claude:search" content="Interaktives Logikrätsel für die Unterstufe: Vom Balkon eines Forsthauses blickt man auf vier Weihnachtsbäume – Nordmanntanne, Rotfichte, Blaufichte und Kiefer. Ein Förster-Wichtel mit grüner Mütze und Eichhörnchen hat vergessen, welcher Baum wo steht; drei Hinweise in seiner Gedankenblase helfen. Die Bäume lassen sich verschieben, eine Tippbox bietet eine Streichtabelle und gestufte Tipps. Adventsrätsel, Logical, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:18px}
+.scroll{overflow-x:auto;border-radius:16px}
+#scene{display:block;width:100%;min-width:860px;height:auto;user-select:none;-webkit-user-select:none}
+.tree{cursor:grab;touch-action:none;outline:none;transition:transform .35s cubic-bezier(.3,1.2,.5,1)}
+.tree.drag{transition:none;cursor:grabbing;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.tree.sel,.tree:focus-visible{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #bfe3ff)}
+.tree.sel .tag rect{stroke:#d42c3c;stroke-width:3}
+.tag text{font:800 15px Nunito,sans-serif;fill:#1b2a41}
+.solved .tree{filter:drop-shadow(0 0 6px #fff)}
+.cl{font:700 16px Nunito,sans-serif;fill:#1b2a41}
+.pl{font:800 15px Nunito,sans-serif;fill:#3b2a14}
+#flash{opacity:0;pointer-events:none}
+.solved #flash{animation:fl .7s}
+@keyframes fl{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
+.tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px;color:#dce7f5}
+.tools button{background:transparent;border:2px solid rgba(255,255,255,.55)}
+#hint{flex:1 1 300px;margin:0;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Forsthaus</h1>
+    <p>Der Förster hat vergessen, welcher Baum wo steht.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" viewBox="0 0 1200 700" role="application" aria-label="Blick vom Balkon des Forsthauses auf vier verschiebbare Weihnachtsbäume. Rechts steht der Förster-Wichtel mit Telefon, grüner Mütze und Eichhörnchen auf der Schulter.">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22406f"/><stop offset=".75" stop-color="#7f9fc8"/><stop offset="1" stop-color="#b9cbe2"/></linearGradient>
+  <linearGradient id="kt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4733a"/><stop offset=".55" stop-color="#b9572c"/><stop offset="1" stop-color="#6e4430"/></linearGradient>
+</defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<g id="fk"></g>
+<path d="M0,330 L120,268 L230,310 L360,238 L480,300 L600,250 L740,305 L860,258 L1000,312 L1120,262 L1200,300 V430 H0Z" fill="#d3e0ef"/>
+<path d="M360,238 L395,262 L372,258 L350,270 L330,256Z M600,250 L632,272 L610,268 L590,276 L570,264Z M860,258 L890,280 L868,276 L846,284 L830,272Z M1120,262 L1150,284 L1128,280 L1108,288 L1092,276Z" fill="#fff"/>
+<g id="fo"></g>
+<path d="M0,402 Q300,382 600,400 T1200,394 V560 H0Z" fill="#eef4fa"/>
+<ellipse cx="460" cy="520" rx="420" ry="22" fill="#e0e9f3"/>
+<!-- Forsthaus -->
+<g>
+  <rect width="112" height="560" fill="#8a5a36"/>
+  <g id="logs"></g>
+  <rect x="16" y="296" width="76" height="116" fill="#5a3a22"/>
+  <rect x="22" y="302" width="64" height="104" fill="#ffe3a3"/>
+  <path d="M54,302V406M22,354H86" stroke="#5a3a22" stroke-width="6"/>
+  <rect x="10" y="412" width="88" height="10" fill="#fff"/>
+  <path d="M0,0 H350 L0,160Z" fill="#5a3a22"/>
+  <path d="M350,0 L0,160" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <g id="ice"></g>
+</g>
+<g id="tr"></g>
+<rect y="556" width="1200" height="144" fill="#d9e4f0"/><path d="M0,640 Q300,620 600,642 T1200,632 V700 H0Z" fill="#c9d7e7"/>
+<!-- Förster -->
+<g>
+  <rect x="1046" y="600" width="15" height="92" fill="#4a3a2a"/><rect x="1070" y="600" width="15" height="92" fill="#4a3a2a"/>
+  <path d="M1022,500 Q1065,484 1108,500 L1118,612 Q1065,624 1012,612Z" fill="#7d6b45"/>
+  <path d="M1040,494 L1065,530 L1090,494" fill="none" stroke="#2f6b45" stroke-width="9" stroke-linejoin="round"/>
+  <circle cx="1065" cy="548" r="3.5" fill="#4a3a22"/><circle cx="1065" cy="570" r="3.5" fill="#4a3a22"/><circle cx="1065" cy="592" r="3.5" fill="#4a3a22"/>
+  <path d="M1104,512 Q1128,490 1106,470" fill="none" stroke="#7d6b45" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="1065" cy="466" r="28" fill="#f3cfae"/>
+  <path d="M1040,470 Q1038,518 1065,526 Q1092,518 1090,470 Q1065,490 1040,470Z" fill="#f4f4f4"/>
+  <path d="M1050,478 Q1065,470 1080,478 Q1065,486 1050,478Z" fill="#e2e2e2"/>
+  <circle cx="1056" cy="458" r="2.6" fill="#1b2a41"/><circle cx="1074" cy="458" r="2.6" fill="#1b2a41"/>
+  <circle cx="1049" cy="466" r="4" fill="#f39a9a" opacity=".6"/><circle cx="1081" cy="466" r="4" fill="#f39a9a" opacity=".6"/>
+  <circle cx="1065" cy="468" r="5" fill="#e6a283"/>
+  <path d="M1036,444 Q1046,384 1116,350 Q1100,400 1096,444Z" fill="#2f7d4f"/>
+  <path d="M1116,350 q14,4 10,18" fill="none" stroke="#2f7d4f" stroke-width="7" stroke-linecap="round"/>
+  <rect x="1032" y="436" width="66" height="13" rx="6" fill="#24613d"/>
+  <path d="M1084,438 q14,-26 30,-30 q-8,18 -26,32Z" fill="#c9a06a"/>
+  <g transform="rotate(16 1100 458)"><rect x="1093" y="440" width="15" height="32" rx="3" fill="#1b2a41"/><rect x="1096" y="444" width="9" height="20" rx="1" fill="#7fc4ff"/></g>
+  <circle cx="1103" cy="472" r="8" fill="#f3cfae"/>
+  <path d="M1124,438 q8,10 0,22M1134,430 q13,18 0,38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Eichhörnchen -->
+  <path d="M1010,508 C982,506 972,462 990,440 C1004,422 1024,432 1018,448 C1012,462 1004,480 1020,498Z" fill="#c8622e"/>
+  <path d="M1004,492 C990,482 988,458 998,446 C1006,438 1014,444 1010,452" fill="none" stroke="#e8955a" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="1022" cy="502" rx="12" ry="14" fill="#bf5628"/>
+  <ellipse cx="1027" cy="506" rx="6" ry="9" fill="#f3d9b8"/>
+  <circle cx="1028" cy="486" r="9.5" fill="#c8622e"/>
+  <path d="M1021,480 l-2,-13 l7,8Z M1031,478 l2,-13 l4,10Z" fill="#a94a20"/>
+  <circle cx="1032" cy="485" r="2" fill="#1b2a41"/><circle cx="1037" cy="489" r="1.6" fill="#4a2a1a"/>
+  <ellipse cx="1036" cy="500" rx="4" ry="5" fill="#8a5a36"/>
+</g>
+<!-- Gedankenblase -->
+<g>
+  <circle cx="1014" cy="420" r="6" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+  <circle cx="994" cy="388" r="9" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+  <circle cx="968" cy="346" r="13" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+  <circle cx="946" cy="296" r="17" fill="#fff" stroke="#1b2a41" stroke-width="2.5"/>
+  <g transform="translate(-26,10)">
+  <g id="cloud"></g>
+  <text x="1000" y="74" text-anchor="middle" style="font:italic 700 15px Nunito,sans-serif" fill="#4a5b75">Wie war das noch mal …?</text>
+  <g id="clues"></g>
+  </g>
+</g>
+<!-- Sprechblase -->
+<g>
+  <rect x="816" y="418" width="186" height="50" rx="14" fill="#fff" stroke="#1b2a41" stroke-width="2"/>
+  <path d="M1000,436 L1028,452 L1000,452" fill="#fff" stroke="#1b2a41" stroke-width="2"/><path d="M999,438 V450" stroke="#fff" stroke-width="4"/>
+  <text x="909" y="438" text-anchor="middle" style="font:800 14px Nunito,sans-serif" fill="#1b2a41"><tspan id="s1">Moment, ich schicke</tspan><tspan id="s2" x="909" dy="18">dir gleich ein Foto!</tspan></text>
+</g>
+<!-- Balkongeländer -->
+<g id="rail"></g>
+<rect id="flash" width="1200" height="700" fill="#fff"/>
+</svg>
+    </div>
+    <div class="tools">
+      <p id="hint" aria-live="polite">Ziehe einen Baum auf einen anderen Platz – oder tippe zwei Bäume nacheinander an, um sie zu tauschen.</p>
+      <button id="mix" type="button">Bäume mischen</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:34px 0 10px;align-items:start}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:12px}
+.intro p{font-size:18px;margin:0 0 10px;max-width:62ch}
+.card{background:var(--card);border-radius:18px;padding:18px 20px}
+.card h3{font-size:23px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.clist{list-style:none;margin:0 0 14px;padding:0}
+.clist li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.clist li span:first-child{width:28px;height:28px;border-radius:50%;background:var(--night);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.clist b{font-size:14px;white-space:nowrap}
+.clist .y{color:var(--ok)}.clist .n{color:var(--warn)}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.chip.done{background:#1d8a4c;color:#fff}
+#out{margin:12px 0 0;font-weight:800;min-height:1.4em}
+#out.good{color:var(--ok)}#out.warn{color:var(--warn)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h2>Welcher Baum steht wo?</h2>
+    <p>Im Forsthaus klingelt das Telefon. Jemand möchte wissen, welche Weihnachtsbäume vor dem Haus stehen. Der Förster tritt auf den Balkon und schickt ein Foto von den vier Bäumen: einer Nordmanntanne, einer Blaufichte, einer Kiefer und einer Rotfichte.</p>
+    <p>Doch er hat vergessen, welcher Baum wo steht! Zum Glück erinnert er sich an drei Dinge. Verschiebe die Bäume so, dass alle Hinweise stimmen.</p>
+  </div>
+  <div class="card">
+    <h3>Die Hinweise des Försters <span class="chip" id="k">offen</span></h3>
+    <ol class="clist" id="cl"></ol>
+    <button type="button" id="chk">Hinweise prüfen</button>
+    <p id="out" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.box{padding:18px 0 8px}
+.box h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
+.box>p{margin:0 0 14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:var(--card);border-radius:16px;padding:12px}
+.col h3{font-size:20px;margin:0 0 8px;text-align:center}
+.nm{display:block;width:100%;margin:6px 0;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:15px;padding:0 8px;text-align:center}
+.nm[aria-pressed=true]{text-decoration:line-through 3px var(--red);color:var(--mut);opacity:.55}
+.nm.yes{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
+.btns button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details{background:var(--card);border-radius:16px;padding:12px 20px;margin:10px 0}
+summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details p{margin:8px 0 4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px;margin-top:16px}
+.sol{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sol span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:800}
+footer{padding:22px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<section class="box">
+  <h2>Tippbox</h2>
+  <p>Streiche für jeden Platz die Bäume durch, die dort nicht stehen können. Tippe ein zweites Mal, um einen Baum grün zu markieren, ein drittes Mal, um ihn zurückzusetzen.</p>
+  <div class="grid" id="tab"></div>
+  <div class="btns"><button type="button" id="clr">Tabelle leeren</button></div>
+  <div class="tips">
+    <details><summary>Tipp 1</summary><p>Der erste Hinweis verrät einen Platz sofort: „Ganz links“ ist Platz 1. Streiche bei Platz 1 alle anderen Bäume durch – und die Nordmanntanne bei Platz 2, 3 und 4.</p></details>
+    <details><summary>Tipp 2</summary><p>Neben Platz 1 liegt nur Platz 2. Die Kiefer darf nicht neben der Nordmanntanne stehen – streiche sie also bei Platz 2 durch.</p></details>
+    <details><summary>Tipp 3</summary><p>„Links neben“ heißt: direkt daneben, auf der linken Seite. Rotfichte und Blaufichte stehen also als Paar nebeneinander – erst die Rotfichte, dann die Blaufichte.</p></details>
+    <details><summary>Tipp 4</summary><p>Die Kiefer kann nur auf Platz 3 oder 4 stehen. Stünde sie auf Platz 3, wäre für das Paar Rotfichte–Blaufichte kein Platz mehr nebeneinander frei.</p></details>
+  </div>
+  <details><summary>Lösung für Lehrkräfte</summary>
+    <div class="sol"><span>1 Nordmanntanne</span><span>2 Rotfichte</span><span>3 Blaufichte</span><span>4 Kiefer</span></div>
+    <p>Die Nordmanntanne steht auf Platz 1. Die Kiefer darf nicht auf Platz 2, bleibt also Platz 3 oder 4. Das Paar Rotfichte–Blaufichte braucht zwei benachbarte Plätze: Mit der Kiefer auf Platz 3 ginge das nicht, also steht die Kiefer auf Platz 4 und Rotfichte und Blaufichte auf Platz 2 und 3.</p>
+  </details>
+</section>
+<footer>Die Bäume sind in ihren natürlichen Farben gezeichnet: Nordmanntanne dunkel grünbläulich, Rotfichte mit leicht rötlichem Holz und Zapfen, Blaufichte blaugrün, Kiefer mit rotem Stamm und langen, bläulichen Nadeln.</footer>
+</main>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',G=512,PX=[205,378,551,724];
+const $=id=>document.getElementById(id);
+const svg=$('scene');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const NAMES={N:'Nordmanntanne',R:'Rotfichte',B:'Blaufichte',K:'Kiefer'};
+const SOL=['N','R','B','K'];
+const CLUES=['Die Nordmanntanne steht ganz links.','Die Kiefer steht nicht neben der Nordmanntanne.','Die Rotfichte steht links neben der Blaufichte.'];
+
+/* Kulisse */
+const fk=$('fk');for(let i=0;i<55;i++)el('circle',{cx:(Math.random()*1200).toFixed(0),cy:(Math.random()*360).toFixed(0),r:(1+Math.random()*1.8).toFixed(1),fill:'#fff',opacity:(.4+Math.random()*.5).toFixed(2)},fk);
+const fo=$('fo');for(let x=100;x<1210;x+=17){const h=20+Math.random()*30,b=412;el('path',{d:`M${x},${b-h}L${x+10},${b}L${x-10},${b}Z`,fill:Math.random()<.5?'#3b6170':'#2f5363'},fo)}
+const lg=$('logs');for(let y=24;y<560;y+=28)el('path',{d:`M0,${y}H112`,stroke:'#6e4529','stroke-width':3},lg);
+const ice=$('ice');for(let t=.06;t<.97;t+=.045){const x=350*(1-t),y=160*t+5,l=8+Math.random()*22;el('path',{d:`M${x-4},${y}L${x+4},${y}L${x},${y+l}Z`,fill:'#e2f2ff'},ice)}
+const cloud=$('cloud'),CC=[[860,64,46],[948,46,50],[1048,48,50],[1138,70,44],[1160,138,46],[1134,206,44],[1044,228,46],[948,228,46],[856,208,44],[818,136,46]];
+CC.forEach(([x,y,r])=>el('circle',{cx:x,cy:y,r,fill:'#fff',stroke:'#1b2a41','stroke-width':5},cloud));
+CC.forEach(([x,y,r])=>el('circle',{cx:x,cy:y,r,fill:'#fff'},cloud));
+el('rect',{x:826,y:52,width:338,height:180,fill:'#fff'},cloud);
+const cg=$('clues'),LINES=[['Die Nordmanntanne steht','ganz links.'],['Die Kiefer steht nicht neben','der Nordmanntanne.'],['Die Rotfichte steht links','neben der Blaufichte.']];
+LINES.forEach((ls,i)=>{const y=106+i*50;el('circle',{cx:850,cy:y-5,r:11,fill:'#2f7d4f'},cg);
+ el('text',{x:850,y:y,'text-anchor':'middle',style:'font:800 13px Nunito,sans-serif',fill:'#fff'},cg).textContent=i+1;
+ ls.forEach((l,j)=>el('text',{x:870,y:y+j*20,class:'cl'},cg).textContent=l)});
+const rail=$('rail');
+for(let x=6;x<1200;x+=38)el('rect',{x,y:572,width:15,height:128,fill:'#6b4628'},rail);
+el('rect',{x:0,y:672,width:1200,height:12,fill:'#7a5434'},rail);
+el('rect',{x:0,y:552,width:1200,height:22,fill:'#7a5434'},rail);
+el('rect',{x:0,y:546,width:1200,height:10,rx:5,fill:'#fff'},rail);
+PX.forEach((x,i)=>{el('rect',{x:x-46,y:584,width:92,height:30,rx:5,fill:'#f4ead6',stroke:'#5a3a22','stroke-width':2},rail);
+ el('text',{x,y:604,'text-anchor':'middle',class:'pl'},rail).textContent='Platz '+(i+1)});
+
+/* Bäume */
+function fir(g,o){
+ const top=G-o.H,base=G-14,c=base-top;
+ el('ellipse',{cx:0,cy:G+2,rx:o.W*.55,ry:7,fill:'#c8d6e6'},g);
+ el('rect',{x:-6,y:base-12,width:12,height:G-base+12,fill:o.trunk},g);
+ for(let k=o.n-1;k>=0;k--){
+  const yb=top+c*(k+1)/o.n,yt=Math.max(top,top+c*(k-1.05)/o.n),w=o.W*(k+1.25)/(o.n+.25),m=Math.max(3,Math.round(w/15));
+  let d=`M0,${yt}L${w/2},${yb}`;
+  for(let j=1;j<=m;j++){const x2=w/2-w*j/m,xm=x2+w/(2*m);d+=o.spike?`L${xm},${yb+7}L${x2},${yb}`:`Q${xm},${yb+o.dr} ${x2},${yb}`}
+  el('path',{d:d+'Z',fill:o.c},g);
+  el('path',{d:`M0,${yt}L${w/2},${yb}L${w*.06},${yb}Z`,fill:o.d,opacity:.45},g);
+  el('path',{d:`M0,${yt}L${-w*.42},${yb-2}L${-w*.2},${yb-2}Z`,fill:o.h,opacity:.35},g);
+  for(let j=0;j<m;j++){const x=-w/2+w*(j+.5)/m,dx=x>0?3:-3;
+   el('path',{d:`M${x},${yb-9}L${x+dx},${yb+(o.spike?5:o.dr*.55)}`,stroke:o.h,'stroke-width':1.6,'stroke-linecap':'round',opacity:.8},g)}
+  if(o.twig)for(let j=0;j<2;j++){const x=(rnd()-.5)*w*.6;el('path',{d:`M${x},${yb-6}q${x>0?6:-6},4 ${x>0?12:-12},2`,fill:'none',stroke:o.twig,'stroke-width':1.6,opacity:.6},g)}
+  if(o.cone&&k>1&&k%2===0)for(const s of [-1,1]){const x=s*w*(.22+rnd()*.15);el('ellipse',{cx:x,cy:yb+5,rx:3.2,ry:8,fill:o.cone},g)}
+  el('ellipse',{cx:-w*(.12+rnd()*.16),cy:yb-3,rx:w*.11,ry:2.6,fill:'#fff',opacity:.9},g);
+  if(k%2)el('ellipse',{cx:w*(.1+rnd()*.15),cy:yb-4,rx:w*.08,ry:2.2,fill:'#fff',opacity:.85},g);
+ }
+ el('path',{d:`M0,${top-10}L3,${top+6}L-3,${top+6}Z`,fill:o.d},g);
+}
+function pine(g){
+ const H=286,top=G-H,NC=['#4f817f','#6a9d9b','#8bbab5','#3e6e6c'];
+ el('ellipse',{cx:0,cy:G+2,rx:82,ry:7,fill:'#c8d6e6'},g);
+ el('path',{d:`M-8,${G}L-3,${top+26}L3,${top+26}L8,${G}Z`,fill:'url(#kt)'},g);
+ el('path',{d:`M-2,${G-40}q3,-20 -1,-40M2,${G-110}q-3,-18 1,-34`,stroke:'#8a3f20','stroke-width':1.5,fill:'none'},g);
+ const n=6,tufts=[];
+ for(let k=0;k<n;k++){const y=top+18+(H-96)*k/(n-1),w=24+k*24;
+  if(!k)tufts.push([0,y,20]);
+  else{tufts.push([-w/2,y+(k%2?6:0),20+k*2.2]);tufts.push([w/2,y+(k%2?0:6),20+k*2.2]);if(k>2)tufts.push([(k%2?-1:1)*w*.12,y+14,17+k])}}
+ tufts.forEach(([x,y])=>{if(x)el('path',{d:`M0,${y+16}Q${x*.5},${y+10} ${x},${y}`,fill:'none',stroke:'#6b3d24','stroke-width':3.5,'stroke-linecap':'round'},g)});
+ tufts.forEach(([x,y,r])=>{
+  el('ellipse',{cx:x,cy:y,rx:r*.7,ry:r*.5,fill:'#2f5957'},g);
+  for(let j=0;j<30;j++){const a=-Math.PI*1.05+rnd()*Math.PI*1.4,l=r*(.75+rnd()*.5);
+   el('path',{d:`M${x},${y}L${(x+Math.cos(a)*l).toFixed(1)},${(y+Math.sin(a)*l*.8).toFixed(1)}`,stroke:NC[j%4],'stroke-width':1.5,'stroke-linecap':'round'},g)}
+  el('ellipse',{cx:x+(rnd()-.5)*8,cy:y-r*.45,rx:r*.35,ry:2.8,fill:'#fff',opacity:.9},g)});
+}
+const STY={
+ N:{H:300,W:168,n:9,c:'#2a5d50',d:'#163a31',h:'#5f9a8a',dr:6,trunk:'#5e4030'},
+ R:{H:312,W:150,n:9,c:'#3c6536',d:'#243f20',h:'#6a8f55',dr:13,trunk:'#7a3f2a',twig:'#8b4f35',cone:'#8a4a2e'},
+ B:{H:272,W:142,n:8,c:'#7aa9a4',d:'#4c7c79',h:'#b6d6d0',spike:1,trunk:'#6a4a36'}};
+const TR=$('tr'),trees={};
+for(const id of ['N','R','B','K']){
+ const g=el('g',{class:'tree',tabindex:0,role:'button','data-id':id,'aria-label':NAMES[id]},TR);
+ el('rect',{x:-86,y:200,width:172,height:350,fill:'rgba(0,0,0,0)'},g);
+ seed=id.charCodeAt(0)*97;
+ if(id==='K')pine(g);else fir(g,STY[id]);
+ const t=el('g',{class:'tag'},g);el('rect',{x:-72,y:518,width:144,height:26,rx:7,fill:'#fff',stroke:'#2f7d4f','stroke-width':2},t);
+ el('text',{x:0,y:536,'text-anchor':'middle'},t).textContent=NAMES[id];
+ trees[id]=g}
+
+/* Verschieben */
+let order=['K','B','N','R'],sel=null,drag=null,solved=false;
+const hint=t=>{$('hint').textContent=t};
+function lay(){order.forEach((id,i)=>{trees[id].style.transform=`translate(${PX[i]}px,0px)`;trees[id].setAttribute('aria-label',NAMES[id]+' auf Platz '+(i+1))})}
+function select(id){if(sel)trees[sel].classList.remove('sel');sel=id;if(id){trees[id].classList.add('sel');hint(`${NAMES[id]} ausgewählt – tippe den Baum an, mit dem sie tauschen soll.`)}}
+function swap(a,b){const i=order.indexOf(a),j=order.indexOf(b);[order[i],order[j]]=[order[j],order[i]];lay();after()}
+function after(){
+ const ok=order.every((t,i)=>t===SOL[i]);
+ if(ok&&!solved){solved=true;svg.classList.add('solved');$('s1').textContent='Genau so stand es!';$('s2').textContent='Das Foto ist verschickt.';
+  hint('Gelöst! Alle drei Hinweise stimmen.');chip(1);show(true)}
+ else if(!ok&&solved){solved=false;svg.classList.remove('solved');$('s1').textContent='Hm, stand das so?';$('s2').textContent='Ich bin nicht sicher …';chip(0)}
+}
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.tree');if(!g)return;
+ drag={id:g.dataset.id,x0:pt(e).x,moved:false};try{g.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=pt(e).x-drag.x0,g=trees[drag.id];
+ if(!drag.moved&&Math.abs(dx)>6){drag.moved=true;g.classList.add('drag');TR.appendChild(g);select(null)}
+ if(drag.moved){const x=Math.min(1100,Math.max(120,PX[order.indexOf(drag.id)]+dx));g.style.transform=`translate(${x}px,0px)`;drag.x=x}});
+svg.addEventListener('pointerup',()=>{if(!drag)return;const {id,moved,x}=drag;drag=null;const g=trees[id];g.classList.remove('drag');
+ if(!moved){if(!sel)select(id);else if(sel===id){select(null);hint('Auswahl aufgehoben.')}else{const a=sel;select(null);swap(a,id);hint(`${NAMES[a]} und ${NAMES[id]} haben die Plätze getauscht.`)}return}
+ let t=0;PX.forEach((p,i)=>{if(Math.abs(p-x)<Math.abs(PX[t]-x))t=i});
+ const other=order[t];if(other!==id){swap(id,other);hint(`${NAMES[id]} steht jetzt auf Platz ${t+1}.`)}else lay()});
+svg.addEventListener('pointercancel',()=>{if(drag){trees[drag.id].classList.remove('drag');drag=null;lay()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.tree');if(!g)return;const id=g.dataset.id,i=order.indexOf(id);
+ if(e.key==='ArrowLeft'&&i>0){e.preventDefault();swap(id,order[i-1]);g.focus()}
+ else if(e.key==='ArrowRight'&&i<3){e.preventDefault();swap(id,order[i+1]);g.focus()}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!sel)select(id);else if(sel===id)select(null);else{const a=sel;select(null);swap(a,id)}}});
+$('mix').onclick=()=>{select(null);let o;do{o=[...order];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}}while(o.join()===SOL.join()||o.join()===order.join());
+ order=o;lay();after();show(false);hint('Die Bäume wurden neu gemischt.')};
+
+/* Hinweise */
+const cl=$('cl');cl.innerHTML=CLUES.map((c,i)=>`<li><span>${i+1}</span><span>${c}</span><b id="r${i}"></b></li>`).join('');
+function chip(ok){const c=$('k');c.textContent=ok?'gelöst ✓':'offen';c.classList.toggle('done',!!ok)}
+function show(on){
+ const p=id=>order.indexOf(id),res=[p('N')===0,Math.abs(p('K')-p('N'))!==1,p('R')===p('B')-1];
+ res.forEach((r,i)=>{const b=$('r'+i);b.textContent=on?(r?'stimmt ✓':'stimmt nicht'):'';b.className=r?'y':'n'});
+ const o=$('out'),n=res.filter(Boolean).length;
+ if(!on){o.textContent='';o.className='';return}
+ o.textContent=solved?'Super! Alle Bäume stehen richtig. Der Förster kann das Foto beruhigt verschicken.':n===3?'Alle Hinweise stimmen.':`${n} von 3 Hinweisen stimmen. Verschiebe weiter!`;
+ o.className=solved?'good':'warn'}
+$('chk').onclick=()=>show(true);
+
+/* Tippbox */
+const tab=$('tab');
+tab.innerHTML=[1,2,3,4].map(p=>`<div class="col"><h3>Platz ${p}</h3>${['N','R','B','K'].map(id=>`<button type="button" class="nm" aria-pressed="false" data-s="0">${NAMES[id]}</button>`).join('')}</div>`).join('');
+tab.addEventListener('click',e=>{const b=e.target.closest('.nm');if(!b)return;const s=(+b.dataset.s+1)%3;b.dataset.s=s;b.setAttribute('aria-pressed',s===1);b.classList.toggle('yes',s===2)});
+$('clr').onclick=()=>tab.querySelectorAll('.nm').forEach(b=>{b.dataset.s=0;b.setAttribute('aria-pressed','false');b.classList.remove('yes')});
+
+lay();
+}
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>
