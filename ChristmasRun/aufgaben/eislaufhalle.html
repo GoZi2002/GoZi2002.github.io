@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eislaufhalle</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zum Fingerzählen im Zweiersystem: In der Eislaufhalle zeigen die Wichtel Alba, Buchwald, Cafu und Diego die Zuschauerzahl ihrer Blöcke A bis D mit den Fingern, jeder Finger ist doppelt so viel wert wie der vorige. Die Kinder öffnen Finger an großen Händen und rechnen die Zahlen selbst aus. Danach berechnen sie, wie viele Zuschauer pro Block zu viel oder zu wenig sind. Binärzahlen, Zweierpotenzen, Durchschnitt, Adventsrätsel, für Tablet und interaktive Tafel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffaf0,#1c2a40);--rule:light-dark(#8e1a20,#ff9aa4);--tool:light-dark(#f6f9fc,#101d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+.scene{display:block;width:100%;min-width:860px;height:auto;border-radius:16px}
+/* Hervorhebungen */
+b,strong{font-weight:900}
+.c{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:4px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.rule{color:var(--rule);font-weight:800}
+/* Situation */
+.intro{padding-top:28px;padding-bottom:8px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p,.story p{font-size:18px;margin:0 0 10px;max-width:80ch}
+.intro ul{margin:0 0 10px;padding-left:1.2em;max-width:80ch;font-size:18px}.intro li{margin:4px 0}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.chip.done{background:#1d8a4c;color:#fff}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;max-width:80ch}
+/* Dialog */
+.dlg{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-width:80ch}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say.r{flex-direction:row-reverse}
+.say .av{flex:none;width:58px;text-align:center;font:800 12px/1.1 Nunito,sans-serif;color:var(--mut)}
+.say .av svg{width:58px;height:58px;display:block;background:var(--card);border-radius:50%;border:2px solid var(--line)}
+.say .bub{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:9px 14px;font-size:17px;position:relative}
+.say .bub.think{border-style:dashed;font-style:italic}
+.say .bub em.n{font-style:normal;font-weight:900;color:var(--mut);display:block;font-size:13px}
+/* Aufgaben */
+.task{padding:24px 0 26px;border-top:2px solid var(--line)}
+.task>h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.task>h2 .pen{font-size:.9em}
+.task .tbody>p{margin:0 0 10px;max-width:80ch;font-size:18px}
+.task.locked>h2{color:var(--mut)}
+.task.locked .tbody{display:none}
+.task:not(.locked) .lockmsg{display:none}
+.lockmsg{background:var(--card);border-radius:16px;padding:18px;font-weight:800;color:var(--mut);text-align:center}
+.task.flash{animation:flashT 1.2s ease-out}
+@keyframes flashT{0%{background:light-dark(#fff3c4,#3a3210)}100%{background:transparent}}
+.tool{background:var(--tool);border:2px dashed light-dark(#9fb3c8,#3a5478);border-radius:20px;padding:12px 16px 16px;margin:12px 0}
+.tool>.th{font:800 18px 'Baloo 2',sans-serif;color:var(--mut);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.hinweis{background:light-dark(#fff6d8,#2e2810);border-left:6px solid #e8b33a;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700;max-width:80ch}
+.hinweis b{color:light-dark(#8a5a00,#ffd36a)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 260px}
+.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.out ul{margin:6px 0 0;padding-left:1.2em;font-weight:700;color:var(--ink)}
+.out ul li{margin:3px 0}
+.out .lvl{display:block;color:var(--rule);font-weight:900}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:center;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.8em}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.num[readonly]{border-style:dashed}
+details.tip{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0;max-width:900px}
+details.tip summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details.tip p{margin:6px 0 4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px;margin-top:6px}
+/* Lehrkräfte */
+.teacher{background:var(--card);border-radius:16px;padding:12px 20px;margin:30px 0 40px;border:2px solid var(--line)}
+.teacher>summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+.teacher .tlock{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.teacher .tlock input{font:800 18px Nunito,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink);width:10em}
+.teacher .tpanel{display:none;margin-top:12px}
+.teacher.ok .tpanel{display:block}.teacher.ok .tlock{display:none}
+.teacher .tbtns{display:flex;flex-wrap:wrap;gap:10px}
+.teacher details.sol{background:var(--bg);border-radius:12px;padding:10px 16px;margin:12px 0 0}
+.teacher details.sol summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer}
+.teacher details.sol p{margin:6px 0}
+.teacher .tnote{font-size:15px;color:var(--mut);font-weight:700;margin:10px 0 0;max-width:80ch}
+.skipbar{display:none;background:light-dark(#e8f0ff,#16264a);border:2px solid #3c7fc4;border-radius:16px;padding:12px 16px;margin:16px 0;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+.skipbar.show{display:flex}
+.skipbar button{background:#3c7fc4}
+</style>
+<style>
+.how{background:var(--card);border-radius:18px;padding:16px 20px;margin-top:12px;max-width:900px}
+.how h3{font-size:22px;margin-bottom:8px}
+.how ol{margin:0;padding-left:1.3em}.how li{margin:5px 0}
+.dbl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dbl span{background:var(--bg);border-radius:99px;padding:2px 10px;font-weight:900}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:18px}
+.cc{background:var(--bg);border-radius:20px;padding:16px;border:3px solid transparent}
+.cc.ok{border-color:#1d8a4c}.cc.bad{border-color:var(--red)}
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.ch h3{font-size:24px}
+.blk{font:800 15px Nunito,sans-serif;background:var(--night);color:#fff;border-radius:99px;padding:4px 12px}
+.ref{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:6px 10px;margin-bottom:6px}
+.ref svg{width:150px;height:auto;flex:none}
+.ref span{font-size:15px;font-weight:700;color:var(--mut)}
+.hands{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fg{cursor:pointer;outline:none}
+.fg:focus-visible .bd{stroke:#3c7fc4;stroke-width:5}
+.bd{stroke-width:3}
+.bv{font:900 15px Nunito,sans-serif;pointer-events:none}
+.hl{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:14px;font-weight:800;color:var(--mut);line-height:1.3;margin-top:2px}
+.sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.sum label{font-weight:900;font-size:18px}
+.auto{display:none;font:800 clamp(28px,4vw,38px)/1 'Baloo 2',sans-serif;color:var(--red)}
+.auto small{display:block;font:700 14px Nunito,sans-serif;color:var(--mut)}
+.calc{font-size:15px;color:var(--mut);font-weight:700;min-height:1.4em;margin-top:4px}
+.calc.hide{visibility:hidden}
+#cg.showsum .auto{display:block}
+.et{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+.et th,.et td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.et th{font-size:15px;color:var(--mut)}
+.et td:first-child{font:800 22px 'Baloo 2',sans-serif}
+.et .cnt{font:800 22px Nunito,sans-serif}
+.tg{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
+.tg button{min-height:44px;padding:0 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:14px}
+.tg button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.tg.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.sumrow{display:flex;flex-wrap:wrap;gap:12px 28px;margin:14px 0;align-items:center}
+.sumrow label{font-weight:800}
+#bars{width:100%;max-width:640px;height:auto;display:block;background:var(--bg);border-radius:14px}
+@media(max-width:700px){.et thead{display:none}.et tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.et td{border:0;padding:2px 12px}.et td:first-child{grid-row:span 2}.et td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut);font-weight:800}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Eislaufhalle</h1>
+    <p>Zählen mit den Fingern – wie viele Zuschauer sitzen in jedem Block?</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" class="scene" viewBox="0 0 1200 640" role="img" aria-label="Eislaufhalle mit vier Tribünenblöcken A, B, C und D voller Zuschauer. Auf dem Eis stehen vor jedem Block die Wichtel Alba, Buchwald, Cafu und Diego und zeigen mit erhobenen Händen ihre gezählte Zahl. Dazwischen laufen Wichtel Schlittschuh.">
+<defs>
+  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff0fb"/><stop offset="1" stop-color="#b9dbf2"/></linearGradient>
+  <linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1830"/><stop offset="1" stop-color="#23406b"/></linearGradient>
+</defs>
+<rect width="1200" height="640" fill="url(#hall)"/>
+<g id="roof"></g>
+<g id="stands"></g>
+<rect y="340" width="1200" height="300" fill="url(#ice)"/>
+<path d="M0,350 Q600,330 1200,350" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+<path d="M120,610 Q600,560 1080,610" fill="none" stroke="#d42c3c" stroke-width="4" opacity=".55"/>
+<circle cx="600" cy="520" r="60" fill="none" stroke="#3c7fc4" stroke-width="4" opacity=".45"/>
+<rect y="330" width="1200" height="26" fill="#fff"/><rect y="350" width="1200" height="6" fill="#d42c3c"/>
+<g id="skate"></g>
+<g id="crew"></g>
+</svg>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="intro">
+  <h2>Zuschauer zählen <span class="chip" id="kAll">offen</span></h2>
+  <p>Die vier Wichtel <b>Alba</b>, <b>Buchwald</b>, <b>Cafu</b> und <b>Diego</b> zählen die Zuschauer in den vier Stadionblöcken <b>A, B, C und D</b>. Da sie sich wegen des Lärms nicht verständigen können, zeigen sie die gezählte Anzahl mithilfe ihrer <b>Finger</b>: Jeder Finger steht für eine Zahl, die sich von Finger zu Finger <b>verdoppelt</b>, und mehrere geöffnete Finger werden <b>addiert</b>.</p>
+  <p><b>Hilf den vier Wichteln beim Zählen</b> und finde heraus, wie viele Zuschauer in jedem Block <b>zu viel</b> oder <b>zu wenig</b> sind, damit alle vier Blöcke <b>gleichmäßig</b> gefüllt sind.</p>
+  <div class="how">
+    <h3>So zählen die Wichtel</h3>
+    <p style="margin:0">Gezählt wird ab dem <b>Daumen der linken Hand</b> (links im Bild): Daumen <b>1</b>, Zeigefinger <b>2</b>, Mittelfinger <b>4</b>, Ringfinger <b>8</b>, kleiner Finger <b>16</b>. An der rechten Hand geht es beim kleinen Finger weiter: kleiner Finger <b>32</b>, Ringfinger <b>64</b>, Mittelfinger <b>128</b>, Zeigefinger <b>256</b>, Daumen <b>512</b>.</p>
+    <div class="dbl" aria-label="Fingerwerte"><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span><span>256</span><span>512</span></div>
+  </div>
+</section>
+
+<section class="task" id="t1">
+  <h2><span class="pen">✏️</span> Aufgabe 1: Welche Zahl zeigt jeder Wichtel? <span class="chip" id="k1">0 von 4</span></h2>
+  <div class="tbody">
+    <p>Schau dir im Bild an, <b>welche Finger</b> jeder Wichtel zeigt. Öffne an seinen Händen im Werkzeugkasten genau diese Finger und <b>rechne selbst aus</b>, welche Zahl er zeigt. Trag die Zahl unter seinen Händen ein.</p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Die Hände der Zähl-Wichtel</div>
+      <p style="margin:0 0 10px;font-weight:700;color:var(--mut)">Tippe einen Finger an, um ihn zu öffnen oder zu schließen. Auf jedem Finger steht sein Wert.</p>
+      <div class="cg" id="cg"></div>
+      <div class="row"><button type="button" id="chk1">Zahlen prüfen</button><div class="out" id="out1" aria-live="polite"></div></div>
+    </div>
+    <div class="tips">
+      <details class="tip" id="tip11"><summary>Tipp 1</summary><p>Öffne an den Händen genau die Finger, die der Wichtel im Bild zeigt. Vergleiche Finger für Finger – fang beim Daumen der linken Hand an.</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Zähle nur die Werte der <b>offenen</b> Finger zusammen. Fang mit der größten Zahl an, das ist leichter: zum Beispiel 256 + 64 = 320, dann + 16 …</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="task locked" id="t2">
+  <h2><span class="pen">✏️</span> Aufgabe 2: Gleichmäßig verteilen <span class="chip" id="k2">gesperrt</span></h2>
+  <div class="lockmsg">🔒 Rechne zuerst aus, welche Zahl jeder Wichtel zeigt.</div>
+  <div class="tbody">
+    <p>Wie viele Zuschauer wären in jedem Block, wenn alle <b>gleichmäßig verteilt</b> wären? Rechne zuerst aus, wie viele Zuschauer es <b>zusammen</b> sind. Gib dann für jeden Block an, wie viele Zuschauer <b>zu viel</b> oder <b>zu wenig</b> sind.</p>
+    <div class="hinweis">💡 <b>Hinweis:</b> Unter den Händen der Wichtel im Werkzeugkasten von Aufgabe 1 stehen jetzt ihre Zahlen als Hilfe. Im Säulenbild unten erscheint eine Linie, sobald du eingetragen hast, wie viele es gleichmäßig pro Block sind.</div>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Zuschauer-Tabelle und Säulenbild</div>
+      <div class="sumrow">
+        <label>Zusammen: <input class="num" id="tot" inputmode="numeric" maxlength="5" autocomplete="off" aria-label="Zuschauer zusammen"></label>
+        <label>Gleichmäßig pro Block: <input class="num" id="avg" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Zuschauer pro Block bei gleichmäßiger Verteilung"></label>
+      </div>
+      <table class="et">
+        <thead><tr><th>Block</th><th>Gezählte Zuschauer</th><th>Unterschied zur gleichmäßigen Verteilung</th></tr></thead>
+        <tbody id="eb"></tbody>
+      </table>
+      <svg id="bars" viewBox="0 0 640 300" role="img" aria-label="Säulenbild der Zuschauer in den Blöcken A bis D" style="margin-top:14px"></svg>
+      <div class="row"><button type="button" id="chk2">Prüfen</button><div class="out" id="out2" aria-live="polite"></div></div>
+    </div>
+    <div class="tips">
+      <details class="tip" id="tip21"><summary>Tipp 1</summary><p>Zähle die Zuschauer aller vier Blöcke zusammen und teile durch 4. So viele wären es in jedem Block, wenn alle gleichmäßig verteilt wären.</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Vergleiche jeden Block mit diesem Wert: Sitzen mehr Zuschauer im Block, sind es <b>zu viele</b> – sitzen weniger drin, sind es <b>zu wenige</b>. Der Unterschied ist die Differenz.</p></details>
+      <details class="tip"><summary>Tipp 3</summary><p>Kontrolle: Alles, was zu viel ist, muss zusammen genau so viel sein wie alles, was zu wenig ist.</p></details>
+    </div>
+  </div>
+</section>
+
+<details class="teacher" id="teacher"><summary>🔐 Tools für Lehrkräfte</summary>
+  <div class="tlock"><label for="tCode">Code:</label><input id="tCode" type="password" autocomplete="off" aria-label="Code für Lehrkräfte"><button type="button" id="tOk">Bestätigen</button><span id="tMsg" style="font-weight:800;color:var(--warn)"></span></div>
+  <div class="tpanel">
+    <div class="tbtns">
+      <button type="button" id="tSol">Lösung anzeigen</button>
+      <button type="button" class="sec" id="tSkip">Schülerinnen dürfen überspringen</button>
+      <button type="button" class="sec" id="tAll">Alle Aufgaben aufklappen (Vorschau)</button>
+    </div>
+    <details class="sol" style="display:none"><summary>Lösung für Lehrkräfte</summary>
+<p><strong>Aufgabe 1:</strong> Block A (Alba) 345 = 256 + 64 + 16 + 8 + 1 · Block B (Buchwald) 214 = 128 + 64 + 16 + 4 + 2 · Block C (Cafu) 401 = 256 + 128 + 16 + 1 · Block D (Diego) 236 = 128 + 64 + 32 + 8 + 4.</p>
+    <p><strong>Aufgabe 2:</strong> Zusammen 1196 Zuschauer, gleichmäßig verteilt 1196 : 4 = 299 pro Block. Unterschied: A 46 zu viel · B 85 zu wenig · C 102 zu viel · D 63 zu wenig (46 + 102 = 85 + 63 = 148).</p>
+    <p><strong>Ablauf:</strong> In Aufgabe 1 wird an den Händen nicht automatisch addiert – die Kinder rechnen selbst. Rückmeldungen erkennen u. a. falsch geöffnete Finger, gezählte statt addierte Finger, von der falschen Seite gelesene Werte und einen fehlenden oder zusätzlichen Finger. Erst in Aufgabe 2 erscheinen die Zahlen unter den Händen als Hilfe.</p>
+    </details>
+    <p class="tnote">„Überspringen“ blendet für die Kinder oben einen Knopf ein. Wird er gedrückt, meldet die Station dem Spiel, dass übersprungen wurde – die Spur geht dann ohne diese Spezialaufgabe weiter.</p>
+  </div>
+</details>
+
+</main>
+<script>
+/* ---------- gemeinsame Bausteine aller Stationen ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,style,fill,anchor='middle')=>{const t=el('text',{x,y,'text-anchor':anchor,style,fill},p);t.textContent=s;return t};
+const star=(cx,cy,R,r,n=5)=>{let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.s?` scale(${o.s})`:''}${o.flip?' scale(-1,1)':''}`},p);
+ if(!o.noLegs){el('rect',{x:-12,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g)}
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ if(o.apron){el('rect',{x:-15,y:-60,width:30,height:32,rx:4,fill:o.apron},g)}
+ else{el('path',{d:'M-24,-34 H24',stroke:'#00000033','stroke-width':4},g)}
+ el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+ for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+ if(o.braids)for(const s of [-1,1]){el('path',{d:`M${s*16},-86 q${s*8},20 ${s*4},38`,stroke:o.braids,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:s*20,cy:-48,r:4,fill:'#d42c3c'},g)}
+ if(o.glasses){for(const s of [-1,1])el('circle',{cx:s*6,cy:-87,r:5,fill:'#ffffff40',stroke:'#3b3550','stroke-width':1.6},g);el('path',{d:'M-1,-87 h2',stroke:'#3b3550','stroke-width':1.6},g)}
+ el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+ el('ellipse',{cx:-10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);el('ellipse',{cx:10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);
+ el('path',{d:o.open?'M-6,-80 q6,8 12,0Z':o.hmm?'M-5,-78 q5,-3 10,0':'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:o.open?'#8a3b2b':'none'},g);
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ if(!o.noArms){arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36)}
+ if(o.name){const ny=o.ny??8;el('rect',{x:-34,y:ny,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},g);el('text',{x:0,y:ny+16,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+/* Kopf eines Wichtels als rundes Bildchen für den Dialog */
+function avatar(hat,sw,o={}){const s=el('svg',{viewBox:'-42 -150 84 90','aria-hidden':'true'});elf(s,0,0,hat,sw,{...o,noArms:1,noLegs:1,s:null,name:null});return s}
+function dialog(box,lines){/* lines: [{who,hat,sw,o,text,r,think}] */
+ box.classList.add('dlg');
+ for(const L of lines){const d=document.createElement('div');d.className='say'+(L.r?' r':'');
+  const a=document.createElement('div');a.className='av';a.append(L.svg||avatar(L.hat,L.sw,L.o||{}));a.append(L.who);
+  const b=document.createElement('div');b.className='bub'+(L.think?' think':'');b.innerHTML=(L.think?'<em class="n">denkt:</em>':'')+L.text;
+  d.append(a,b);box.append(d)}}
+const clean=v=>{v=(v||'').replace(/[\s']/g,'');if(v.includes(','))return v.replace(/\./g,'').replace(',','.');if(/^\d{1,3}(\.\d{3})+$/.test(v))return v.replace(/\./g,'');return v};
+const numOf=inp=>{const v=clean(inp.value);return v===''?null:+v};
+function chipSet(id,ok,on,off){const c=$(id);if(!c)return;c.textContent=ok?on:off;c.classList.toggle('done',!!ok)}
+function mark(inp,ok){inp.classList.toggle('ok',ok===true);inp.classList.toggle('bad',ok===false)}
+function onlyDigits(inp,dec){inp.addEventListener('input',()=>{inp.value=inp.value.replace(dec?/[^\d,.]/g:/\D/g,'');inp.classList.remove('ok','bad')})}
+/* Rückmeldung: Text oben, Liste darunter */
+function say(out,cls,head,items){out.className='out '+(cls||'');out.innerHTML='';const h=document.createElement('span');h.innerHTML=head;out.append(h);
+ if(items&&items.length){const u=document.createElement('ul');for(const t of items){const li=document.createElement('li');li.innerHTML=t;u.append(li)}out.append(u)}}
+/* Aufgaben freischalten */
+const ST={unlock(id,o={}){const s=$(id);if(!s||!s.classList.contains('locked'))return;s.classList.remove('locked');s.dispatchEvent(new Event('unlock'));
+  if(o.scroll!==false){s.classList.add('flash');setTimeout(()=>{try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)}},
+ all(){document.querySelectorAll('.task.locked').forEach(s=>ST.unlock(s.id,{scroll:false}))}};
+</script>
+<script>
+{
+const SKD='#d9a57c',SKL='#c98d63';
+const VAL=[1,2,4,8,16,32,64,128,256,512];
+const W=[
+ {name:'Alba',gen:'Albas',blk:'A',n:345,hat:'#d42c3c',sw:'#e36a8f',hair:'#8a5530'},
+ {name:'Buchwald',gen:'Buchwalds',blk:'B',n:214,hat:'#2f7d4f',sw:'#e8b33a',hair:'#5a3a22'},
+ {name:'Cafu',gen:'Cafus',blk:'C',n:401,hat:'#3c7fc4',sw:'#2a9d8f',hair:'#2b1d14'},
+ {name:'Diego',gen:'Diegos',blk:'D',n:236,hat:'#8e4fc0',sw:'#ef8a3a',hair:'#6b3f22'}];
+const bits=n=>VAL.map(v=>(n&v)?1:0);
+/* ---------- Hand ----------
+   Hand in eigenem Koordinatensystem 180 × 262. side 'L' = Daumen rechts, 'R' = gespiegelt (Daumen links).
+   Finger-Reihenfolge von links nach rechts auf dem Bildschirm. */
+const FING=[{b:[34,138],a:-11,L:80,w:25},{b:[63,129],a:-4,L:98,w:27},{b:[93,126],a:3,L:106,w:27},{b:[123,133],a:10,L:92,w:27}];
+const THB={b:[140,198],a:32,L:72,w:31};
+const SKP='#f9e0cb';
+const cap=(L,w)=>`M${-w/2},10 V${-L+w/2} A${w/2},${w/2} 0 0 1 ${w/2},${-L+w/2} V10Z`;
+function hand(p,ox,oy,s,side,state,opt={}){
+ const g=el('g',{transform:`translate(${ox},${oy}) scale(${s})`},p);
+ const M=side==='L'?(x=>x):(x=>180-x),A=side==='L'?(a=>a):(a=>-a),rad=a=>a*Math.PI/180;
+ const order=side==='L'?[0,1,2,3,'t']:['t',3,2,1,0];
+ const spec=f=>f==='t'?THB:FING[f];
+ const shapes=[],badges=[],back=el('g',{},g),front=el('g',{},g),top=el('g',{},g);
+ // Handgelenk und Ärmel
+ el('path',{d:`M${M(56)},230 L${M(54)},262 L${M(120)},262 L${M(118)},230Z`,fill:SK,stroke:SKL,'stroke-width':3},back);
+ el('rect',{x:Math.min(M(42),M(132)),y:248,width:90,height:22,rx:7,fill:opt.sleeve||'#3c7fc4'},back);
+ el('path',{d:`M${Math.min(M(42),M(132))+6},254 h78`,stroke:'#fff','stroke-width':3,opacity:.35},back);
+ // offene Finger (hinter der Handfläche), Handfläche, geschlossene Finger (davor)
+ const palm=el('g',{},g);g.insertBefore(palm,front);
+ order.forEach((f,k)=>{const o=spec(f),open=!!state[k],bx=M(o.b[0]),by=o.b[1],a=A(o.a),isT=f==='t';
+  const fg=el('g',{class:opt.inter?'fg':''},open?back:front);shapes.push(fg);
+  let px,py;
+  if(open){const t=el('g',{transform:`translate(${bx},${by}) rotate(${a})`},fg);
+   el('path',{d:cap(o.L,o.w),fill:SK,stroke:SKL,'stroke-width':3,'stroke-linejoin':'round'},t);
+   el('path',{d:`M${o.w/2-6},0 V${-o.L+o.w/2+4}`,stroke:SKL,'stroke-width':4,opacity:.18,'stroke-linecap':'round'},t);
+   if(opt.back)el('ellipse',{cx:0,cy:-o.L+o.w*.58,rx:o.w*.3,ry:o.w*.38,fill:'#f6d9c6',stroke:SKL,'stroke-width':1.2},t);
+   else el('ellipse',{cx:0,cy:-o.L+o.w*.62,rx:o.w*.3,ry:o.w*.4,fill:SKP},t);
+   for(const q of isT?[.5]:[.4,.68])el('path',{d:`M${-o.w/2+5},${-o.L*q} q${o.w/2-5},4 ${o.w-10},0`,stroke:SKL,'stroke-width':2,fill:'none',opacity:.55},t);
+   if(opt.inter)el('rect',{x:-o.w/2-6,y:-o.L-6,width:o.w+12,height:o.L+16,fill:'transparent'},t);
+   const d=o.L-17;px=bx+Math.sin(rad(a))*d;py=by-Math.cos(rad(a))*d}
+  else if(isT){const ca=A(-100),t=el('g',{transform:`translate(${bx},${by}) rotate(${ca})`},fg);
+   el('path',{d:cap(60,30),fill:'#e8b48c',stroke:SKL,'stroke-width':3},t);
+   el('ellipse',{cx:0,cy:-50,rx:7,ry:6,fill:'#f6d9c6',stroke:SKL,'stroke-width':1},t);
+   el('path',{d:'M-10,-28 q10,4 20,0',stroke:SKL,'stroke-width':2,fill:'none',opacity:.6},t);
+   if(opt.inter)el('rect',{x:-21,y:-66,width:42,height:80,fill:'transparent'},t);
+   const d=36;px=bx+Math.sin(rad(ca))*d;py=by-Math.cos(rad(ca))*d}
+  else{const t=el('g',{transform:`translate(${bx},${by+6}) rotate(${a*.6})`},fg);
+   el('rect',{x:-o.w/2,y:-22,width:o.w,height:58,rx:o.w/2,fill:'#e8b48c',stroke:SKL,'stroke-width':3},t);
+   el('path',{d:`M${-o.w/2+5},-6 q${o.w/2-5},-6 ${o.w-10},0`,stroke:SKL,'stroke-width':2,fill:'none',opacity:.6},t);
+   if(!opt.back)el('ellipse',{cx:0,cy:26,rx:o.w*.3,ry:5.5,fill:'#f6d9c6',stroke:SKL,'stroke-width':1},t);
+   else el('ellipse',{cx:0,cy:-12,rx:o.w*.26,ry:4,fill:'#f2c9a8'},t);
+   if(opt.inter)el('rect',{x:-o.w/2-5,y:-34,width:o.w+10,height:74,fill:'transparent'},t);
+   px=bx;py=by+4}
+  if(opt.inter){const v=opt.vals[k],bg=el('g',{class:'fg'},top);badges.push(bg);
+   el('circle',{class:'bd',cx:px,cy:py,r:17,fill:open?'#fff':'#3b4252',stroke:open?'#1d8a4c':'#6f7b8a'},bg);
+   el('text',{class:'bv',x:px,y:py+5,'text-anchor':'middle',fill:open?'#14223a':'#fff','font-size':v>99?13:15},bg).textContent=v}
+ });
+ el('path',{d:`M${M(20)},136 C${M(20)},112 ${M(150)},112 ${M(150)},136 L${M(150)},192 C${M(150)},234 ${M(122)},250 ${M(85)},250 C${M(48)},250 ${M(20)},234 ${M(20)},192Z`,fill:SK,stroke:SKL,'stroke-width':3},palm);
+ if(opt.back){for(const fx of [40,66,94,120])el('path',{d:`M${M(fx)},150 Q${M(fx+4)},190 ${M(84+(fx-80)*.3)},226`,stroke:SKL,'stroke-width':2,fill:'none',opacity:.3},palm)}
+ else{el('path',{d:`M${M(150)},170 C${M(126)},178 ${M(116)},214 ${M(122)},244`,stroke:SKL,'stroke-width':2.4,fill:'none',opacity:.45},palm);
+ el('path',{d:`M${M(36)},168 Q${M(78)},156 ${M(126)},170`,stroke:SKL,'stroke-width':2.4,fill:'none',opacity:.45},palm);
+ el('path',{d:`M${M(40)},190 Q${M(80)},180 ${M(112)},200`,stroke:SKL,'stroke-width':2.4,fill:'none',opacity:.4},palm);
+ el('ellipse',{cx:M(70),cy:214,rx:30,ry:18,fill:SKP,opacity:.55},palm)}
+ return {shapes,badges}}
+
+(()=>{const R=$('roof');
+ for(let x=0;x<=1200;x+=120)el('path',{d:`M${x},0 L${x+60},40 L${x+120},0`,stroke:'#2c4d7c','stroke-width':4,fill:'none'},R);
+ el('path',{d:'M0,40H1200',stroke:'#2c4d7c','stroke-width':4},R);
+ for(let x=100;x<1200;x+=200){el('circle',{cx:x,cy:48,r:9,fill:'#fff6c2'},R);el('path',{d:`M${x-40},${330} L${x-9},48 L${x+9},48 L${x+40},330Z`,fill:'#fff6c2',opacity:.05},R)}
+ const ST=$('stands'),PC=['#d42c3c','#3c7fc4','#f2c230','#2e9e4f','#e36a8f','#8e4fc0','#fff','#ef8a3a'];
+ W.forEach((w,i)=>{const x0=24+i*292,x1=x0+276;
+  el('path',{d:`M${x0},330 L${x0+16},96 L${x1-16},96 L${x1},330Z`,fill:'#2c3e5e'},ST);
+  for(let r=0;r<8;r++){const y=118+r*27,inset=16-r*2;el('rect',{x:x0+inset,y:y+12,width:x1-x0-2*inset,height:6,fill:'#1d2c47'},ST);
+   const cnt=Math.round((w.n/430)*20)+4;for(let c=0;c<cnt;c++){const xx=x0+inset+8+c*((x1-x0-2*inset-16)/Math.max(1,cnt-1));if(((c*7+r*3+i)%9)===0)continue;
+    el('circle',{cx:xx,cy:y+4,r:6,fill:'#f3cfae'},ST);el('path',{d:`M${xx-7},${y+16} q7,-10 14,0Z`,fill:PC[(c+r+i)%8]},ST);if((c+r)%5===0)el('path',{d:`M${xx-6},${y-1} L${xx},${y-12} L${xx+6},${y-1}Z`,fill:'#d42c3c'},ST)}}
+  el('rect',{x:(x0+x1)/2-58,y:60,width:116,height:32,rx:8,fill:'#f2c230'},ST);
+  el('text',{x:(x0+x1)/2,y:84,'text-anchor':'middle',style:"font:800 20px 'Baloo 2',sans-serif",fill:'#14223a'},ST).textContent='Block '+w.blk});
+ // Schlittschuhläufer
+ const SKT=$('skate');
+ const skater=(x,y,hat,sw,f)=>{const g=el('g',{transform:`translate(${x},${y}) scale(${f?-1:1},1) rotate(-8)`},SKT);
+  el('path',{d:'M-4,-30 L-18,-4 M4,-30 L22,-14',stroke:'#3b3550','stroke-width':8,'stroke-linecap':'round'},g);
+  el('path',{d:'M-26,0 h18 M14,-10 l16,6',stroke:'#9aa3ad','stroke-width':3,'stroke-linecap':'round'},g);
+  el('path',{d:'M-14,-66 Q0,-74 14,-66 L12,-30 H-12Z',fill:sw},g);
+  el('path',{d:'M-12,-60 L-34,-70 M12,-60 L34,-52',stroke:sw,'stroke-width':8,'stroke-linecap':'round'},g);
+  el('circle',{cx:0,cy:-80,r:12,fill:SK},g);el('path',{d:'M-11,-86 Q-2,-104 18,-110 Q10,-96 11,-86Z',fill:hat},g);el('circle',{cx:19,cy:-111,r:4,fill:'#fff'},g);
+  el('rect',{x:-12,y:-90,width:24,height:6,rx:3,fill:'#fff'},g);
+  el('path',{d:'M-40,-40 h-20 M-44,-26 h-14',stroke:'#fff','stroke-width':3,'stroke-linecap':'round'},g)};
+ skater(300,470,'#ef8a3a','#3c7fc4');skater(890,456,'#2f7d4f','#d42c3c',1);
+ // Zähl-Wichtel mit Händen
+ const C=$('crew');
+ W.forEach((w,i)=>{const x=162+i*292,g=el('g',{},C),b=bits(w.n);
+  el('ellipse',{cx:x,cy:628,rx:40,ry:7,fill:'#9cc3e0'},g);
+  el('rect',{x:x-18,y:570,width:14,height:52,fill:'#3b3550'},g);el('rect',{x:x+4,y:570,width:14,height:52,fill:'#3b3550'},g);
+  el('path',{d:`M${x-26},621 h22 M${x+4},621 h22`,stroke:'#9aa3ad','stroke-width':3},g);
+  el('path',{d:`M${x-34},500 Q${x},488 ${x+34},500 L${x+38},576 H${x-38}Z`,fill:w.sw},g);
+  el('path',{d:`M${x-30},506 Q${x-64},480 ${x-78},452`,stroke:w.sw,'stroke-width':15,fill:'none','stroke-linecap':'round'},g);
+  el('path',{d:`M${x+30},506 Q${x+64},480 ${x+78},452`,stroke:w.sw,'stroke-width':15,fill:'none','stroke-linecap':'round'},g);
+  hand(g,x-130,336,.48,'R',b.slice(0,5),{sleeve:w.sw});
+  hand(g,x+44,336,.48,'L',b.slice(5),{sleeve:w.sw});
+  el('circle',{cx:x,cy:470,r:24,fill:SK},g);
+  el('path',{d:`M${x-24},466 q-4,16 4,22 M${x+24},466 q4,16 -4,22`,stroke:w.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+  el('circle',{cx:x-8,cy:468,r:2.6,fill:'#1b2a41'},g);el('circle',{cx:x+8,cy:468,r:2.6,fill:'#1b2a41'},g);
+  el('ellipse',{cx:x,cy:480,rx:5,ry:4,fill:'#8a3b2b'},g);
+  el('path',{d:`M${x-26},458 Q${x-16},418 ${x+(i%2?24:-24)},396 Q${x+10},428 ${x+26},458Z`,fill:w.hat},g);el('circle',{cx:x+(i%2?24:-24),cy:394,r:6,fill:'#fff'},g);
+  el('rect',{x:x-28,y:452,width:56,height:10,rx:5,fill:'#fff'},g);
+  el('rect',{x:x-48,y:584,width:96,height:26,rx:8,fill:'#fff'},g);
+  el('text',{x,y:603,'text-anchor':'middle',style:'font:800 16px Nunito,sans-serif',fill:'#14223a'},g).textContent=w.name});
+})();
+
+/* ---------- Aufgabe 1: interaktive Karten ---------- */
+const cg=$('cg'),state=W.map(()=>Array(10).fill(0));let showCalc=W.map(()=>false);
+W.forEach((w,i)=>{
+ const c=document.createElement('article');c.className='cc';c.id='cc'+i;
+ c.innerHTML=`<div class="ch"><h3>${w.name}</h3><span class="blk">Block ${w.blk}</span></div>
+ <div class="ref"><svg viewBox="0 0 396 272" aria-label="So zeigt ${w.name} im Bild"></svg><span>So zeigt ${w.name} im Bild.</span></div>
+ <svg class="hands" viewBox="0 0 396 272" role="group" aria-label="Hände von ${w.name}"></svg>
+ <div class="hl"><span>${w.gen} linke Hand<br>1 bis 16</span><span>${w.gen} rechte Hand<br>32 bis 512</span></div>
+ <div class="sum"><label>${w.gen} Zahl: <input class="num" id="n${i}" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="${w.gen} Zahl"></label>
+  <div class="auto"><small>Hilfe: ${w.gen} Zahl</small><span id="o${i}">0</span></div>
+  <button type="button" class="sec" data-fist="${i}">Faust machen</button></div>
+ <div class="calc hide" id="x${i}"></div>`;
+ cg.appendChild(c);onlyDigits($('n'+i));
+ const b=bits(w.n);hand(c.querySelector('.ref svg'),6,2,1,'R',b.slice(0,5),{sleeve:w.sw});hand(c.querySelector('.ref svg'),210,2,1,'L',b.slice(5),{sleeve:w.sw});
+ w.svg=c.querySelector('.hands');drawHands(i)});
+function drawHands(i){const w=W[i],s=w.svg;s.textContent='';const st=state[i];
+ const L=hand(s,6,2,1,'R',st.slice(0,5),{inter:1,vals:VAL.slice(0,5),sleeve:w.sw});
+ const R=hand(s,210,2,1,'L',st.slice(5),{inter:1,vals:VAL.slice(5),sleeve:w.sw});
+ [...L.shapes,...R.shapes].forEach((g,k)=>{g.dataset.k=k;g.dataset.w=i});
+ [...L.badges,...R.badges].forEach((g,k)=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed',st[k]?'true':'false');
+  g.setAttribute('aria-label',`Finger mit Wert ${VAL[k]}, ${st[k]?'offen':'geschlossen'}`);g.dataset.k=k;g.dataset.w=i});
+ const on=VAL.filter((v,k)=>st[k]).sort((a,b)=>b-a),sum=on.reduce((a,b)=>a+b,0);
+ $('o'+i).textContent=sum;
+ const auto=cg.classList.contains('showsum'),x=$('x'+i);
+ x.classList.toggle('hide',!(auto||showCalc[i]));
+ x.textContent=on.length?(auto?on.join(' + ')+' = '+sum:'Offene Finger: '+on.join(' + ')):'Alle Finger sind geschlossen.'}
+function toggle(i,k){state[i][k]^=1;drawHands(i);const f=W[i].svg.querySelector(`.fg[tabindex][data-k="${k}"]`);if(f&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.hands'))f.focus()}
+cg.addEventListener('click',e=>{const f=e.target.closest('.fg');if(f){toggle(+f.dataset.w,+f.dataset.k);return}
+ const b=e.target.closest('[data-fist]');if(b){const i=+b.dataset.fist;state[i].fill(0);drawHands(i)}});
+cg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const f=e.target.closest('.fg');if(!f)return;e.preventDefault();toggle(+f.dataset.w,+f.dataset.k)});
+const FN=['Daumen links','Zeigefinger links','Mittelfinger links','Ringfinger links','kleiner Finger links','kleiner Finger rechts','Ringfinger rechts','Mittelfinger rechts','Zeigefinger rechts','Daumen rechts'];
+let tries1=0,solved1=false;
+$('chk1').onclick=()=>{const o=$('out1'),it=[];let ok=0;tries1++;const T=tries1;
+ W.forEach((w,i)=>{const v=numOf($('n'+i)),good=v===w.n,c=$('cc'+i);mark($('n'+i),v===null?null:good);c.classList.toggle('ok',good);c.classList.toggle('bad',v!==null&&!good);
+  if(good){ok++;return}
+  const nm=`<b>${w.name}</b>`;
+  if(v===null){it.push(`${nm}: Hier fehlt noch die Zahl.`);return}
+  if(T===1){it.push(`${nm}: stimmt noch nicht.`);return}
+  const b=bits(w.n),st=state[i],match=b.every((x,k)=>x===st[k]),us=VAL.reduce((a,x,k)=>a+(st[k]?x:0),0);
+  const mir=b.reduce((a,x,k)=>a+(x?VAL[9-k]:0),0),cnt=b.reduce((a,x)=>a+x,0),d=w.n-v;
+  const diff=b.map((x,k)=>x!==st[k]?k:-1).filter(k=>k>=0);
+  let m;
+  if(!match&&v===us){m=`Du hast richtig zusammengezählt – aber an den Händen sind andere Finger offen als bei ${w.name} im Bild.`;if(T>=3)m+=' Schau genau auf: '+diff.map(k=>`${FN[k]} (${VAL[k]}) ist im Bild ${b[k]?'offen':'geschlossen'}`).join(', ')+'.'}
+  else if(v===cnt)m=`${w.name} zeigt ${cnt} Finger – aber jeder Finger hat einen eigenen <b>Wert</b>. Addiere die Werte.`;
+  else if(v===mir)m='Du hast die Werte von der falschen Seite gezählt. Die <b>1</b> ist der <b>Daumen der linken Hand</b> (links im Bild).';
+  else if(d>0&&VAL.includes(d)&&b[VAL.indexOf(d)])m=T>=3?`Da fehlt genau ein Finger: der mit dem Wert <b>${d}</b>.`:'Da fehlt genau ein Finger beim Zusammenzählen.';
+  else if(d<0&&VAL.includes(-d)&&!b[VAL.indexOf(-d)])m=T>=3?`Ein Finger zu viel: Der Finger mit dem Wert <b>${-d}</b> ist bei ${w.name} geschlossen.`:'Da ist ein Finger zu viel dabei.';
+  else if(!match)m=`Vergleiche die Hände noch einmal Finger für Finger mit dem Bild.`+(T>=3?' Unterschiede: '+diff.map(k=>`${FN[k]} (${VAL[k]})`).join(', ')+'.':'');
+  else m='Die Finger stimmen! Rechne die Werte der offenen Finger noch einmal zusammen.';
+  if(T>=3&&match){showCalc[i]=true;drawHands(i);m+=' Unter den Händen siehst du jetzt, welche Werte du addieren musst.'}
+  it.push(`${nm}: ${m}`)});
+ chipSet('k1',ok===4,'gelöst ✓',`${ok} von 4`);
+ if(ok===4){say(o,'good','Super! Alba zeigt <b>345</b>, Buchwald <b>214</b>, Cafu <b>401</b> und Diego <b>236</b>.');if(!solved1){solved1=true;ST.unlock('t2')}return}
+ if(T>=3)$('tip11').open=true;
+ say(o,'warn',`${ok} von 4 Zahlen stimmen (${T}. Versuch).`+(T===1?'<span class="lvl">Vergleiche die Finger mit dem Bild und rechne die Werte der offenen Finger zusammen.</span>':''),it)};
+
+/* ---------- Aufgabe 2 ---------- */
+const AVG=W.reduce((a,w)=>a+w.n,0)/4,TOT=AVG*4;
+$('eb').innerHTML=W.map((w,i)=>`<tr><td>${w.blk}</td>
+ <td data-l="Gezählte Zuschauer (${w.name})"><span class="cnt">${w.n}</span> <span style="color:var(--mut);font-weight:700">${w.name}</span></td>
+ <td data-l="Unterschied"><input class="num" id="d${i}" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Block ${w.blk}: Unterschied"><span class="tg" id="g${i}" role="group" aria-label="zu viel oder zu wenig"><button type="button" data-s="+" aria-pressed="false">zu viel</button><button type="button" data-s="-" aria-pressed="false">zu wenig</button></span></td></tr>`).join('');
+const sign=W.map(()=>null);
+$('eb').addEventListener('click',e=>{const b=e.target.closest('.tg button');if(!b)return;const g=b.parentNode,i=+g.id.slice(1);sign[i]=b.dataset.s;
+ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.classList.remove('bad')});
+['tot','avg',...W.map((w,i)=>'d'+i)].forEach(id=>onlyDigits($(id)));
+// Säulenbild
+const BS=$('bars'),SC=230/450,Y0=260;let avgLine;
+(()=>{el('path',{d:`M50,${Y0} H620`,stroke:'#8a93a3','stroke-width':2},BS);
+ for(const v of [100,200,300,400]){el('path',{d:`M50,${Y0-v*SC} H620`,stroke:'#8a93a3','stroke-width':1,opacity:.35},BS);tx(BS,44,Y0-v*SC+4,''+v,'font:700 12px Nunito,sans-serif','#8a93a3','end')}
+ W.forEach((w,i)=>{const x=90+i*135,h=w.n*SC;el('rect',{x,y:Y0-h,width:80,height:h,rx:6,fill:w.hat},BS);tx(BS,x+40,Y0-h-8,''+w.n,'font:800 15px Nunito,sans-serif','#8a93a3');tx(BS,x+40,Y0+22,'Block '+w.blk,'font:800 14px Nunito,sans-serif','#8a93a3')});
+ avgLine=el('g',{style:'display:none'},BS);el('path',{d:`M50,0 H620`,stroke:'#14223a','stroke-width':3,'stroke-dasharray':'8 6'},avgLine);el('rect',{x:500,y:-26,width:120,height:22,rx:6,fill:'#14223a'},avgLine);avgLine.t=tx(avgLine,560,-10,'','font:800 13px Nunito,sans-serif','#fff')})();
+$('avg').addEventListener('input',()=>{const v=numOf($('avg'));if(v===null||v>450){avgLine.style.display='none';return}avgLine.style.display='';avgLine.setAttribute('transform',`translate(0,${Y0-v*SC})`);avgLine.t.textContent='gleichmäßig: '+v});
+let tries2=0;
+$('chk2').onclick=()=>{const o=$('out2'),it=[];let r=0;tries2++;const T=tries2;
+ const t=numOf($('tot')),a=numOf($('avg'));
+ if(t!==null){mark($('tot'),t===TOT);if(t===TOT)r++;else if(T>=2){let m='Zähle die gezählten Zuschauer aller vier Blöcke noch einmal zusammen.';for(const w of W)if(t===TOT-w.n)m=`Da fehlt <b>Block ${w.blk}</b> (${w.n}).`;it.push('<b>Zusammen:</b> '+m)}else it.push('<b>Zusammen</b> stimmt noch nicht.')}else it.push('<b>Zusammen</b> ist noch leer.');
+ if(a!==null){mark($('avg'),a===AVG);if(a===AVG)r++;else if(T>=2){let m='Teile die Zuschauer zusammen durch die Anzahl der Blöcke.';if(t!==null&&t!==TOT&&a===t/4)m='Du hast richtig durch 4 geteilt – aber „zusammen“ stimmt noch nicht.';else if(a===TOT/2)m='Es gibt <b>4</b> Blöcke – teile durch 4, nicht durch 2.';else if(a===TOT)m='Das ist die Zahl für alle Blöcke zusammen. Wie viele wären es in <b>einem</b> Block?';it.push('<b>Gleichmäßig pro Block:</b> '+m)}else it.push('<b>Gleichmäßig pro Block</b> stimmt noch nicht.')}else it.push('<b>Gleichmäßig pro Block</b> ist noch leer.');
+ W.forEach((w,i)=>{const d=numOf($('d'+i)),diff=w.n-AVG,need=diff>0?'+':'-',absOk=d===Math.abs(diff),sOk=sign[i]===need;
+  if(d===null){it.push(`<b>Block ${w.blk}:</b> Unterschied fehlt noch.`);return}
+  mark($('d'+i),absOk);$('g'+i).classList.toggle('bad',!sOk);
+  if(absOk&&sOk){r++;return}
+  if(T===1){it.push(`<b>Block ${w.blk}:</b> stimmt noch nicht.`);return}
+  let m;
+  if(absOk&&sign[i]===null)m='Die Zahl stimmt! Wähle noch, ob es <b>zu viel</b> oder <b>zu wenig</b> ist.';
+  else if(absOk)m=`Die Zahl stimmt, aber: In Block ${w.blk} sitzen ${diff>0?'<b>mehr</b>':'<b>weniger</b>'} als ${AVG} Zuschauer – also <b>${diff>0?'zu viel':'zu wenig'}</b>.`;
+  else if(a!==null&&a!==AVG&&d===Math.abs(w.n-a))m='Richtig gerechnet – aber mit einem falschen Wert für „gleichmäßig“. Verbessere zuerst diesen.';
+  else if(d===w.n)m=`Das ist die Zahl der Zuschauer im Block. Gesucht ist der <b>Unterschied</b> zu ${a===AVG?AVG:'der gleichmäßigen Verteilung'}.`;
+  else m=`Rechne den Unterschied zwischen ${w.n} und ${a===AVG?AVG:'der gleichmäßigen Zahl'}: die größere minus die kleinere Zahl.`;
+  if(!sOk&&!absOk&&sign[i]!==null&&T>=3)m+=` Und: ${w.n} ist ${diff>0?'mehr':'weniger'} als ${AVG}.`;
+  it.push(`<b>Block ${w.blk}:</b> ${m}`)});
+ if(r===6){chipSet('k2',1,'gelöst ✓');chipSet('kAll',1,'gelöst ✓');say(o,'good','Super! Mit <b>299 Zuschauern</b> pro Block wären alle gleichmäßig gefüllt: A hat <b>46 zu viel</b>, B <b>85 zu wenig</b>, C <b>102 zu viel</b> und D <b>63 zu wenig</b>.');return}
+ if(T>=3)$('tip21').open=true;
+ say(o,'warn',`${r} von 6 Angaben stimmen (${T}. Versuch).`+(T>=3?'<span class="lvl">Kontrolle: Was zu viel ist, muss zusammen genau so viel sein wie was zu wenig ist.</span>':''),it)};
+$('t2').addEventListener('unlock',()=>{cg.classList.add('showsum');W.forEach((w,i)=>drawHands(i));chipSet('k2',0,'','offen')});
+}
+</script>
+<script>
+/* ---------- Tools für Lehrkräfte ---------- */
+(function(){const T=$('teacher');if(!T)return;
+ const H=h=>{let x=5381;for(const c of h)x=((x<<5)+x+c.charCodeAt(0))>>>0;return x};
+ const open=()=>{T.classList.add('ok');$('tMsg').textContent=''};
+ const tryCode=()=>{if(H($('tCode').value.trim())===1964813209)open();else{$('tMsg').textContent='Der Code stimmt nicht.';$('tCode').select()}};
+ $('tOk').onclick=tryCode;$('tCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode()}});
+ if(/lehrer/.test(location.hash)||window.name==='lehrer')open();
+ const sol=T.querySelector('details.sol');
+ $('tSol').onclick=()=>{sol.style.display='';sol.open=true;$('tSol').textContent='Lösung wird angezeigt'};
+ $('tAll').onclick=()=>ST.all();
+ // Überspringen-Leiste für die Kinder
+ const bar=document.createElement('div');bar.className='skipbar';bar.id='skipBar';
+ bar.innerHTML='<span>⏭ Eure Lehrkraft hat erlaubt, diese Station zu überspringen.</span><button type="button" id="skipGo">Station überspringen</button><span id="skipMsg" aria-live="polite"></span>';
+ const first=document.querySelector('.task');if(first)first.parentNode.insertBefore(bar,first);
+ $('tSkip').onclick=()=>{const on=!bar.classList.contains('show');bar.classList.toggle('show',on);$('tSkip').textContent=on?'Überspringen ist erlaubt ✓':'Schülerinnen dürfen überspringen'};
+ $('skipGo').onclick=()=>{let inGame=false;try{if(window.parent!==window){parent.postMessage({wichteldorf:'ueberspringen'},'*');inGame=true}}catch(e){}
+  $('skipMsg').textContent=inGame?'Gleich geht es auf der Spur weiter.':'Im Spiel geht es jetzt auf der Spur weiter.';$('skipGo').disabled=true};
+})();
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>

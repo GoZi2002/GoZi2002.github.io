@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wichtelkantine</title>
+<meta name="claude:search" content="Interaktive Mathe-Station zum Verdoppeln: In der Wichtelkantine legen Emil und Ernie Reiskörner auf ihr Tic-Tac-Toe-Feld mit Zimtstern- und Pfefferkuchen-Steinen – auf jedes Feld doppelt so viele wie auf das vorige. Hilde aus der Kantine rechnet vor, was auf einem Schachbrett passieren würde: 18.446.744.073.709.551.615 Reiskörner. Zweierpotenzen, Summe, Adventsrätsel, Exitgame-Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1527);--ink:light-dark(#14223a,#e8eef7);--mut:light-dark(#4a5b75,#a9b8cc);--card:light-dark(#edf3f9,#142339);--line:light-dark(#d3deea,#27395a);--red:#d42c3c;--warn:light-dark(#b81f2f,#ff8590);--ok:light-dark(#17773f,#62d491);--night:#0f2140;--paper:light-dark(#fffaf0,#1c2a40);--rule:light-dark(#8e1a20,#ff9aa4);--tool:light-dark(#f6f9fc,#101d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--red);color:#fff;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #7fc4ff;outline-offset:2px}
+button.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;padding:26px 0 14px}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+header p{margin:6px 0 0;color:#c9d8ec;font-size:18px}
+.stage{background:var(--night);padding-bottom:22px}
+.scroll{overflow-x:auto;border-radius:16px}
+.scene{display:block;width:100%;min-width:860px;height:auto;border-radius:16px}
+/* Hervorhebungen */
+b,strong{font-weight:900}
+.c{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:4px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.rule{color:var(--rule);font-weight:800}
+/* Situation */
+.intro{padding-top:28px;padding-bottom:8px}
+.intro h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.intro p,.story p{font-size:18px;margin:0 0 10px;max-width:80ch}
+.intro ul{margin:0 0 10px;padding-left:1.2em;max-width:80ch;font-size:18px}.intro li{margin:4px 0}
+.chip{font:800 13px/1 Nunito,sans-serif;padding:6px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.chip.done{background:#1d8a4c;color:#fff}
+.q{background:var(--night);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;max-width:80ch}
+/* Dialog */
+.dlg{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-width:80ch}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say.r{flex-direction:row-reverse}
+.say .av{flex:none;width:58px;text-align:center;font:800 12px/1.1 Nunito,sans-serif;color:var(--mut)}
+.say .av svg{width:58px;height:58px;display:block;background:var(--card);border-radius:50%;border:2px solid var(--line)}
+.say .bub{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:9px 14px;font-size:17px;position:relative}
+.say .bub.think{border-style:dashed;font-style:italic}
+.say .bub em.n{font-style:normal;font-weight:900;color:var(--mut);display:block;font-size:13px}
+/* Aufgaben */
+.task{padding:24px 0 26px;border-top:2px solid var(--line)}
+.task>h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.task>h2 .pen{font-size:.9em}
+.task .tbody>p{margin:0 0 10px;max-width:80ch;font-size:18px}
+.task.locked>h2{color:var(--mut)}
+.task.locked .tbody{display:none}
+.task:not(.locked) .lockmsg{display:none}
+.lockmsg{background:var(--card);border-radius:16px;padding:18px;font-weight:800;color:var(--mut);text-align:center}
+.task.flash{animation:flashT 1.2s ease-out}
+@keyframes flashT{0%{background:light-dark(#fff3c4,#3a3210)}100%{background:transparent}}
+.tool{background:var(--tool);border:2px dashed light-dark(#9fb3c8,#3a5478);border-radius:20px;padding:12px 16px 16px;margin:12px 0}
+.tool>.th{font:800 18px 'Baloo 2',sans-serif;color:var(--mut);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.hinweis{background:light-dark(#fff6d8,#2e2810);border-left:6px solid #e8b33a;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700;max-width:80ch}
+.hinweis b{color:light-dark(#8a5a00,#ffd36a)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.out{margin:0;font-weight:800;flex:1 1 260px}
+.out.good{color:var(--ok)}.out.warn{color:var(--warn)}
+.out ul{margin:6px 0 0;padding-left:1.2em;font-weight:700;color:var(--ink)}
+.out ul li{margin:3px 0}
+.out .lvl{display:block;color:var(--rule);font-weight:900}
+.num{width:5.6em;font:800 19px Nunito,sans-serif;text-align:center;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num.s{width:3.8em}
+.num.ok{border-color:#1d8a4c;background:light-dark(#e3f4ea,#163b29)}.num.bad{border-color:var(--red);background:light-dark(#fde6e8,#3d1a20)}
+.num[readonly]{border-style:dashed}
+details.tip{background:var(--card);border-radius:14px;padding:10px 16px;margin:10px 0 0;max-width:900px}
+details.tip summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+details.tip p{margin:6px 0 4px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 12px;margin-top:6px}
+/* Lehrkräfte */
+.teacher{background:var(--card);border-radius:16px;padding:12px 20px;margin:30px 0 40px;border:2px solid var(--line)}
+.teacher>summary{font:800 20px 'Baloo 2',sans-serif;cursor:pointer;min-height:32px}
+.teacher .tlock{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.teacher .tlock input{font:800 18px Nunito,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);padding:0 10px;background:var(--bg);color:var(--ink);width:10em}
+.teacher .tpanel{display:none;margin-top:12px}
+.teacher.ok .tpanel{display:block}.teacher.ok .tlock{display:none}
+.teacher .tbtns{display:flex;flex-wrap:wrap;gap:10px}
+.teacher details.sol{background:var(--bg);border-radius:12px;padding:10px 16px;margin:12px 0 0}
+.teacher details.sol summary{font:800 18px 'Baloo 2',sans-serif;cursor:pointer}
+.teacher details.sol p{margin:6px 0}
+.teacher .tnote{font-size:15px;color:var(--mut);font-weight:700;margin:10px 0 0;max-width:80ch}
+.skipbar{display:none;background:light-dark(#e8f0ff,#16264a);border:2px solid #3c7fc4;border-radius:16px;padding:12px 16px;margin:16px 0;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800}
+.skipbar.show{display:flex}
+.skipbar button{background:#3c7fc4}
+</style>
+<style>
+.steam{animation:st 2.4s ease-in-out infinite alternate}
+@keyframes st{from{transform:translateY(0);opacity:.3}to{transform:translateY(-8px);opacity:.8}}
+.ttt{background:linear-gradient(160deg,#e9c08a,#d9a868);border-radius:22px;padding:14px 18px 20px;max-width:680px;box-shadow:0 4px 14px rgba(0,0,0,.18);border:3px solid #b07a40}
+.ttt h3{font:700 clamp(30px,5vw,42px)/1 Caveat,cursive;color:#7a4a22;text-align:center;margin:4px 0 12px;text-shadow:0 1px 0 #f4d9b0}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cell{background:#dcae72;border-radius:12px;box-shadow:inset 0 3px 6px rgba(90,50,20,.35);padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid transparent}
+.cell.ok{border-color:#1d8a4c;background:#d9c08a}.cell.bad{border-color:#d42c3c}
+.cell .top{display:flex;align-items:center;justify-content:space-between;width:100%;font:800 13px Nunito,sans-serif;color:#5a3216}
+.cell .top svg{width:34px;height:34px}
+.cell .num{width:100%;max-width:7em;text-align:center;color:#14223a;background:#fffaf0;border-color:#b07a40}
+.cell .num.ok{background:#e3f4ea;border-color:#1d8a4c}.cell .num.bad{background:#fde6e8;border-color:#d42c3c}
+.cell svg.rice{width:100%;height:auto;display:block}
+.say .bub b.r{color:#d42c3c}
+.big{font:800 clamp(22px,4vw,40px)/1.2 ui-monospace,Menlo,Consolas,monospace;background:var(--night);color:#ffe27a;border-radius:14px;padding:12px 16px;text-align:center;overflow-wrap:anywhere;margin:12px 0}
+.spoken{font-weight:800;color:var(--mut);text-align:center;margin:0 0 10px}
+.nums9{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nums9 span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:900}
+.helper{display:none;margin-top:14px;background:var(--bg);border-radius:14px;padding:12px;border:2px solid #e8b33a}
+.helper.show{display:block}
+.helper .eqn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:800 24px Nunito,sans-serif}
+.helper .num{width:4.4em}
+#reveal{display:none}#reveal.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Wichtelkantine</h1>
+    <p>Jeden Dienstag und Donnerstag treffen sich Emil und Ernie hier zum Spielen.</p>
+  </div>
+</header>
+<div class="stage">
+  <div class="wrap">
+    <div class="scroll">
+<svg id="scene" class="scene" viewBox="0 0 1200 580" role="img" aria-label="Die Wichtelkantine: Hinter der Theke mit dampfendem Reistopf und buntem Gemüse steht Hilde mit Kelle und denkt: Ein Glück, dass sie nicht Schach spielen! Im Regal stehen Tassen, große und kleine Teller und Schüsselchen. Vorne sitzen die Wichtel Emil und Ernie an einem Tisch mit einem hölzernen Tic-Tac-Toe-Spiel, dessen Spielsteine Zimtsterne und Pfefferkuchen sind. Emil sagt: Na, willst du mal knobeln? Immer doppelt so viele!">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6fb"/><stop offset="1" stop-color="#dbe9f3"/></linearGradient>
+</defs>
+<rect width="1200" height="580" fill="url(#wall)"/>
+<g id="s"></g>
+</svg>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+<section class="intro story">
+  <h2>Emil knobelt mit Reis <span class="chip" id="kAll">offen</span></h2>
+  <p>Emil und Ernie sind zwei kleine Wichtel, die sich jeden Dienstag und Donnerstag in der Kantine treffen:</p>
+  <p>Am <b>Dienstag</b> spielen sie immer <b>Tic-Tac-Toe</b>. Dafür brauchen sie nur ein kleines Spielfeld mit <b>9 Kästchen</b>.<br>
+  Am <b>Donnerstag</b> spielen sie <b>Schach</b>. Dafür haben sie ein großes Schachbrett mit <b>64 Feldern</b>.</p>
+  <p>Heute am <b>Dienstag</b> gibt es Reis in der Kantine. Emil schaut Ernie verschmitzt an und fragt:</p>
+  <div id="dlg1"></div>
+  <p>Ernie holt sich bei Hilde, der netten Wichtelin hinter der Essensausgabe, die Reiskörner.</p>
+</section>
+
+<section class="task" id="t1">
+  <h2><span class="pen">✏️</span> Aufgabe 1: Das Tic-Tac-Toe-Feld am Dienstag <span class="chip" id="k1">0 von 9 Feldern</span></h2>
+  <div class="tbody">
+    <p>Trage ein, <b>wie viele Reiskörner auf jedes Kästchen</b> kommen.<br>
+    <span class="rule">Regel: Auf jedem neuen Feld liegt doppelt so viel wie auf dem vorherigen.</span><br>
+    <i>Ist ein Feld richtig, legen Emil und Ernie die Körner hin.</i></p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Emils und Ernies Spielfeld</div>
+      <div class="ttt">
+        <h3>Frohe Weihnachten</h3>
+        <div class="grid9" id="g9"></div>
+      </div>
+      <div class="row"><button type="button" id="chk1">Reiskörner prüfen</button><div class="out" id="out1" aria-live="polite"></div></div>
+    </div>
+    <div class="tips">
+      <details class="tip"><summary>Tipp 1</summary><p>Feld 1: 1 Korn. Feld 2: doppelt so viele, also 2 · 1 = 2. Feld 3: 2 · 2 = 4 …</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Rechne immer mit der Zahl vom Feld davor weiter: Verdoppeln heißt „plus sich selbst“ oder „mal 2“.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="task locked" id="t2">
+  <h2><span class="pen">✏️</span> Aufgabe 2: Und am Donnerstag? <span class="chip" id="k2">gesperrt</span></h2>
+  <div class="lockmsg">🔒 Fülle zuerst das Tic-Tac-Toe-Feld richtig aus – dann geht die Geschichte weiter.</div>
+  <div class="tbody">
+    <div class="scroll"><svg id="scene2" class="scene" viewBox="0 0 1200 560" role="img" aria-label="Emil und Ernie sitzen grübelnd vor ihrem Tic-Tac-Toe-Feld mit Reishäufchen. Hinter der Theke fasst sich Hilde erschrocken an den Kopf. In ihrer Denkblase quillt Reis aus allen Fenstern und der Tür der Wichtelkantine und wirbelt Emil und Ernie wie eine Lawine hinaus."></svg></div>
+    <div class="story" style="margin-top:14px">
+      <p>Da lacht Emil und sagt: „Und was wäre, wenn wir das am <b>Donnerstag</b> auf unserem <b>Schachbrett</b> machen?“</p>
+      <p>Die Wichteldame <b>Hilde</b> hinter der Kantinentheke hat alles mitgehört. Sie dreht sich erschrocken um:</p>
+      <div id="dlg2"></div>
+    </div>
+    <p style="margin-top:12px">Gib an, <b>wie viele Reiskörner auf dem ganzen Tic-Tac-Toe-Feld</b> liegen.</p>
+    <div class="tool"><div class="th">🧰 Werkzeugkasten: Deine Zahlen vom Tic-Tac-Toe-Feld</div>
+      <div class="nums9" id="nums9"></div>
+      <div class="row"><label style="font-weight:800">Zusammen: <input class="num" id="sum" inputmode="numeric" autocomplete="off" aria-label="Reiskörner auf dem ganzen Tic-Tac-Toe-Feld"> Körner</label><button type="button" id="chk2">Prüfen</button></div>
+      <div class="out" id="out2" aria-live="polite" style="margin-top:10px"></div>
+      <div class="helper" id="helper">
+        <p style="margin:0 0 8px;font-weight:800">Rechenhilfe: Schreib die Körner von jedem Feld in ein Kästchen und rechne zusammen.</p>
+        <div class="eqn" id="eqn"></div>
+        <div class="row"><button type="button" class="sec" id="chkH">Rechenhilfe prüfen</button><div class="out" id="outH" aria-live="polite"></div></div>
+      </div>
+    </div>
+    <div class="tips">
+      <details class="tip"><summary>Tipp 1</summary><p>Addiere alle 9 Zahlen. Rechne in kleinen Schritten: 1 + 2 = 3, dann 3 + 4 = 7, dann 7 + 8 …</p></details>
+      <details class="tip"><summary>Tipp 2</summary><p>Kleiner Trick: Die Summe ist immer genau 1 weniger als das, was auf dem nächsten (10.) Feld liegen würde.</p></details>
+    </div>
+    <div id="reveal">
+      <div id="dlg3"></div>
+      <div class="big">18.446.744.073.709.551.615</div>
+      <p class="spoken">gesprochen: 18 Trillionen 446 Billiarden 744 Billionen 73 Milliarden 709 Millionen 551 Tausend 615 Reiskörner</p>
+      <div id="dlg4"></div>
+    </div>
+  </div>
+</section>
+
+<details class="teacher" id="teacher"><summary>🔐 Tools für Lehrkräfte</summary>
+  <div class="tlock"><label for="tCode">Code:</label><input id="tCode" type="password" autocomplete="off" aria-label="Code für Lehrkräfte"><button type="button" id="tOk">Bestätigen</button><span id="tMsg" style="font-weight:800;color:var(--warn)"></span></div>
+  <div class="tpanel">
+    <div class="tbtns">
+      <button type="button" id="tSol">Lösung anzeigen</button>
+      <button type="button" class="sec" id="tSkip">Schülerinnen dürfen überspringen</button>
+      <button type="button" class="sec" id="tAll">Alle Aufgaben aufklappen (Vorschau)</button>
+    </div>
+    <details class="sol" style="display:none"><summary>Lösung für Lehrkräfte</summary>
+<p><strong>Aufgabe 1:</strong> Feld 1–9: <strong>1 · 2 · 4 · 8 · 16 · 32 · 64 · 128 · 256</strong> Reiskörner (Feld n: 2<sup>n−1</sup>).</p>
+  <p><strong>Aufgabe 2:</strong> 1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 + 256 = <strong>511</strong> = 512 − 1 = 2<sup>9</sup> − 1.</p>
+  <p><strong>Schachbrett:</strong> Auf dem 64. Feld lägen 2<sup>63</sup> = 9.223.372.036.854.775.808 Körner, insgesamt 2<sup>64</sup> − 1 = 18.446.744.073.709.551.615 Körner (Weizenkorn-Legende vom Erfinder des Schachspiels). Bei rund 25 mg pro Korn sind das etwa 460 Milliarden Tonnen Reis.</p>
+  <p><strong>Rückmeldungen:</strong> Aufgabe 1 wird gestuft rückgemeldet (1. Versuch: „Denk ans Verdoppeln“, 2. Versuch: Verdoppeln = mal 2 plus typische Fehler, ab dem 3. Versuch Hinweise über Vorgänger- und Nachfolgerfeld). In Aufgabe 2 öffnet sich ab dem 3. falschen Versuch eine Rechenhilfe.</p>
+    </details>
+    <p class="tnote">„Überspringen“ blendet für die Kinder oben einen Knopf ein. Wird er gedrückt, meldet die Station dem Spiel, dass übersprungen wurde – die Spur geht dann ohne diese Spezialaufgabe weiter.</p>
+  </div>
+</details>
+
+</main>
+<script>
+/* ---------- gemeinsame Bausteine aller Stationen ---------- */
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const tx=(p,x,y,s,style,fill,anchor='middle')=>{const t=el('text',{x,y,'text-anchor':anchor,style,fill},p);t.textContent=s;return t};
+const star=(cx,cy,R,r,n=5)=>{let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1)}return d+'Z'};
+const SK='#f3cfae';
+function elf(p,x,gy,hat,sw,o={}){const g=el('g',{transform:`translate(${x},${gy})${o.s?` scale(${o.s})`:''}${o.flip?' scale(-1,1)':''}`},p);
+ if(!o.noLegs){el('rect',{x:-12,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);el('rect',{x:2,y:-30,width:10,height:30,fill:o.pants||'#3b3550'},g);
+ el('ellipse',{cx:-8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g);el('ellipse',{cx:8,cy:-1,rx:9,ry:4.5,fill:'#5a3a22'},g)}
+ el('path',{d:'M-20,-70 Q0,-78 20,-70 L24,-28 H-24Z',fill:sw},g);
+ if(o.apron){el('rect',{x:-15,y:-60,width:30,height:32,rx:4,fill:o.apron},g)}
+ else{el('path',{d:'M-24,-34 H24',stroke:'#00000033','stroke-width':4},g)}
+ el('circle',{cx:0,cy:-86,r:17,fill:SK},g);
+ for(const s of [-1,1])el('path',{d:`M${s*15},-88 L${s*30},-100 L${s*17},-80Z`,fill:'#e0b088'},g);
+ if(o.hair)el('path',{d:'M-17,-92 q-6,18 2,26 M17,-92 q6,18 -2,26',stroke:o.hair,'stroke-width':6,fill:'none','stroke-linecap':'round'},g);
+ if(o.braids)for(const s of [-1,1]){el('path',{d:`M${s*16},-86 q${s*8},20 ${s*4},38`,stroke:o.braids,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:s*20,cy:-48,r:4,fill:'#d42c3c'},g)}
+ if(o.glasses){for(const s of [-1,1])el('circle',{cx:s*6,cy:-87,r:5,fill:'#ffffff40',stroke:'#3b3550','stroke-width':1.6},g);el('path',{d:'M-1,-87 h2',stroke:'#3b3550','stroke-width':1.6},g)}
+ el('circle',{cx:-5,cy:-87,r:2,fill:'#1b2a41'},g);el('circle',{cx:5,cy:-87,r:2,fill:'#1b2a41'},g);
+ el('ellipse',{cx:-10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);el('ellipse',{cx:10,cy:-80,rx:4,ry:2.5,fill:'#f19aa0',opacity:.6},g);
+ el('path',{d:o.open?'M-6,-80 q6,8 12,0Z':o.hmm?'M-5,-78 q5,-3 10,0':'M-6,-79 q6,5 12,0',stroke:'#8a3b2b','stroke-width':1.8,fill:o.open?'#8a3b2b':'none'},g);
+ el('path',{d:'M-18,-94 Q-8,-120 18,-136 Q10,-112 18,-94Z',fill:hat},g);el('circle',{cx:19,cy:-137,r:5,fill:'#fff'},g);el('rect',{x:-19,y:-98,width:38,height:8,rx:4,fill:'#fff'},g);
+ const arm=(sx,hx,hy)=>{el('path',{d:`M${sx},-64 Q${(sx+hx)/2+(sx<0?-8:8)},${(hy-64)/2} ${hx},${hy}`,stroke:sw,'stroke-width':10,fill:'none','stroke-linecap':'round'},g);el('circle',{cx:hx,cy:hy,r:6,fill:SK},g)};
+ if(!o.noArms){arm(-18,o.lh?o.lh[0]:-26,o.lh?o.lh[1]:-36);arm(18,o.rh?o.rh[0]:26,o.rh?o.rh[1]:-36)}
+ if(o.name){const ny=o.ny??8;el('rect',{x:-34,y:ny,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},g);el('text',{x:0,y:ny+16,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a',transform:o.flip?'scale(-1,1)':null},g).textContent=o.name}
+ return g}
+/* Kopf eines Wichtels als rundes Bildchen für den Dialog */
+function avatar(hat,sw,o={}){const s=el('svg',{viewBox:'-42 -150 84 90','aria-hidden':'true'});elf(s,0,0,hat,sw,{...o,noArms:1,noLegs:1,s:null,name:null});return s}
+function dialog(box,lines){/* lines: [{who,hat,sw,o,text,r,think}] */
+ box.classList.add('dlg');
+ for(const L of lines){const d=document.createElement('div');d.className='say'+(L.r?' r':'');
+  const a=document.createElement('div');a.className='av';a.append(L.svg||avatar(L.hat,L.sw,L.o||{}));a.append(L.who);
+  const b=document.createElement('div');b.className='bub'+(L.think?' think':'');b.innerHTML=(L.think?'<em class="n">denkt:</em>':'')+L.text;
+  d.append(a,b);box.append(d)}}
+const clean=v=>{v=(v||'').replace(/[\s']/g,'');if(v.includes(','))return v.replace(/\./g,'').replace(',','.');if(/^\d{1,3}(\.\d{3})+$/.test(v))return v.replace(/\./g,'');return v};
+const numOf=inp=>{const v=clean(inp.value);return v===''?null:+v};
+function chipSet(id,ok,on,off){const c=$(id);if(!c)return;c.textContent=ok?on:off;c.classList.toggle('done',!!ok)}
+function mark(inp,ok){inp.classList.toggle('ok',ok===true);inp.classList.toggle('bad',ok===false)}
+function onlyDigits(inp,dec){inp.addEventListener('input',()=>{inp.value=inp.value.replace(dec?/[^\d,.]/g:/\D/g,'');inp.classList.remove('ok','bad')})}
+/* Rückmeldung: Text oben, Liste darunter */
+function say(out,cls,head,items){out.className='out '+(cls||'');out.innerHTML='';const h=document.createElement('span');h.innerHTML=head;out.append(h);
+ if(items&&items.length){const u=document.createElement('ul');for(const t of items){const li=document.createElement('li');li.innerHTML=t;u.append(li)}out.append(u)}}
+/* Aufgaben freischalten */
+const ST={unlock(id,o={}){const s=$(id);if(!s||!s.classList.contains('locked'))return;s.classList.remove('locked');s.dispatchEvent(new Event('unlock'));
+  if(o.scroll!==false){s.classList.add('flash');setTimeout(()=>{try{s.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},350)}},
+ all(){document.querySelectorAll('.task.locked').forEach(s=>ST.unlock(s.id,{scroll:false}))}};
+</script>
+<script>
+{
+const VAL=[1,2,4,8,16,32,64,128,256];
+const PIECE=['z','z','p','z','p','p','p','z','z'];
+const HILDE=['#d42c3c','#2a6fc4',{braids:'#f4d35e'}],EMIL=['#2e7d4f','#e8b33a',{open:true}],ERNIE=['#2a6fc4','#d42c3c',{hair:'#8a5a2b'}];
+function zimtstern(p,cx,cy,r){el('path',{d:star(cx,cy,r,r*.48),fill:'#b8743a',stroke:'#7a4a22','stroke-width':Math.max(1,r*.08),'stroke-linejoin':'round'},p);
+ el('path',{d:star(cx,cy-r*.04,r*.8,r*.38),fill:'#fffaf0','stroke-linejoin':'round'},p);for(const [dx,dy] of [[-.2,.1],[.15,-.15],[.05,.25]])el('circle',{cx:cx+dx*r,cy:cy+dy*r,r:r*.05,fill:'#c9a27a'},p)}
+function pfeffer(p,cx,cy,r){el('circle',{cx,cy,r,fill:'#8a4a22',stroke:'#5a2e12','stroke-width':Math.max(1,r*.08)},p);el('circle',{cx,cy,r:r*.8,fill:'#5a2e12'},p);
+ for(let i=0;i<3;i++){const a=i*2.094-1.57;el('ellipse',{cx:cx+Math.cos(a)*r*.38,cy:cy+Math.sin(a)*r*.38,rx:r*.22,ry:r*.12,fill:'#f1dcb2',transform:`rotate(${a*57.3} ${cx+Math.cos(a)*r*.38} ${cy+Math.sin(a)*r*.38})`},p)}
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;el('circle',{cx:cx+Math.cos(a)*r*.9,cy:cy+Math.sin(a)*r*.9,r:r*.06,fill:'#fff'},p)}}
+const piece=(p,k,cx,cy,r)=>k==='z'?zimtstern(p,cx,cy,r):pfeffer(p,cx,cy,r);
+function rice(p,x,y,w,h,n,seed,sc=1){let s=seed*9301+49297;const R=()=>(s=(s*9301+49297)%233280)/233280;
+ const g=el('g',{},p);for(let i=0;i<n;i++){const t=R(),u=R();
+  const px=x+w*(.5+(t-.5)*(n>40?.95:1)),py=y+h-(h*Math.pow(u,n>40?.7:1))*(1-Math.abs(t-.5)*(n>40?1.1:0));
+  el('ellipse',{cx:px,cy:py,rx:2.3*sc,ry:1.05*sc,fill:'#fdfaf0',stroke:'#cfc6aa','stroke-width':.4*sc,transform:`rotate(${R()*180} ${px} ${py})`},g)}return g}
+/* Reis gleichmäßig in einer Fläche verteilt (für Ströme und Lawine) */
+function riceFill(p,pts,n,seed,sc=1){let s=seed*7919+13;const R=()=>(s=(s*9301+49297)%233280)/233280;const g=el('g',{},p);
+ for(let i=0;i<n;i++){const [x,y,w,h]=pts[Math.floor(R()*pts.length)],px=x+R()*w,py=y+R()*h;
+  el('ellipse',{cx:px,cy:py,rx:2.6*sc,ry:1.2*sc,fill:'#fffdf5',stroke:'#c9bf9f','stroke-width':.5*sc,transform:`rotate(${R()*180} ${px} ${py})`},g)}return g}
+function cloud(cx,cy,rx,ry,n,bulge=.16){let d='';for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
+  if(!i){d=`M${x.toFixed(1)},${y.toFixed(1)}`;continue}const m=(i-.5)/n*Math.PI*2,bx=cx+Math.cos(m)*rx*(1+bulge),by=cy+Math.sin(m)*ry*(1+bulge*1.2);d+=` Q${bx.toFixed(1)},${by.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`}return d+'Z'}
+
+/* ---------- Szene 1 ---------- */
+const S=$('s'),boardCells=[],boardNums=[];let emilT,hildeT;
+const lines=(t,arr,x)=>{t.textContent='';arr.forEach((s,i)=>el('tspan',{x,dy:i?21:0},t).textContent=s)};
+(()=>{
+ for(let x=0;x<1200;x+=40)for(let y=230;y<420;y+=40)el('rect',{x,y,width:40,height:40,fill:'none',stroke:'#c9dbe8','stroke-width':1},S);
+ // Fenster + Kalender
+ el('rect',{x:40,y:50,width:150,height:120,rx:8,fill:'#1d3557',stroke:'#fff','stroke-width':8},S);el('path',{d:'M115,50 V170 M40,110 H190',stroke:'#fff','stroke-width':5},S);
+ for(let i=0;i<14;i++)el('circle',{cx:50+(i*37)%130,cy:60+(i*29)%100,r:1.8,fill:'#fff'},S);el('path',{d:'M44,166 Q115,146 186,166Z',fill:'#fff'},S);
+ el('rect',{x:230,y:60,width:116,height:124,rx:6,fill:'#fff',stroke:'#9fb3c8','stroke-width':2},S);el('rect',{x:230,y:60,width:116,height:28,rx:6,fill:'#d42c3c'},S);tx(S,288,80,'Dezember','font:800 14px Nunito,sans-serif','#fff');
+ ['Mo','Di','Mi','Do','Fr'].forEach((d,i)=>{const x=246+i*21;tx(S,x,104,d,'font:800 10px Nunito,sans-serif',d==='Di'||d==='Do'?'#d42c3c':'#4a5b75');tx(S,x,124,''+(21+i),'font:800 12px Nunito,sans-serif','#14223a')});
+ el('circle',{cx:267,cy:120,r:11,fill:'none',stroke:'#d42c3c','stroke-width':2.5},S);
+ tx(S,262,148,'Tic-Tac-','font:800 9px Nunito,sans-serif','#2a5a9a');tx(S,262,159,'Toe','font:800 9px Nunito,sans-serif','#2a5a9a');tx(S,309,153,'Schach','font:800 9px Nunito,sans-serif','#2a5a9a');
+ tx(S,288,176,'heute: Dienstag','font:800 9px Nunito,sans-serif','#d42c3c');
+ // Geschirrregal: Tassen, große Teller, kleine Teller, Schüsselchen
+ el('rect',{x:480,y:90,width:240,height:190,fill:'none',stroke:'#9fb3c8','stroke-width':6},S);el('path',{d:'M480,180 H720 M600,90 V280',stroke:'#9fb3c8','stroke-width':5},S);
+ const CUP=['#d42c3c','#3c9ad6','#e8b33a','#2e7d4f'];
+ for(let r=0;r<2;r++)for(let i=0;i<4;i++){const x=494+i*26+r*12,y=r?176:140;if(r&&i===3)continue;
+  el('path',{d:`M${x},${y-24} h18 l-2,22 q-7,4 -14,0z`,fill:CUP[(i+r)%4],stroke:'#00000030'},S);el('path',{d:`M${x+17},${y-18} q8,0 6,8 q-2,5 -7,4`,stroke:CUP[(i+r)%4],'stroke-width':3,fill:'none'},S)}
+ for(let i=0;i<5;i++)el('ellipse',{cx:660,cy:172-i*7,rx:48,ry:6,fill:'#fff',stroke:'#9fb3c8'},S);
+ for(let i=0;i<6;i++)el('ellipse',{cx:540,cy:272-i*7,rx:30,ry:4.5,fill:'#fff',stroke:'#9fb3c8'},S);
+ for(const sx of [632,690])for(let i=0;i<3;i++){const y=272-i*11;el('path',{d:`M${sx-20},${y-10} Q${sx-18},${y+2} ${sx},${y+2} Q${sx+18},${y+2} ${sx+20},${y-10}Z`,fill:i%2?'#f6d9e2':'#fff',stroke:'#9fb3c8'},S)}
+ // Schild
+ el('rect',{x:800,y:56,width:320,height:66,rx:12,fill:'#2e7d4f',stroke:'#fff','stroke-width':3},S);tx(S,960,86,'Wichtelkantine',"font:800 24px 'Baloo 2',sans-serif",'#fff');tx(S,960,110,'Heute: Reis und buntes Gemüse','font:800 14px Nunito,sans-serif','#ffe27a');
+ // Hilde hinter der Theke
+ elf(S,800,380,HILDE[0],HILDE[1],{s:1.3,braids:'#f4d35e',apron:'#fff',lh:[-30,-52],rh:[34,-44],open:true});
+ el('path',{d:'M846,326 L880,286',stroke:'#9aa3ad','stroke-width':5,'stroke-linecap':'round'},S);el('ellipse',{cx:884,cy:284,rx:9,ry:6,fill:'#9aa3ad'},S);
+ // Denkblase Hilde
+ const HB=el('g',{},S);
+ for(const [x,y,r] of [[836,222,5],[850,204,8]])el('circle',{cx:x,cy:y,r,fill:'#fff',stroke:'#14223a','stroke-width':2},HB);
+ el('path',{d:cloud(985,176,118,30,14,.12),fill:'#fff',stroke:'#14223a','stroke-width':2},HB);
+ hildeT=el('text',{x:985,y:171,'text-anchor':'middle',style:'font:italic 800 15px Nunito,sans-serif',fill:'#14223a'},HB);lines(hildeT,['Ein Glück, dass sie','nicht Schach spielen!'],985);
+ // Theke
+ el('rect',{x:420,y:330,width:760,height:16,rx:4,fill:'#b8cde0',stroke:'#7f9bb5','stroke-width':2},S);el('rect',{x:430,y:346,width:740,height:110,fill:'#cddcea',stroke:'#7f9bb5','stroke-width':2},S);
+ el('rect',{x:766,y:364,width:68,height:24,rx:7,fill:'#fff',stroke:'#14223a33'},S);tx(S,800,381,'Hilde','font:800 15px Nunito,sans-serif','#14223a');
+ // Reistopf
+ el('path',{d:'M640,330 V290 Q640,276 654,276 H746 Q760,276 760,290 V330Z',fill:'#f4f4f6',stroke:'#9aa3ad','stroke-width':2},S);el('ellipse',{cx:700,cy:278,rx:56,ry:9,fill:'#fdfaf0',stroke:'#cfc6aa'},S);
+ rice(S,654,266,92,12,60,3,.9);
+ for(const dx of [-16,0,16])el('path',{d:`M${700+dx},262 q-6,-10 0,-20 q6,-10 0,-20`,stroke:'#9fb3c8','stroke-width':3,fill:'none',class:'steam'},S);
+ tx(S,700,316,'REIS',"font:800 16px 'Baloo 2',sans-serif",'#7f9bb5');
+ // buntes Gemüse
+ el('rect',{x:470,y:306,width:130,height:26,rx:4,fill:'#f4f4f6',stroke:'#9aa3ad','stroke-width':2},S);
+ for(let i=0;i<10;i++){const x=480+i*12,y=310+(i%2)*5,c=['#5aa63a','#d42c3c','#f2c230','#5aa63a','#f08a24'][i%5];if(i%5===1)el('rect',{x:x-4,y:y-3,width:8,height:7,rx:1.5,fill:c},S);else if(i%5===2)el('ellipse',{cx:x,cy:y+1,rx:3.5,ry:4.5,fill:c},S);else el('circle',{cx:x,cy:y+1,r:5,fill:c},S)}
+ tx(S,535,358,'Gemüse','font:800 12px Nunito,sans-serif','#7f9bb5');
+ el('rect',{x:930,y:306,width:110,height:26,rx:4,fill:'#f4f4f6',stroke:'#9aa3ad','stroke-width':2},S);
+ for(let i=0;i<12;i++){const x=938+i*8.5,y=309+(i%2)*5,c=['#f08a24','#5aa63a','#8e4fc0','#f2c230'][i%4];el('rect',{x,y,width:7,height:7,rx:1.5,fill:c},S)}
+ // Becher
+ for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=1060+i*22-r*11,y=330-r*30;el('path',{d:`M${x},${y} l3,-28 h14 l3,28z`,fill:(i+r)%2?'#d42c3c':'#3c9ad6',stroke:'#00000030'},S)}
+ // Tisch vorne mit Emil und Ernie
+ elf(S,140,524,EMIL[0],EMIL[1],{s:1.25,name:'Emil',ny:-150,lh:[-24,-50],rh:[30,-60],open:true});
+ elf(S,520,524,ERNIE[0],ERNIE[1],{s:1.25,name:'Ernie',ny:-150,lh:[-30,-58],rh:[24,-50],hair:'#8a5a2b'});
+ el('rect',{x:90,y:470,width:480,height:18,rx:4,fill:'#c9934f',stroke:'#7a4a28','stroke-width':2},S);el('rect',{x:110,y:488,width:14,height:92,fill:'#8a5230'},S);el('rect',{x:536,y:488,width:14,height:92,fill:'#8a5230'},S);
+ // Tic-Tac-Toe-Brett
+ const BX=230,BY=360,BW=190,BH=112,CH=30;
+ el('path',{d:`M${BX+14},${BY} H${BX+BW-14} L${BX+BW},${BY+BH} H${BX}Z`,fill:'#e2b47c',stroke:'#8a5a2b','stroke-width':2.5},S);
+ tx(S,BX+BW/2,BY+14,'Frohe Weihnachten','font:700 13px Caveat,cursive','#7a4a22');
+ for(let i=0;i<9;i++){const r=Math.floor(i/3),c=i%3,y=BY+20+r*CH,inset=14*(1-(r+.5)/3.6),x=BX+inset+6+c*((BW-2*inset-12)/3),w=(BW-2*inset-12)/3-4;
+  el('rect',{x,y,width:w,height:CH-4,rx:3,fill:'#d4a064',stroke:'#a8723c'},S);piece(S,PIECE[i],x+10,y+11,7);boardCells.push({x:x+18,y:y+3,w:w-21,h:CH-9});
+  boardNums.push(tx(S,x+w-3,y+22,'','font:900 10px Nunito,sans-serif','#5a2e12','end'))}
+ // Reisschüssel
+ el('path',{d:'M450,470 Q480,500 510,470Z',fill:'#fff',stroke:'#9aa3ad','stroke-width':2},S);el('ellipse',{cx:480,cy:470,rx:30,ry:6,fill:'#fdfaf0',stroke:'#cfc6aa'},S);rice(S,456,462,48,8,40,7,.8);
+ // Sprechblase Emil
+ const EB=el('g',{},S);el('path',{d:'M200,214 Q200,190 224,190 H420 Q444,190 444,214 V250 Q444,274 420,274 H250 L196,330 L226,274 H224 Q200,274 200,250Z',fill:'#fff',stroke:'#14223a','stroke-width':2},EB);
+ emilT=el('text',{x:322,y:226,'text-anchor':'middle',style:'font:800 15px Nunito,sans-serif',fill:'#14223a'},EB);lines(emilT,['Na, willst du mal knobeln?','Immer doppelt so viele!'],322);
+})();
+
+/* ---------- Dialoge ---------- */
+dialog($('dlg1'),[
+ {who:'Emil',hat:EMIL[0],sw:EMIL[1],o:EMIL[2],text:'„Na, willst du mal knobeln? Stell dir vor, wir legen auf das <b>erste Feld</b> unseres Tic-Tac-Toe-Spielfeldes <b>ein Reiskorn</b>. Auf das <b>zweite Feld</b> legen wir <b>doppelt</b> so viele, auf das <b>dritte</b> wieder <b>doppelt</b> so viele wie auf das <b>zweite</b>. Und so machen wir weiter, bis alle 9 Kästchen gefüllt sind.“'},
+ {who:'Ernie',hat:ERNIE[0],sw:ERNIE[1],o:ERNIE[2],r:1,text:'„Das klingt ja einfach! Das schaffen wir doch locker!“'}]);
+dialog($('dlg2'),[{who:'Hilde',hat:HILDE[0],sw:HILDE[1],o:{...HILDE[2],open:true},text:'„<b class="r">OH NEIN!</b> Lasst das bloß sein! Wenn ihr auf dem Schachbrett genauso weitermacht, müsstet ihr am Ende <b>viel zu viele Reiskörner</b> abholen! Das ist mehr Reis, als ihr euch vorstellen könnt!“'},
+ {who:'Hilde',hat:HILDE[0],sw:HILDE[1],o:HILDE[2],text:'<i>Hilde grinst:</i> „Ich kann das ausrechnen, wenn ihr das wissen wollt. Sagt mir erst mal, <b>wie viele Reiskörner ihr jetzt verbraucht habt</b>!“'}]);
+
+/* ---------- Aufgabe 1: Spielfeld ---------- */
+const g9=$('g9'),cells=[];
+VAL.forEach((v,i)=>{const c=document.createElement('div');c.className='cell';
+ const top=document.createElement('div');top.className='top';const lab=document.createElement('span');lab.textContent='Feld '+(i+1);
+ const ps=el('svg',{viewBox:'0 0 40 40','aria-hidden':'true'});piece(ps,PIECE[i],20,20,17);top.append(lab,ps);
+ const rs=el('svg',{class:'rice',viewBox:'0 0 120 64','aria-hidden':'true'});el('rect',{x:0,y:0,width:120,height:64,rx:8,fill:'#c99a5e',opacity:.35},rs);
+ const inp=document.createElement('input');inp.className='num';inp.inputMode='numeric';inp.autocomplete='off';inp.setAttribute('aria-label',`Feld ${i+1}: Reiskörner`);inp.placeholder='?';
+ inp.addEventListener('input',()=>{inp.value=inp.value.replace(/[^\d.]/g,'');inp.classList.remove('ok','bad');c.classList.remove('ok','bad');boardNums[i].textContent=clean(inp.value).slice(0,4)});
+ c.append(top,rs,inp);g9.append(c);cells.push({c,rs,inp,shown:false})});
+let tries1=0,solved1=false;
+const fl=a=>a.length===1?'Feld '+a[0]:'Feld '+a.slice(0,-1).join(', ')+' und '+a[a.length-1];
+function diag(i,v,vals){const p=i?VAL[i-1]:null,up=i?vals[i-1]:null;
+ if(i===0)return v===2?'Auf Feld 1 liegt genau <b>ein</b> Korn – verdoppelt wird erst ab Feld 2.':'Auf Feld 1 liegt genau <b>ein</b> Reiskorn.';
+ if(up!==null&&up!==p&&v===2*up)return 'Du hast richtig verdoppelt – aber das Feld davor stimmt noch nicht. Verbessert zuerst Feld '+i+'.';
+ if(v===VAL[i]*2)return 'Das ist schon die Zahl für Feld '+(i+2)+' – du bist ein Feld zu weit.';
+ if(v===p)return 'Das ist noch die Zahl vom Feld davor. Verdoppeln nicht vergessen!';
+ if(v===p+2&&i>1)return 'Hier wurden 2 dazugezählt. Verdoppeln heißt aber: <b>mal 2</b>.';
+ if(v===p+1)return 'Hier wurde 1 dazugezählt. Verdoppeln heißt aber: <b>mal 2</b>.';
+ if(v===p*3)return 'Hier wurde mal 3 gerechnet. Doppelt heißt: <b>mal 2</b>.';
+ if(i>=2&&v===p*p)return 'Hier wurde die Zahl mit sich selbst malgenommen. Doppelt heißt: <b>mal 2</b>.';
+ if(v===2*(i+1)&&i>=2)return 'Das ist die Feldnummer mal 2. Verdoppelt werden aber die <b>Körner vom Feld davor</b>.';
+ return 'Rechne hier noch einmal nach.'}
+function neigh(i,vals){const ok=k=>k>=0&&k<9&&vals[k]===VAL[k];let t='';
+ if(i>0)t+=ok(i-1)?`Auf Feld ${i} davor liegen ${VAL[i-1]} Körner. Auf Feld ${i+1} kommt das Doppelte davon. `:`Schau auf Feld ${i} davor: Auf Feld ${i+1} kommt das Doppelte davon. `;
+ if(i<8)t+=ok(i+1)?`Feld ${i+2} danach hast du richtig: Dort liegen ${VAL[i+1]} Körner – Feld ${i+1} muss genau die Hälfte davon sein.`:`Und Feld ${i+2} danach muss wieder doppelt so viel haben wie Feld ${i+1}.`;
+ return t}
+$('chk1').onclick=()=>{const vals=cells.map(o=>numOf(o.inp));let right=[],wrong=[],empty=[];
+ cells.forEach((o,i)=>{const v=vals[i];if(v===null){empty.push(i+1);mark(o.inp,null);o.c.classList.remove('ok','bad');return}
+  const ok=v===VAL[i];mark(o.inp,ok);o.c.classList.toggle('ok',ok);o.c.classList.toggle('bad',!ok);
+  if(ok){right.push(i+1);if(!o.shown){o.shown=true;rice(o.rs,6,4,108,56,VAL[i],i+2,1.15);const b=boardCells[i];rice(S,b.x,b.y,b.w,b.h,VAL[i],i+11,.45);boardNums[i].textContent=''}}else wrong.push(i+1)});
+ const r=right.length;chipSet('k1',r===9,'alle 9 Felder ✓',`${r} von 9 Feldern`);
+ const o=$('out1');
+ if(r===9){say(o,'good','Geschafft! Emil und Ernie haben alle Körner hingelegt – auf Feld 9 liegen schon <b>256 Körner</b>.');
+  if(!solved1){solved1=true;ST.unlock('t2')}return}
+ tries1++;
+ const items=[];if(right.length)items.push('✓ Richtig: '+fl(right));if(wrong.length)items.push('✗ Noch falsch: '+fl(wrong));if(empty.length)items.push('○ Noch leer: '+fl(empty));
+ let lvl=tries1===1?'Denk ans Verdoppeln!':tries1===2?'Verdoppeln ist die Multiplikation mit 2: Zahl vom Feld davor · 2 = Zahl für das neue Feld.':'Schau genau auf die Nachbarfelder:';
+ if(tries1>=2)wrong.forEach(n=>{const i=n-1;items.push(`<b>Feld ${n}</b> (bei dir ${vals[i]}): ${diag(i,vals[i],vals)}${tries1>=3?' '+neigh(i,vals):''}`)});
+ if(tries1>=3&&!wrong.length&&empty.length)items.push(`Fangt beim ersten leeren Feld an (Feld ${empty[0]}) und verdoppelt die Zahl vom Feld davor.`);
+ say(o,'warn',`${r} von 9 Feldern stimmen.`+(empty.length?` ${empty.length} ${empty.length===1?'Feld ist':'Felder sind'} noch leer.`:'')+`<span class="lvl">${lvl}</span>`,items)};
+
+/* ---------- Aufgabe 2 ---------- */
+$('nums9').innerHTML=VAL.map((v,i)=>`<span title="Feld ${i+1}">${v}</span>`).join('');
+let tries2=0,solved2=false;
+onlyDigits($('sum'));
+const eqn=$('eqn'),hIns=[];
+VAL.forEach((v,i)=>{const n=document.createElement('input');n.className='num';n.inputMode='numeric';n.autocomplete='off';n.setAttribute('aria-label','Feld '+(i+1));n.placeholder='Feld '+(i+1);onlyDigits(n);eqn.append(n);hIns.push(n);
+ const s=document.createElement('span');s.textContent=i<8?'+':'=';eqn.append(s)});
+const hRes=document.createElement('input');hRes.className='num';hRes.inputMode='numeric';hRes.autocomplete='off';hRes.setAttribute('aria-label','Ergebnis');hRes.style.width='5.4em';onlyDigits(hRes);eqn.append(hRes);
+function sumDiag(v){const T=511;
+ if(v===256)return 'Das sind nur die Körner auf <b>Feld 9</b>. Gefragt sind alle Felder zusammen.';
+ if(v===512)return '512 Körner lägen auf einem 10. Feld – das gibt es auf dem Tic-Tac-Toe-Feld nicht. Zähle die 9 Felder zusammen.';
+ if(v===9)return '9 ist die Anzahl der Felder. Gefragt ist, wie viele <b>Körner</b> auf allen Feldern liegen.';
+ if(v===1023)return 'Da hast du ein Feld zu viel mitgezählt – das Tic-Tac-Toe-Feld hat nur <b>9 Felder</b>.';
+ for(let k=0;k<9;k++)if(v===T-VAL[k])return `Fast! Da fehlt ein Feld: <b>Feld ${k+1}</b> mit ${VAL[k]} ${VAL[k]===1?'Korn':'Körnern'}.`;
+ for(let a=0;a<9;a++)for(let b=a+1;b<9;b++)if(v===T-VAL[a]-VAL[b])return `Da fehlen zwei Felder: <b>Feld ${a+1}</b> (${VAL[a]}) und <b>Feld ${b+1}</b> (${VAL[b]}).`;
+ for(let k=0;k<9;k++)if(v===T+VAL[k])return `Da wurde ein Feld doppelt gezählt: wahrscheinlich <b>Feld ${k+1}</b> mit ${VAL[k]} ${VAL[k]===1?'Korn':'Körnern'}.`;
+ if(v>T)return 'Das ist zu viel. Rechne noch einmal Schritt für Schritt.';
+ return 'Das ist zu wenig. Rechne noch einmal Schritt für Schritt.'}
+function solve2(){if(solved2)return;solved2=true;mark($('sum'),true);chipSet('k2',1,'gelöst ✓');chipSet('kAll',1,'gelöst ✓');
+ say($('out2'),'good','Richtig! Auf dem ganzen Tic-Tac-Toe-Feld liegen <b>511 Reiskörner</b>.');$('reveal').classList.add('show');
+ lines(hildeT,['Puh … gut, dass ich','nachgerechnet habe!'],985);
+ setTimeout(()=>{try{$('reveal').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},300)}
+$('chk2').onclick=()=>{const v=numOf($('sum')),o=$('out2');if(v===null){say(o,'warn','Trage zuerst eine Zahl ein.');return}
+ if(v===511){solve2();return}
+ tries2++;mark($('sum'),false);
+ const items=[sumDiag(v)];
+ if(tries2===2)items.push('Rechne in kleinen Schritten: 1 + 2 = 3, dann 3 + 4 = 7, dann 7 + 8 …');
+ if(tries2>=3){$('helper').classList.add('show');items.push('Unten ist jetzt eine <b>Rechenhilfe</b> für dich aufgegangen.')}
+ say(o,'warn',`Noch nicht richtig (${tries2}. Versuch).`,items)};
+$('chkH').onclick=()=>{const o=$('outH'),wr=[],em=[];hIns.forEach((n,i)=>{const v=numOf(n);if(v===null){em.push(i+1);mark(n,null);return}const ok=v===VAL[i];mark(n,ok);if(!ok)wr.push(i+1)});
+ const r=numOf(hRes);
+ if(em.length||wr.length){const it=[];if(em.length)it.push('Noch leer: '+fl(em));if(wr.length)it.push('Diese Zahl passt nicht zum Spielfeld: '+fl(wr)+'. Schau oben im Werkzeugkasten nach.');say(o,'warn','Erst müssen alle 9 Zahlen stimmen.',it);return}
+ if(r===511){mark(hRes,true);$('sum').value='511';say(o,'good','Super, alle Zahlen und die Summe stimmen!');solve2();return}
+ mark(hRes,r===null?null:false);
+ say(o,'warn','Die 9 Zahlen stimmen alle! Jetzt noch richtig zusammenzählen:',['Rechne in Paaren: 1 + 2 + 4 + 8 = 15, dann 16 + 32 + 64 + 128 = …, dann + 256.'])};
+
+dialog($('dlg3'),[{who:'Hilde',hat:HILDE[0],sw:HILDE[1],o:HILDE[2],text:'„Genau, <b>511 Körner</b> für 9 Felder. Und jetzt stellt euch das Schachbrett mit <b>64 Feldern</b> vor! Ich habe nachgerechnet – dann müsstet ihr so viele Reiskörner abholen:“'}]);
+dialog($('dlg4'),[{who:'Hilde',hat:HILDE[0],sw:HILDE[1],o:{...HILDE[2],open:true},text:'„Ein Reiskorn wiegt ungefähr 25 Milligramm. Dann wären das etwa <b>460 Milliarden Tonnen Reis</b>! Den bekommt ihr nie im Leben in meine Kantine!“'},
+ {who:'Emil',hat:EMIL[0],sw:EMIL[1],o:EMIL[2],r:1,text:'„Dann bleiben wir am Donnerstag lieber beim normalen Schach!“'}]);
+
+/* ---------- Szene 2 ---------- */
+function drawScene2(){const P=$('scene2');if(P.childNodes.length)return;
+ el('rect',{width:1200,height:560,fill:'#eef6fb'},P);
+ for(let x=0;x<600;x+=40)for(let y=200;y<400;y+=40)el('rect',{x,y,width:40,height:40,fill:'none',stroke:'#c9dbe8'},P);
+ // Theke mit Hilde
+ const D=elf(P,300,420,HILDE[0],HILDE[1],{s:1.55,braids:'#f4d35e',apron:'#fff',open:true,lh:[-17,-96],rh:[17,-96]});
+ el('path',{d:'M-11,-96 q4,-4 8,0 M3,-96 q4,-4 8,0',stroke:'#14223a','stroke-width':1.8,fill:'none'},D);
+ for(const x of [-5,5]){el('circle',{cx:x,cy:-87,r:3.4,fill:'#fff',stroke:'#14223a','stroke-width':1},D);el('circle',{cx:x,cy:-87,r:1.6,fill:'#14223a'},D)}
+ el('ellipse',{cx:0,cy:-77,rx:4,ry:5,fill:'#8a3b2b'},D);el('path',{d:'M22,-110 q4,8 0,12 q-4,-4 0,-12z',fill:'#7fc4ff'},D);
+ for(const [a,b,c2,d2] of [[-34,-120,-46,-132],[-30,-104,-46,-106],[30,-120,42,-134]])el('path',{d:`M${a},${b} L${c2},${d2}`,stroke:'#d42c3c','stroke-width':3,'stroke-linecap':'round'},D);
+ el('rect',{x:30,y:330,width:560,height:16,rx:4,fill:'#b8cde0',stroke:'#7f9bb5','stroke-width':2},P);el('rect',{x:40,y:346,width:540,height:110,fill:'#cddcea',stroke:'#7f9bb5','stroke-width':2},P);
+ el('path',{d:'M420,330 V296 Q420,284 432,284 H508 Q520,284 520,296 V330Z',fill:'#f4f4f6',stroke:'#9aa3ad','stroke-width':2},P);tx(P,470,318,'REIS',"font:800 16px 'Baloo 2',sans-serif",'#7f9bb5');
+ el('rect',{x:266,y:350,width:68,height:22,rx:7,fill:'#fff',stroke:'#14223a33'},P);tx(P,300,366,'Hilde','font:800 14px Nunito,sans-serif','#14223a');
+ // Tisch vorne: Emil und Ernie grübeln
+ elf(P,110,560,EMIL[0],EMIL[1],{s:1.2,lh:[-24,-50],rh:[8,-76],hmm:1,name:'Emil',ny:-150});
+ elf(P,520,560,ERNIE[0],ERNIE[1],{s:1.2,lh:[-8,-76],rh:[24,-50],hair:'#8a5a2b',hmm:1,name:'Ernie',ny:-150});
+ for(const [x,y] of [[160,400],[176,380],[440,402],[454,382]])tx(P,x,y,'?',"font:800 22px 'Baloo 2',sans-serif",'#2a5a9a');
+ el('rect',{x:50,y:480,width:520,height:18,rx:4,fill:'#c9934f',stroke:'#7a4a28','stroke-width':2},P);
+ const BX=205,BY=392,BW=210,CH=30;
+ el('path',{d:`M${BX+14},${BY} H${BX+BW-14} L${BX+BW},${BY+98} H${BX}Z`,fill:'#e2b47c',stroke:'#8a5a2b','stroke-width':2.5},P);
+ for(let i=0;i<9;i++){const r=Math.floor(i/3),c=i%3,y=BY+6+r*CH,inset=14*(1-(r+.5)/3.6),x=BX+inset+6+c*((BW-2*inset-12)/3),w=(BW-2*inset-12)/3-4;
+  el('rect',{x,y,width:w,height:CH-4,rx:3,fill:'#d4a064',stroke:'#a8723c'},P);piece(P,PIECE[i],x+9,y+11,6);rice(P,x+16,y+2,w-19,CH-8,VAL[i],i+21,.42)}
+ // Denkblase
+ for(const [x,y,r] of [[370,190,8],[400,160,12],[440,128,16],[490,100,20]])el('circle',{cx:x,cy:y,r,fill:'#fff',stroke:'#14223a','stroke-width':2},P);
+ const B=el('g',{},P);
+ el('path',{d:cloud(860,280,320,250,18,.08),fill:'#fff',stroke:'#14223a','stroke-width':2.5},B);
+ const clipId='cl2';const cp=el('clipPath',{id:clipId},B);el('path',{d:cloud(860,280,314,244,18,.08)},cp);
+ const C=el('g',{'clip-path':`url(#${clipId})`},B);
+ el('rect',{x:540,y:20,width:640,height:520,fill:'#dbe9f6'},C);
+ el('path',{d:'M540,420 Q700,400 860,410 Q1020,400 1180,420 V540 H540Z',fill:'#f3f7fb'},C);
+ // Kantinen-Häuschen
+ el('rect',{x:720,y:170,width:290,height:230,fill:'#f2e6cf',stroke:'#8a5a2b','stroke-width':3},C);
+ el('path',{d:'M700,176 L865,74 L1030,176Z',fill:'#b2332b',stroke:'#7a2620','stroke-width':3},C);
+ el('rect',{x:930,y:88,width:30,height:60,fill:'#8a8f99'},C);
+ el('rect',{x:778,y:184,width:174,height:30,rx:6,fill:'#2e7d4f',stroke:'#fff','stroke-width':2},C);tx(C,865,205,'Wichtelkantine',"font:800 17px 'Baloo 2',sans-serif",'#fff');
+ const WIN=[[740,232],[930,232],[740,312],[930,312]];
+ for(const [x,y] of WIN){el('rect',{x,y,width:60,height:50,rx:4,fill:'#1d3557',stroke:'#8a5a2b','stroke-width':4},C)}
+ el('rect',{x:830,y:300,width:70,height:100,rx:6,fill:'#6b3f22'},C);
+ // Reis quillt aus Fenstern, Tür und Schornstein
+ const RW='#fffcf2',RS='#cfc6aa';
+ for(const [x,y] of WIN){const left=x<800,dx=left?-1:1;
+  el('path',{d:`M${x+6},${y+10} Q${x+30},${y-18} ${x+54},${y+10} L${x+54},${y+44} Q${x+30+dx*60},${y+60} ${x+30+dx*96},${y+150} L${x+30+dx*40},${y+150} Q${x+30},${y+70} ${x+6},${y+44}Z`,fill:RW,stroke:RS,'stroke-width':2},C)}
+ el('path',{d:'M832,304 Q865,284 898,304 L900,400 Q960,420 1010,470 L720,470 Q790,420 830,400Z',fill:RW,stroke:RS,'stroke-width':2},C);
+ el('path',{d:'M930,90 Q920,40 950,30 Q990,26 980,60 Q1010,50 1012,80 Q990,96 960,88Z',fill:RW,stroke:RS,'stroke-width':2},C);
+ // Lawine
+ el('path',{d:'M540,560 L540,470 Q600,420 660,446 Q700,400 760,430 Q820,390 880,428 Q940,392 1000,430 Q1060,400 1120,440 Q1160,420 1180,450 V560Z',fill:RW,stroke:RS,'stroke-width':2.5},C);
+ el('path',{d:'M600,452 Q620,410 660,416 Q640,430 646,452Z M1060,440 Q1090,400 1130,410 Q1100,424 1104,444Z',fill:'#fff',stroke:RS,'stroke-width':2},C);
+ riceFill(C,[[560,440,600,100],[700,400,360,80]],520,5,1.1);
+ for(const [x,y] of WIN)riceFill(C,[[x+4,y+6,52,44],[x+(x<800?-50:40),y+60,70,80]],60,x+y,1);
+ riceFill(C,[[830,300,70,100],[760,400,220,60]],140,9,1);riceFill(C,[[932,34,70,56]],40,3,1);
+ // Emil und Ernie wirbeln heraus
+ const e1=elf(C,0,0,EMIL[0],EMIL[1],{open:true,lh:[-30,-100],rh:[28,-100]});e1.setAttribute('transform','translate(712,468) scale(.9) rotate(-38)');
+ const e2=elf(C,0,0,ERNIE[0],ERNIE[1],{open:true,lh:[-30,-104],rh:[30,-98],hair:'#8a5a2b'});e2.setAttribute('transform','translate(1010,476) scale(.9) rotate(48)');
+ riceFill(C,[[670,440,90,40],[980,446,90,40]],110,17,1);
+ tx(C,610,380,'Emil',"font:800 17px Nunito,sans-serif",'#2e7d4f');tx(C,1110,384,'Ernie',"font:800 17px Nunito,sans-serif",'#2a6fc4');
+ tx(C,640,320,'HILFE!',"font:800 26px 'Baloo 2',sans-serif",'#d42c3c');tx(C,1090,320,'HIIILFE!',"font:800 24px 'Baloo 2',sans-serif",'#d42c3c');
+ for(const [x,y] of [[700,150],[1050,140],[600,250],[1140,250]])tx(C,x,y,'!',"font:800 30px 'Baloo 2',sans-serif",'#d42c3c');
+}
+$('t2').addEventListener('unlock',()=>{drawScene2();chipSet('k2',0,'','offen');
+ lines(emilT,['Und was wäre, wenn wir das','am Donnerstag beim Schach …?'],322);lines(hildeT,['Oh nein! Bloß nicht','auf dem Schachbrett!'],985)});
+}
+</script>
+<script>
+/* ---------- Tools für Lehrkräfte ---------- */
+(function(){const T=$('teacher');if(!T)return;
+ const H=h=>{let x=5381;for(const c of h)x=((x<<5)+x+c.charCodeAt(0))>>>0;return x};
+ const open=()=>{T.classList.add('ok');$('tMsg').textContent=''};
+ const tryCode=()=>{if(H($('tCode').value.trim())===1964813209)open();else{$('tMsg').textContent='Der Code stimmt nicht.';$('tCode').select()}};
+ $('tOk').onclick=tryCode;$('tCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCode()}});
+ if(/lehrer/.test(location.hash)||window.name==='lehrer')open();
+ const sol=T.querySelector('details.sol');
+ $('tSol').onclick=()=>{sol.style.display='';sol.open=true;$('tSol').textContent='Lösung wird angezeigt'};
+ $('tAll').onclick=()=>ST.all();
+ // Überspringen-Leiste für die Kinder
+ const bar=document.createElement('div');bar.className='skipbar';bar.id='skipBar';
+ bar.innerHTML='<span>⏭ Eure Lehrkraft hat erlaubt, diese Station zu überspringen.</span><button type="button" id="skipGo">Station überspringen</button><span id="skipMsg" aria-live="polite"></span>';
+ const first=document.querySelector('.task');if(first)first.parentNode.insertBefore(bar,first);
+ $('tSkip').onclick=()=>{const on=!bar.classList.contains('show');bar.classList.toggle('show',on);$('tSkip').textContent=on?'Überspringen ist erlaubt ✓':'Schülerinnen dürfen überspringen'};
+ $('skipGo').onclick=()=>{let inGame=false;try{if(window.parent!==window){parent.postMessage({wichteldorf:'ueberspringen'},'*');inGame=true}}catch(e){}
+  $('skipMsg').textContent=inGame?'Gleich geht es auf der Spur weiter.':'Im Spiel geht es jetzt auf der Spur weiter.';$('skipGo').disabled=true};
+})();
+</script>
+<script>/* Wichteldorf-Brücke: meldet dem Spiel, wenn das Rätsel gelöst ist, und versteckt im Spiel die Lehrkräfte-Lösung (im Lehrkräfte-Modus #lehrer bleibt sie sichtbar) */
+(function(){if(window.parent===window)return;var s=document.currentScript,R=s&&s.getAttribute('data-fertig');
+var L=/lehrer/.test(location.hash)||window.name==='lehrer';function sol(f){[].forEach.call(document.querySelectorAll('details'),function(d){var m=d.querySelector('summary');if(m&&/^\s*L\u00f6sung/.test(m.textContent))f(d)})}
+if(L)sol(function(d){d.open=true});else sol(function(d){d.style.display='none'});
+addEventListener('message',function(e){if(!L||!e.data||e.data.wichteldorf!=='loesungen')return;var first=null;sol(function(d){d.style.display='';d.open=true;if(!first)first=d});if(first)try{first.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}});
+if(L)return;
+function ids(){if(R)return R.split(',');if(document.getElementById('kAll'))return['kAll'];if(document.getElementById('k'))return['k'];
+ return[].map.call(document.querySelectorAll('[id]'),function(e){return e.id}).filter(function(i){return/^k\d+$/.test(i)})}
+var sent=false;function chk(){var l=ids();if(sent||!l.length)return;if(l.every(function(i){var e=document.getElementById(i.trim());return e&&e.classList.contains('done')})){sent=true;try{parent.postMessage({wichteldorf:'geloest'},'*')}catch(e){}}}
+new MutationObserver(chk).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(chk,1500);chk()})();
+</script>
+</body>
+</html>
